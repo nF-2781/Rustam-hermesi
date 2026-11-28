@@ -10,7 +10,7 @@ Follow the installed COO AGENTS.md and SOUL.md. Ask for report dates, explicit S
 hours and approved absence threshold; examples are unconfirmed. Call login(),
 coo_branch_context(), then coo_delegation_plan with the branch ID and chosen inputs.
 Pass data.delegate_task_arguments exactly to native delegate_task. It contains the
-actual agent.md/soul.md of Attendance Sentinel, Room & Schedule Optimizer and SLA
+actual agents.md/soul.md of Attendance Sentinel, Room & Schedule Optimizer and SLA
 Request Monitor; do not merely refer children to a file they cannot read.
 
 Wait for their real completion delivery and synthesize one COO report with evidence,

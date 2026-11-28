@@ -8,7 +8,7 @@ CEO — Rustam
     └── SLA Request Monitor
 ```
 
-Every role has `agent.md` (contract/workflow) and `soul.md` (identity). This checkout
+Every role has `agents.md` (contract/workflow) and `soul.md` (identity). This checkout
 does not automatically discover these lowercase files as named delegate profiles.
 The installer retains `AGENTS.md` and builds native profile `SOUL.md` from both
 canonical COO files. This ensures the contract loads even when CWD is the project

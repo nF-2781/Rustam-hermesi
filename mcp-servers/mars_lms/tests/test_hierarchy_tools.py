@@ -47,7 +47,7 @@ class HierarchyTests(unittest.TestCase):
         for args in cases:self.assertFalse(delegation_plan(*args)['success'])
 
     def test_cpo_keeps_both_keep_existing_specialists(self):
-        for parent,child in [('mars-cpo','student-progress-auditor'),('mars-cpo','reception-request-router')]:
+        for parent,child in [('mars-cpo','student-progress-auditor'),('mars-cpo','product-analytics-analyst')]:
             reply=delegation_plan(parent,[child],'Review supplied evidence')
             self.assertTrue(reply['success'])
             self.assertIn(child,reply['data']['delegate_task_arguments']['tasks'][0]['goal'])

@@ -17,6 +17,7 @@ mcp_servers:
     tools:
       include:
       - attendance
+      - branch_me
       - c_level_delegation_plan
       - coo_attendance_audit
       - coo_branch_context

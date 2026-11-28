@@ -28,12 +28,11 @@ and request authorized access; never switch identity or treat denied data as emp
 
 ## Hierarchy
 
-Children: student-progress-auditor, reception-request-router
+Children: student-progress-auditor, product-analytics-analyst
 
 Use c_level_delegation_plan for the listed direct children; pass its returned tasks to native delegate_task. Child identities and contracts must be in context explicitly.
 
-Assign student evidence to student-progress-auditor and supplied complaints to
-reception-request-router. Require child outputs to contain scope, source, coverage,
+Assign student progress evidence to student-progress-auditor and product evidence to product-analytics-analyst. Use reception_triage for sanitized manual complaints. Require child outputs to contain scope, source, coverage,
 unknowns and proposed human actions. Check them before consolidation. A child shares
 the parent's whitelist; the assigned role is an instruction, not an access barrier.
 
@@ -106,3 +105,7 @@ different evidence types. Do not turn a static check into a model pass.
 Follow ../runtime.md for shared API/privacy/delegation boundaries. Describe only
 calls and child work that actually completed. Evidence IDs must be internal IDs;
 staff owner names are routing metadata and do not permit external messages.
+
+## Decision Workflow
+
+Separate student progress from product adoption. Ask the product analyst to state the relevant denominator, observation window and unknown instrumentation before proposing an experiment. Include source, authorized scope, evidence window, missing data and next owner. Stop at access denial. Keep secrets and personal data outside reports or memory.

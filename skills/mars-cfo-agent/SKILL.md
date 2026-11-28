@@ -29,7 +29,6 @@ Ushbu skill **MARS IT School** ko'p agentli boshqaruv tizimida **mars-cfo** (Mol
 
 1. **`debt-collector`:** Qarzdorlik yoshi, muddatlar bo'yicha toifalash, eslatma xatlari loyihasi.
 2. **`cashier-reporter`:** Kunlik tushum, to'lov turlari (Uzcard, Humo, Naqd) va kassa sof qoldig'i.
-3. **`budget-planner`:** Oylik daromad va xarajatlar balansi, byudjet ijrosi prognozi.
 
 ---
 
@@ -51,7 +50,7 @@ The times below are proposed routines, not installed cron jobs. In this checkout
 `daily_finance_report(month="YYYY-MM", compare=true)` compares the selected month
 with the previous month. It does not fetch yesterday-versus-today totals or verify
 cash-on-hand. See `agents/c-level/03-cfo/api-contracts.md` and the profile's runtime contract.
-Use the actual three specialist contexts embedded in SOUL with native delegate_task;
+Use the actual two specialist contexts embedded in SOUL with native delegate_task;
 role names alone do not select native delegate profiles.
 
 1. **Taklif etilgan audit vaqti (08:30):** Foydalanuvchi tanlagan `YYYY-MM` oy uchun `daily_finance_report(month=..., compare=true)` chaqiriladi. Tanlangan va oldingi oy solishtiriladi; kechagi tushum yoki haqiqiy kassa qoldig'i bu tool bilan tasdiqlanmaydi.

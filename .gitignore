@@ -55,3 +55,4 @@ Thumbs.db
 /spawn-ledger.json
 /profiles/*/skills/.hub/
 /runtime/backups/
+/runtime/aios-pilot/
