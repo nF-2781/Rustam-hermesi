@@ -1,0 +1,4 @@
+
+===== [2026-11-24 17:29:12] starting MCP server 'mars_lms' =====
+2026-11-24 17:29:13,309 INFO mars_lms.server MARS LMS MCP server ishga tushdi (stdio)
+2026-11-24 17:29:13,334 INFO mcp.server.lowlevel.server Processing request of type ListToolsRequest

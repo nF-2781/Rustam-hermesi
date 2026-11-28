@@ -1,0 +1,246 @@
+{
+  "mars_lms": {
+    "fingerprint": "e8761d185e24ed30",
+    "tools": [
+      {
+        "name": "lms_login",
+        "description": "MARS LMS backend'ga login qiladi va sessiya tokenini xotirada saqlaydi.\n\n    Har qanday boshqa tool'dan oldin chaqiriladi. Parametrlar berilmasa\n    MARS_PHONE / MARS_PASSWORD / MARS_ROLE muhit o'zgaruvchilari ishlatiladi.\n    Token faqat xotirada turadi; jarayon qayta ishga tushsa qayta login kerak.\n\n    Args:\n        phone: Telefon raqami (masalan 998990000001). Bo'sh bo'lsa env ishlatiladi.\n        password: Parol. Bo'sh bo'lsa env ishlatiladi.\n        role: Akkaunt roli (admin, bm, owner, mentor...). Bo'sh bo'lsa env yoki admin.\n        force: True bo'lsa mavjud sessiyani tashlab, qaytadan login qiladi.\n\n    Returns:\n        envelope: details ichida authenticated, role, user, branch, branch_id, base_url.\n    ",
+        "inputSchema": {
+          "properties": {
+            "phone": {
+              "default": "",
+              "title": "Phone",
+              "type": "string"
+            },
+            "password": {
+              "default": "",
+              "title": "Password",
+              "type": "string"
+            },
+            "role": {
+              "default": "",
+              "title": "Role",
+              "type": "string"
+            },
+            "force": {
+              "default": false,
+              "title": "Force",
+              "type": "boolean"
+            }
+          },
+          "title": "lms_loginArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "get_pending_approvals",
+        "description": "Tasdiq kutayotgan so'rovlar: o'quvchi holati so'rovlari va kutish ro'yxati.\n\n    Filialda tasdiq kutayotgan barcha so'rovlarni bitta joyda beradi.\n    ",
+        "inputSchema": {
+          "properties": {},
+          "title": "get_pending_approvalsArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "new_student_followup",
+        "description": "Yangi o'quvchi kuzatuvchisi: ro'yxatdan o'tib, jarayoni tugallanmaganlar.\n\n    Ish zanjiri: login -> o'quvchilar, guruhlar va to'lovlar -> qaysi bosqich\n    tugallanmaganini aniqlash (guruhga biriktirilmagan / birinchi to'lov yo'q) ->\n    reception xodimi uchun follow-up ro'yxati va xabar loyihasi.\n\n    Args:\n        days: Oxirgi necha kunda ro'yxatdan o'tganlar tekshiriladi (1-180).\n        limit: Maksimal yozuvlar soni.\n    ",
+        "inputSchema": {
+          "properties": {
+            "days": {
+              "default": 14,
+              "title": "Days",
+              "type": "integer"
+            },
+            "limit": {
+              "default": 40,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "title": "new_student_followupArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "c_level_delegation_plan",
+        "description": "Prepare actual canonical child identities/contracts for native delegate_task. Direct children only, max three. Does not dispatch or send messages. Do not include credentials in task or parameters.",
+        "inputSchema": {
+          "properties": {
+            "parent_id": {
+              "title": "Parent Id",
+              "type": "string"
+            },
+            "child_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Child Ids",
+              "type": "array"
+            },
+            "task": {
+              "title": "Task",
+              "type": "string"
+            },
+            "parameters": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Parameters"
+            }
+          },
+          "required": [
+            "parent_id",
+            "child_ids",
+            "task"
+          ],
+          "title": "c_level_delegation_planArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "login",
+        "description": "Authenticate with explicit credentials or the authorized local .env account. Never returns credentials/token. Pass both phone and password, or neither.",
+        "inputSchema": {
+          "properties": {
+            "phone": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Phone"
+            },
+            "password": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Password"
+            },
+            "role": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Role"
+            }
+          },
+          "title": "loginArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "incoming_requests",
+        "description": "Without input return explicit 501: no verified generic backend inbox. With [{id,text}] ingest manual messages; never substitute frozen-status requests.",
+        "inputSchema": {
+          "properties": {
+            "requests": {
+              "anyOf": [
+                {
+                  "items": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Requests"
+            }
+          },
+          "title": "incoming_requestsArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "reception_triage",
+        "description": "Suggest payment/schedule/education/technical/other categories, responsible roles and draft replies. Flag ambiguity. Never send or assign anything.",
+        "inputSchema": {
+          "properties": {
+            "requests": {
+              "items": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "title": "Requests",
+              "type": "array"
+            },
+            "responsible_roles": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Responsible Roles"
+            }
+          },
+          "required": [
+            "requests"
+          ],
+          "title": "reception_triageArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      }
+    ],
+    "utility_tools": [],
+    "ttl_ms": 0,
+    "written_at": 1795523353.3420498,
+    "cache_scope": "private"
+  }
+}

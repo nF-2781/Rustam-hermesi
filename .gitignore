@@ -7,9 +7,6 @@
 # Node dependencies
 **/node_modules/
 
-# MCP credentials stay local after server consolidation
-/mcp-servers/**/.env
-/mcp-servers/**/.env.local
 
 # Local runtime downloads and dashboard build
 /runtime/bootstrap/
@@ -22,14 +19,6 @@ Thumbs.db
 .DS_Store
 
 # Isolated Hermes profiles: retain config/SOUL/skills, exclude credentials and runtime state
-/profiles/*/.env
-/profiles/*/auth.json
-/profiles/*/.anthropic_oauth.json
-/profiles/*/credentials/
-/profiles/*/sessions/
-/profiles/*/state.db*
-/profiles/*/shared-state.db*
-/profiles/*/spawn-ledger.json
 /profiles/*/logs/
 /profiles/*/cache/
 /profiles/*/audio_cache/
@@ -41,18 +30,6 @@ Thumbs.db
 
 
 # Local credentials and generated root state (preserve files, do not commit)
-/.env
-/auth.json
-/shared/
-/state.db*
-/shared-state.db*
-/provider_models_cache.json
-/ollama_cloud_models_cache.json
-/models_dev_cache.json
-/models_dev_cache.etag
-/.mcp-discovery.lock
-/.update_check
-/spawn-ledger.json
 /profiles/*/skills/.hub/
 /runtime/backups/
 /runtime/aios-pilot/

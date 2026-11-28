@@ -1,0 +1,312 @@
+{
+  "mars_lms": {
+    "fingerprint": "32d0dec307c49d65",
+    "tools": [
+      {
+        "name": "lms_login",
+        "description": "MARS LMS backend'ga login qiladi va sessiya tokenini xotirada saqlaydi.\n\n    Har qanday boshqa tool'dan oldin chaqiriladi. Parametrlar berilmasa\n    MARS_PHONE / MARS_PASSWORD / MARS_ROLE muhit o'zgaruvchilari ishlatiladi.\n    Token faqat xotirada turadi; jarayon qayta ishga tushsa qayta login kerak.\n\n    Args:\n        phone: Telefon raqami (masalan 998990000001). Bo'sh bo'lsa env ishlatiladi.\n        password: Parol. Bo'sh bo'lsa env ishlatiladi.\n        role: Akkaunt roli (admin, bm, owner, mentor...). Bo'sh bo'lsa env yoki admin.\n        force: True bo'lsa mavjud sessiyani tashlab, qaytadan login qiladi.\n\n    Returns:\n        envelope: details ichida authenticated, role, user, branch, branch_id, base_url.\n    ",
+        "inputSchema": {
+          "properties": {
+            "phone": {
+              "default": "",
+              "title": "Phone",
+              "type": "string"
+            },
+            "password": {
+              "default": "",
+              "title": "Password",
+              "type": "string"
+            },
+            "role": {
+              "default": "",
+              "title": "Role",
+              "type": "string"
+            },
+            "force": {
+              "default": false,
+              "title": "Force",
+              "type": "boolean"
+            }
+          },
+          "title": "lms_loginArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "lms_context",
+        "description": "Joriy sessiya holatini va filial bo'yicha umumiy ko'rsatkichlarni qaytaradi.\n\n    Agent ish boshlashdan oldin \"kim sifatida ishlayapman va filialda nima bor\"\n    savoliga javob oladi. Sessiya yo'q bo'lsa avtomatik login qilinadi.\n    ",
+        "inputSchema": {
+          "properties": {},
+          "title": "lms_contextArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "get_finance_report",
+        "description": "Filial moliyasi: tushum, xarajat, qoldiq, qarzdorlik va to'lov usullari.\n\n    Args:\n        month: Oy `YYYY-MM`. Bo'sh bo'lsa joriy oy.\n    ",
+        "inputSchema": {
+          "properties": {
+            "month": {
+              "default": "",
+              "title": "Month",
+              "type": "string"
+            }
+          },
+          "title": "get_finance_reportArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "get_pending_approvals",
+        "description": "Tasdiq kutayotgan so'rovlar: o'quvchi holati so'rovlari va kutish ro'yxati.\n\n    Filialda tasdiq kutayotgan barcha so'rovlarni bitta joyda beradi.\n    ",
+        "inputSchema": {
+          "properties": {},
+          "title": "get_pending_approvalsArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "coo_branch_context",
+        "description": "Read GET /api/branch/me after login; return minimal branch identity and reject mismatched branch scope.",
+        "inputSchema": {
+          "properties": {
+            "branch_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Branch Id"
+            }
+          },
+          "title": "coo_branch_contextArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "coo_attendance_audit",
+        "description": "Read paginated branch attendance for explicit dates. Confirmed attendance only; unknown confirmations never become absences. Actual class start unavailable. Threshold provisional unless confirmed.",
+        "inputSchema": {
+          "properties": {
+            "period_start": {
+              "title": "Period Start",
+              "type": "string"
+            },
+            "period_end": {
+              "title": "Period End",
+              "type": "string"
+            },
+            "consecutive_absences": {
+              "default": 2,
+              "title": "Consecutive Absences",
+              "type": "integer"
+            },
+            "policy_confirmed": {
+              "default": false,
+              "title": "Policy Confirmed",
+              "type": "boolean"
+            },
+            "branch_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Branch Id"
+            },
+            "max_pages": {
+              "default": 10,
+              "title": "Max Pages",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "period_start",
+            "period_end"
+          ],
+          "title": "coo_attendance_auditArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "coo_schedule_audit",
+        "description": "Read branch group roster/details; detect overlapping room/mentor intervals (not only equal start times). Missing schedule ends/resources stay unknown. No changes applied.",
+        "inputSchema": {
+          "properties": {
+            "branch_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Branch Id"
+            },
+            "group_limit": {
+              "default": 100,
+              "title": "Group Limit",
+              "type": "integer"
+            }
+          },
+          "title": "coo_schedule_auditArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "coo_status_request_sla",
+        "description": "Read all bounded pending /api/branch/status-requests pages and compare elapsed UTC age with explicit SLA hours. Frozen-status applications only; missing timestamps unknown. No approvals/messages.",
+        "inputSchema": {
+          "properties": {
+            "sla_hours": {
+              "title": "Sla Hours",
+              "type": "number"
+            },
+            "policy_confirmed": {
+              "default": false,
+              "title": "Policy Confirmed",
+              "type": "boolean"
+            },
+            "branch_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Branch Id"
+            },
+            "max_pages": {
+              "default": 10,
+              "title": "Max Pages",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "sla_hours"
+          ],
+          "title": "coo_status_request_slaArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "login",
+        "description": "Authenticate with explicit credentials or the authorized local .env account. Never returns credentials/token. Pass both phone and password, or neither.",
+        "inputSchema": {
+          "properties": {
+            "phone": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Phone"
+            },
+            "password": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Password"
+            },
+            "role": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Role"
+            }
+          },
+          "title": "loginArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "curriculum",
+        "description": "GET /api/branch/curriculum-topic-analytics (admin/bm). Branch topic aggregates, NOT individual student progress. Backend causal labels/resolved statuses are heuristics requiring mentor review.",
+        "inputSchema": {
+          "properties": {
+            "fail_threshold_percent": {
+              "default": 40,
+              "title": "Fail Threshold Percent",
+              "type": "integer"
+            },
+            "score_threshold": {
+              "default": 60,
+              "title": "Score Threshold",
+              "type": "integer"
+            },
+            "cross_group_threshold": {
+              "default": 2,
+              "title": "Cross Group Threshold",
+              "type": "integer"
+            }
+          },
+          "title": "curriculumArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      }
+    ],
+    "utility_tools": [],
+    "ttl_ms": 0,
+    "written_at": 1795523353.3430521,
+    "cache_scope": "private"
+  }
+}

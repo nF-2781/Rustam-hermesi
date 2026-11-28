@@ -1,0 +1,97 @@
+{
+  "mars_lms": {
+    "fingerprint": "8b62659141885e8e",
+    "tools": [
+      {
+        "name": "lms_login",
+        "description": "MARS LMS backend'ga login qiladi va sessiya tokenini xotirada saqlaydi.\n\n    Har qanday boshqa tool'dan oldin chaqiriladi. Parametrlar berilmasa\n    MARS_PHONE / MARS_PASSWORD / MARS_ROLE muhit o'zgaruvchilari ishlatiladi.\n    Token faqat xotirada turadi; jarayon qayta ishga tushsa qayta login kerak.\n\n    Args:\n        phone: Telefon raqami (masalan 998990000001). Bo'sh bo'lsa env ishlatiladi.\n        password: Parol. Bo'sh bo'lsa env ishlatiladi.\n        role: Akkaunt roli (admin, bm, owner, mentor...). Bo'sh bo'lsa env yoki admin.\n        force: True bo'lsa mavjud sessiyani tashlab, qaytadan login qiladi.\n\n    Returns:\n        envelope: details ichida authenticated, role, user, branch, branch_id, base_url.\n    ",
+        "inputSchema": {
+          "properties": {
+            "phone": {
+              "default": "",
+              "title": "Phone",
+              "type": "string"
+            },
+            "password": {
+              "default": "",
+              "title": "Password",
+              "type": "string"
+            },
+            "role": {
+              "default": "",
+              "title": "Role",
+              "type": "string"
+            },
+            "force": {
+              "default": false,
+              "title": "Force",
+              "type": "boolean"
+            }
+          },
+          "title": "lms_loginArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "lms_context",
+        "description": "Joriy sessiya holatini va filial bo'yicha umumiy ko'rsatkichlarni qaytaradi.\n\n    Agent ish boshlashdan oldin \"kim sifatida ishlayapman va filialda nima bor\"\n    savoliga javob oladi. Sessiya yo'q bo'lsa avtomatik login qilinadi.\n    ",
+        "inputSchema": {
+          "properties": {},
+          "title": "lms_contextArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "get_finance_report",
+        "description": "Filial moliyasi: tushum, xarajat, qoldiq, qarzdorlik va to'lov usullari.\n\n    Args:\n        month: Oy `YYYY-MM`. Bo'sh bo'lsa joriy oy.\n    ",
+        "inputSchema": {
+          "properties": {
+            "month": {
+              "default": "",
+              "title": "Month",
+              "type": "string"
+            }
+          },
+          "title": "get_finance_reportArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
+        "name": "daily_finance_report",
+        "description": "Moliya kundalik hisobotchisi: tushum, xarajat, qoldiq va to'lovlar holati.\n\n    Ish zanjiri: login -> filial overview + finance overview -> jamlash ->\n    rahbarga qisqa hisobot -> oldingi davr bilan farq.\n\n    Args:\n        month: Oy `YYYY-MM`. Bo'sh bo'lsa joriy oy.\n        compare: True bo'lsa oldingi oy bilan farqni hisoblaydi.\n    ",
+        "inputSchema": {
+          "properties": {
+            "month": {
+              "default": "",
+              "title": "Month",
+              "type": "string"
+            },
+            "compare": {
+              "default": true,
+              "title": "Compare",
+              "type": "boolean"
+            }
+          },
+          "title": "daily_finance_reportArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      }
+    ],
+    "utility_tools": [],
+    "ttl_ms": 0,
+    "written_at": 1795521488.031165,
+    "cache_scope": "private"
+  }
+}
