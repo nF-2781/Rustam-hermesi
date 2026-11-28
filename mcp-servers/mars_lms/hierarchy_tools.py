@@ -19,7 +19,7 @@ def delegation_plan(parent_id,child_ids,task,parameters=None):
     for child in child_ids:
         role=roles[child];path=(SOURCE/role['folder']).resolve()
         if not path.is_relative_to(SOURCE.resolve()):return error('Invalid role source path')
-        agent=path/('agents.md' if child in {r['id'] for r in registry['roles']} else 'agent.md')
+        agent=path/'agents.md'
         packet={'role_id':child,'reports_to':parent_id,'task':task,'parameters':parameters,
           'soul':(path/'soul.md').read_text(encoding='utf-8'),'agent':agent.read_text(encoding='utf-8'),
           'runtime':(SOURCE/'runtime.md').read_text(encoding='utf-8'),'assigned_tools':role['tools'],

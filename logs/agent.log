@@ -1019,3 +1019,35 @@ AssertionError
 2026-11-24 18:47:17,861 INFO tools.mcp_tool: MCP: registered 0 tool(s) from 0 server(s) (1 failed)
 2026-11-24 18:47:17,862 INFO tools.mcp_tool:   MCP: 0 tool(s) from 0 server(s) (1 failed)
 2026-11-24 18:47:17,887 WARNING __main__: Background MCP discovery completed with zero connected servers
+2026-11-24 19:19:25,983 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-24 19:19:25,994 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-24 19:19:26,005 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-24 19:19:26,521 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-24 19:19:26,526 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-24 19:19:26,532 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-24 19:19:26,536 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-24 19:19:26,542 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-24 19:19:26,548 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-24 19:19:26,553 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-24 19:19:26,554 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-24 19:19:26,563 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-24 19:19:26,619 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-24 19:19:26,624 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-24 19:19:26,628 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-24 19:19:26,643 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-24 19:19:26,650 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-24 19:19:26,665 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-24 19:19:26,685 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-24 19:19:26,692 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-24 19:19:26,699 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-24 19:19:26,707 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-24 19:19:26,714 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-24 19:19:26,722 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-24 19:19:26,729 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-24 19:19:26,926 INFO hermes_cli.plugins: Plugin discovery complete: 57 found, 51 enabled
+2026-11-24 19:19:28,842 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-achievements/
+2026-11-24 19:19:28,995 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/
+2026-11-24 19:19:32,554 INFO tools.mcp_tool: MCP server 'mars_lms' (stdio): registered 43 tool(s): mcp__mars_lms__lms_login, mcp__mars_lms__lms_context, mcp__mars_lms__list_groups, mcp__mars_lms__list_students, mcp__mars_lms__get_debts, mcp__mars_lms__get_attendance, mcp__mars_lms__get_homework, mcp__mars_lms__get_finance_report, mcp__mars_lms__get_payments, mcp__mars_lms__get_pending_approvals, mcp__mars_lms__get_room_plan, mcp__mars_lms__get_student_progress, mcp__mars_lms__debt_control_agent, mcp__mars_lms__attendance_control_agent, mcp__mars_lms__homework_control_agent, mcp__mars_lms__daily_finance_report, mcp__mars_lms__new_student_followup, mcp__mars_lms__pending_approvals_digest, mcp__mars_lms__room_schedule_assistant, mcp__mars_lms__mentor_workload_analysis, mcp__mars_lms__student_progress_audit, mcp__mars_lms__reception_router, mcp__mars_lms__coo_branch_context, mcp__mars_lms__coo_attendance_audit, mcp__mars_lms__coo_schedule_audit, mcp__mars_lms__coo_status_request_sla, mcp__mars_lms__coo_delegation_plan, mcp__mars_lms__c_level_delegation_plan, mcp__mars_lms__branch_me, mcp__mars_lms__groups, mcp__mars_lms__mentors, mcp__mars_lms__payments, mcp__mars_lms__finance_overview, mcp__mars_lms__finance_salaries, mcp__mars_lms__login, mcp__mars_lms__coo_login, mcp__mars_lms__students, mcp__mars_lms__attendance, mcp__mars_lms__homework, mcp__mars_lms__student_progress, mcp__mars_lms__curriculum, mcp__mars_lms__incoming_requests, mcp__mars_lms__reception_triage
+2026-11-24 19:19:32,556 INFO tools.mcp_tool: MCP: registered 43 tool(s) from 1 server(s)
+2026-11-24 19:19:32,558 INFO tools.mcp_tool:   MCP: 43 tool(s) from 1 server(s)
+2026-11-24 19:20:29,303 INFO hermes_cli.nous_auth_keepalive: Nous auth keepalive requires re-login: No access token found for Nous Portal login.

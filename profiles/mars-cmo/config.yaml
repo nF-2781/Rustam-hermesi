@@ -22,12 +22,14 @@ mcp_servers:
       - get_pending_approvals
       - list_students
       - get_payments
+      - c_level_delegation_plan
       prompts: false
       resources: false
     timeout: 180
     connect_timeout: 60
 platform_toolsets:
   cli:
+  - delegation
   - mars_lms
 delegation:
   max_concurrent_children: 3

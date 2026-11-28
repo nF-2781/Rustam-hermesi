@@ -34,16 +34,16 @@ and an explicitly labelled assumption. If the target or authoritative cash data 
 missing, report unavailable; do not copy sample amounts from source documentation.
 The sample financial dialogues in the original role are illustrative, not live facts.
 
-## Native Three-Specialist Delegation
+## Native Finance Delegation
 
 The generated SOUL contains supported delegate_task arguments and actual texts of
-the three specialist roles. Replace USER_CONFIRMED_MONTH with the chosen month in
-every task context, then call native delegate_task(tasks=[...]) with all three.
+the two specialist roles. Replace USER_CONFIRMED_MONTH with the chosen month in
+every task context, then call native delegate_task(tasks=[...]) with both.
 Keep the role agent/soul text in each context. Native Hermes does not accept an
 agent/profile selector and children do not inherit this SOUL automatically.
 
 Wait for actual completion delivery and consolidate debt-collector,
-cashier-reporter and budget-planner results. A prepared packet is not an executed
+cashier-reporter results. A prepared packet is not an executed
 audit. Label failed/partial tasks and any direct CFO fallback. Children share the
 parent's read-only finance whitelist, not separate enforced per-role permissions.
 They are leaves; do not recursively delegate. Standalone specialist profiles also

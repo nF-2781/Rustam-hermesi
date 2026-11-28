@@ -1,7 +1,7 @@
 model:
-  provider: nous
-  base_url: https://inference-api.nousresearch.com/v1
-  default: qwen/qwen4-max:free
+  provider: openai-codex
+  base_url: https://chatgpt.com/backend-api/codex
+  default: gpt-6.1-terra
 web:
   backend: nous
 browser:
@@ -16,7 +16,7 @@ mcp_servers:
   mars_lms:
     command: ${MARS_MCP_PYTHON}
     args:
-    - ${PYTHONPATH}/../mcp-servers/mars_lms/server.py
+      - ${PYTHONPATH}/../mcp-servers/mars_lms/server.py
     env:
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: '1'

@@ -28,13 +28,14 @@ class SyncTests(unittest.TestCase):
 
     def test_seven_roles_and_existing_specialists_have_bounded_runtime_prompts(self):
         roles=installer.catalog()
-        self.assertEqual(len(roles),12)
+        self.assertEqual(len(roles),14)
         expected={'mars-ceo':'Rustam','mars-coo':'Kamollidin','mars-cfo':'Islom',
                   'mars-cto':'Saidabzal','mars-cmo':'Muhammadrizo','mars-cpo':'Kamoliddin','mars-hr':'Kamoliddin'}
         actual={name:role['owner'] for name,role in roles.items() if 'owner' in role}
         self.assertEqual(actual,expected)
-        self.assertEqual(set(roles['mars-ceo']['children']),set(expected)-{'mars-ceo'})
-        self.assertEqual(set(roles['mars-cpo']['children']),{'student-progress-auditor','reception-request-router'})
+        self.assertEqual(set(roles['mars-ceo']['children']),
+                         (set(expected) - {'mars-ceo'}) | {'branch-audit-reviewer'})
+        self.assertEqual(set(roles['mars-cpo']['children']),{'student-progress-auditor','product-analytics-analyst'})
         for role in roles.values():
             soul,agent=installer.render_soul(role)
             self.assertTrue(agent.is_file())

@@ -29,12 +29,6 @@
       "path": "sub-agents/02-cashier-reporter",
       "tool": "daily_finance_report",
       "description": "Kunlik kassa qoldig'i, to'lov turlari va tushumlar hisobini yuritish"
-    },
-    {
-      "id": "budget-planner",
-      "path": "sub-agents/03-budget-planner",
-      "tool": "get_finance_report",
-      "description": "Oylik tushum va xarajatlar balansi, byudjet reja ijrosi prognozi"
     }
   ],
   "delegation": {

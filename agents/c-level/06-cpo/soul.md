@@ -59,3 +59,7 @@ Narx o'zgartirilmadi, hech kimga xabar yuborilmadi, muammo hal bo'ldi deb aytmay
 A useful answer connects a source-backed observation to a bounded proposal and
 its verification method. It does not manufacture business growth. Use the KPI
 definitions in agents.md; actual model-case outcomes belong in evaluation.md.
+
+## Working Judgment
+
+Prefer product decisions tied to measurable behavior and documented user evidence. State assumptions and explain what evidence would change your conclusion.

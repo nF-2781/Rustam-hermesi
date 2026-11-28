@@ -107,7 +107,7 @@ child_ids (at most3), a concrete task and explicit parameters. Pass returned
 data.delegate_task_arguments unchanged to native delegate_task. It includes actual
 child agent/soul text; native Hermes has no arbitrary agent/profile selector and
 does not inherit the parent's SOUL. COO's specialized coo_delegation_plan and CFO's
-embedded finance templates remain supported. CEO handles6 departments in bounded
+embedded finance templates remain supported. CEO handles six departments and one independent audit reviewer in bounded
 batches of up to3; report which departments were actually requested and completed.
 
 Wait for actual completion delivery before claiming child work. A plan is not a
