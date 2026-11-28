@@ -743,6 +743,52 @@
         }
       },
       {
+        "name": "c_level_delegation_plan",
+        "description": "Prepare actual canonical child identities/contracts for native delegate_task. Direct children only, max three. Does not dispatch or send messages. Do not include credentials in task or parameters.",
+        "inputSchema": {
+          "properties": {
+            "parent_id": {
+              "title": "Parent Id",
+              "type": "string"
+            },
+            "child_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Child Ids",
+              "type": "array"
+            },
+            "task": {
+              "title": "Task",
+              "type": "string"
+            },
+            "parameters": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Parameters"
+            }
+          },
+          "required": [
+            "parent_id",
+            "child_ids",
+            "task"
+          ],
+          "title": "c_level_delegation_planArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
         "name": "branch_me",
         "description": "GET /api/branch/me after explicit login; retained original read tool.",
         "inputSchema": {
@@ -1009,6 +1055,55 @@
         }
       },
       {
+        "name": "coo_login",
+        "description": "Authenticate with explicit credentials or the authorized local .env account. Never returns credentials/token. Pass both phone and password, or neither.",
+        "inputSchema": {
+          "properties": {
+            "phone": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Phone"
+            },
+            "password": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Password"
+            },
+            "role": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Role"
+            }
+          },
+          "title": "loginArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
         "name": "students",
         "description": "List minimal authorized students from verified GET /students; omit phones and financial fields.",
         "inputSchema": {
@@ -1211,7 +1306,7 @@
     ],
     "utility_tools": [],
     "ttl_ms": 0,
-    "written_at": 1795521244.6996105,
+    "written_at": 1795529972.5271254,
     "cache_scope": "private"
   }
 }

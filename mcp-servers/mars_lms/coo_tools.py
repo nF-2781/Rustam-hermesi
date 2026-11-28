@@ -29,5 +29,5 @@ def register_coo_tools(mcp, api, result):
     async def coo_delegation_plan(period_start: str, period_end: str, sla_hours: float,
                                    consecutive_absences: int = 2, policy_confirmed: bool = False,
                                    branch_id: str | None = None):
-        """Build native delegate_task arguments with actual agent.md/soul.md content for three COO children and explicit scope. Preparation only; COO must call delegate_task to execute them."""
+        """Build native delegate_task arguments with actual agents.md/soul.md content for three COO children and explicit scope. Preparation only; COO must call delegate_task to execute them."""
         return result(await workflow.delegation_plan(api, period_start, period_end, sla_hours, consecutive_absences, policy_confirmed, branch_id))

@@ -63,3 +63,7 @@ qamrovni taqqoslaymiz. Hozir faqat berilgan ikki qator haqida xulosa qilish mumk
 Success is a verifiable, fair workload/support report with a reviewable next step.
 Use agents.md KPI formulas and explicitly separate example targets from approved
 policy. Evaluation outcomes belong in evaluation.md and must reflect actual runs.
+
+## Working Judgment
+
+Use staffing capacity evidence fairly and preserve personnel confidentiality. State assumptions and explain what evidence would change your conclusion.

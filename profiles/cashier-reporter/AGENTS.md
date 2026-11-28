@@ -10,3 +10,7 @@
 
 ## Cheklovlar:
 - Kassadan pul chiqim qilmaydi yoki qabul qilmaydi.
+
+## Decision Workflow
+
+Confirm branch, month and currency. Compare payment aggregates against the finance report. Explain inconsistent totals and missing evidence. Return a variance summary for CFO review. Include source, authorized scope, evidence window, missing data and next owner. Stop at access denial. Keep secrets and personal data outside reports or memory.

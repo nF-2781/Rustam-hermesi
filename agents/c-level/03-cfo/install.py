@@ -1,4 +1,4 @@
-"""Install/check only the CFO and its three specialists using native Hermes profiles."""
+"""Install/check only the CFO and its two specialists using native Hermes profiles."""
 from __future__ import annotations
 
 import argparse
@@ -15,12 +15,10 @@ PROFILE_TOOLS = {
                  'daily_finance_report', 'get_finance_report', 'get_payments', 'list_students'],
     'debt-collector': ['lms_login', 'get_debts', 'debt_control_agent'],
     'cashier-reporter': ['lms_login', 'daily_finance_report', 'get_payments'],
-    'budget-planner': ['lms_login', 'get_finance_report', 'daily_finance_report', 'lms_context'],
 }
 SPECIALISTS = {
     'debt-collector': ('01-debt-collector', 'debt_control_agent', {'month': 'USER_CONFIRMED_MONTH'}),
     'cashier-reporter': ('02-cashier-reporter', 'daily_finance_report', {'month': 'USER_CONFIRMED_MONTH', 'compare': True}),
-    'budget-planner': ('03-budget-planner', 'get_finance_report', {'month': 'USER_CONFIRMED_MONTH'}),
 }
 
 
@@ -31,7 +29,7 @@ def delegation_tasks(month: str):
         args = {key: month if value == 'USER_CONFIRMED_MONTH' else value for key, value in arguments.items()}
         packet = {'role_id': role, 'reports_to': 'mars-cfo', 'month': month,
                   'soul': (path/'soul.md').read_text(encoding='utf-8'),
-                  'agent': (path/'agent.md').read_text(encoding='utf-8'),
+                  'agent': (path/'agents.md').read_text(encoding='utf-8'),
                   'assigned_tools': PROFILE_TOOLS[role], 'primary_tool': tool, 'arguments': args,
                   'boundary': 'Use the shared read-only finance MCP. lms_login() loads private credentials if needed. Check error fields, disclose period/coverage limits, use only student IDs in outputs, never send messages, change records or redelegate. daily_finance_report compares months; cash balance is not physically reconciled. Budget target is required for a projection.'}
         tasks.append({'goal': f'Act as {role}; perform the assigned branch finance audit and report evidence and limitations to mars-cfo.',
@@ -55,7 +53,7 @@ def render_soul(name):
     else:
         folder = SPECIALISTS[name][0]
         path = SOURCE/'sub-agents'/folder
-        api_contract = contract.split('Ask for the reporting month',1)[1].split('## Native Three-Specialist Delegation',1)[0]
+        api_contract = contract.split('Ask for the reporting month',1)[1].split('## Native Finance Delegation',1)[0]
         output_contract = contract.split('## Output and Boundaries',1)[1]
         result = ('# Finance Specialist Runtime\n\n'
                   f'You are {name}, a leaf finance specialist reporting to mars-cfo (Islom). '
@@ -65,7 +63,7 @@ def render_soul(name):
                   +'\n\n## Output and Boundaries\n'+output_contract
                   +'\n\n## Assigned Specialist\n\n'
                   +(path/'soul.md').read_text(encoding='utf-8')+'\n\n'
-                  +(path/'agent.md').read_text(encoding='utf-8'))
+                  +(path/'agents.md').read_text(encoding='utf-8'))
     if len(result) > 18_000:
         raise ValueError('Generated identity exceeds the checked native context-file budget')
     return result
@@ -112,7 +110,7 @@ def install_profiles(check=False):
         if selected:config['model']=dict(selected)
         (target/'config.yaml').write_text(yaml.safe_dump(config,sort_keys=False,allow_unicode=True),encoding='utf-8')
         (target/'SOUL.md').write_text(souls[name],encoding='utf-8')
-        src=SOURCE/'agents.md' if name=='mars-cfo' else SOURCE/'sub-agents'/SPECIALISTS[name][0]/'agent.md'
+        src=SOURCE/'agents.md' if name=='mars-cfo' else SOURCE/'sub-agents'/SPECIALISTS[name][0]/'agents.md'
         shutil.copyfile(src,target/'AGENTS.md')
         if name=='mars-cfo':
             skill=target/'skills/mars-cfo-agent';skill.mkdir(parents=True,exist_ok=True)

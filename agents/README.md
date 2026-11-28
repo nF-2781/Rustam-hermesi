@@ -20,8 +20,8 @@ runtime/venv/Scripts/python.exe agents/install.py all --check
 .\hermes.bat dashboard --port 9120
 ```
 
-Open http://127.0.0.1:9120 and select a profile. Existing model/auth/history and root credentials are preserved. Seven C-level profiles plus five existing standalone specialists remain.
+Open http://127.0.0.1:9120 and select a profile. Existing model/auth/history and root credentials are preserved. Seven C-level profiles and seven standalone specialist profiles are managed by the installer. Three additional COO specialists run as delegated roles.
 
 ## Delegation
 
-CEO coordinates COO, CFO, CTO, CMO, CPO and HR, at most three direct departments per batch. COO and CFO each keep three specialists; CPO owns student-progress-auditor and reception-request-router. Native children inherit parent tools. HR and other leaves do not redelegate. See runtime.md for privacy and actual API limitations.
+CEO coordinates COO, CFO, CTO, CMO, CPO and HR and receives independent reports from branch-audit-reviewer. COO has three specialists, CFO and CPO each have two, and CMO and HR each have one. Delegate at most three direct assignments per batch. See registry.json and runtime.md for the current role definitions and tool boundaries.

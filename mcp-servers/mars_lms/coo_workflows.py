@@ -355,7 +355,7 @@ async def delegation_plan(api, period_start, period_end, sla_hours, consecutive_
         path = COO/'sub-agents'/folder
         try:
             soul = (path/'soul.md').read_text(encoding='utf-8')
-            agent = (path/'agent.md').read_text(encoding='utf-8')
+            agent = (path/'agents.md').read_text(encoding='utf-8')
         except OSError:
             return error(500, 'Installed role definition missing; reinstall COO from the project sources')
         args = {'branch_id': branch}

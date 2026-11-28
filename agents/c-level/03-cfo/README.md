@@ -11,12 +11,11 @@ and reception installer, then adding a CFO-specific entry point.
 | `mars-cfo` | Islom, CFO reporting to CEO Rustam | 8 finance tools + c_level_delegation_plan + native delegation |
 | `debt-collector` | Debts and reminder drafts | lms_login, get_debts, debt_control_agent |
 | `cashier-reporter` | Payment/finance reporting | lms_login, daily_finance_report, get_payments |
-| `budget-planner` | Monthly overview and qualified projections | lms_login, get_finance_report, daily_finance_report, lms_context |
 
-The CFO creates three native leaf tasks from the actual subordinate definitions
+The CFO creates two native leaf tasks from the actual subordinate definitions
 embedded in its generated SOUL. Standalone specialist dashboard profiles are also
 available. No separate per-child permissions are implied for native delegates:
-they inherit the CFO's9-tool whitelist, while standalone profiles have3/3/4.
+they inherit the CFO's nine-tool whitelist. Each standalone specialist has three tools.
 
 ## Install and Run
 

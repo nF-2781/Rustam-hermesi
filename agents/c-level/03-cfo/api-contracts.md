@@ -41,7 +41,7 @@ privately from `mcp-servers/mars_lms/.env`; no account secrets are copied to pro
 ## Runtime Integration
 
 `agents/c-level/03-cfo/install.py` creates only `mars-cfo`, `debt-collector`,
-`cashier-reporter` and `budget-planner`, using one existing MCP SDK/environment.
+and `cashier-reporter`, using one existing MCP SDK/environment.
 The CFO's generated SOUL embeds supported native delegation tasks and actual child
 role text. Shared finance whitelist8 for native delegates; standalone specialists
 have minimal toolsets3/3/4. See `README.md` for current setup and verification.

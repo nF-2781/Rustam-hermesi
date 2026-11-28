@@ -1,0 +1,265 @@
+Method,Path,Tags,Disposition,Mapped agents,Evidence
+DELETE,/api/branch/admins/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/api/branch/expenses/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/api/branch/groups/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/api/branch/payments/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/api/branch/students/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/api/finance/expenses/{id},Finance - Expenses,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/api/finance/payments/{id},Finance - Payments,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/api/finance/salaries/{id},Finance - Salaries,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/api/mentor/homework/{id},Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/api/tutor-bookings/{id},Tutor Bookings,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+DELETE,/students/me/extra-lessons/{id}/book,Student Self,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+GET,/admins,Admins,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/ai/analytics/attendance-summary,AI Analytics & MCP,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/ai/analytics/branch-overview,AI Analytics & MCP,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/ai/analytics/debtors-summary,AI Analytics & MCP,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/ai/analytics/finance-summary,AI Analytics & MCP,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/ai/analytics/student-performance,AI Analytics & MCP,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/assistant,Assistant,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/auth/me,Auth,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch,Branches,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/admins,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/attendance,Branch Admin,mapped-read,attendance-sentinel mars-coo,HTTP 200 (development GET probe)
+GET,/api/branch/attendance-confirmations,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/attendance-risks,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/audit-logs,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/courses,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/curriculum-topic-analytics,Branch Admin,mapped-read,mars-cpo mars-hr product-analytics-analyst student-progress-auditor,HTTP 200 (development GET probe)
+GET,/api/branch/debtors,Branch Admin,mapped-read,debt-collector mars-cfo,HTTP 200 (development GET probe)
+GET,/api/branch/demand-stats,Branch Admin,mapped-read,mars-cmo,HTTP 200 (development GET probe)
+GET,/api/branch/directions,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/expenses,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/expenses/{id},Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/feature-analytics,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/groups,Branch Admin,mapped-read,enrollment-analyst mars-cfo mars-cmo mars-coo mars-cpo mars-cto mars-hr room-schedule-optimizer workforce-capacity-analyst,HTTP 200 (development GET probe)
+GET,/api/branch/groups/{id},Branch Admin,mapped-read,mars-coo room-schedule-optimizer,OpenAPI; live operation not probed in this check
+GET,/api/branch/inactive-students,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/me,Branch Admin,mapped-read,attendance-sentinel branch-audit-reviewer cashier-reporter debt-collector enrollment-analyst mars-ceo mars-cfo mars-cmo mars-coo mars-cpo mars-cto mars-hr room-schedule-optimizer sla-request-monitor workforce-capacity-analyst,HTTP 200 (development GET probe)
+GET,/api/branch/mentors,Branch Admin,mapped-read,mars-hr workforce-capacity-analyst,HTTP 200 (development GET probe)
+GET,/api/branch/noise-analytics,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/overview,Branch Admin,mapped-read,cashier-reporter debt-collector enrollment-analyst mars-cfo mars-cmo mars-cpo mars-cto mars-hr workforce-capacity-analyst,HTTP 200 (development GET probe)
+GET,/api/branch/parents,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/payments,Branch Admin,mapped-read,cashier-reporter mars-cfo mars-cmo,HTTP 200 (development GET probe)
+GET,/api/branch/payments/{id},Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/payments/{id}/receipt,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/reports/groups,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/staff-accounts,Branch Staff,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/status-requests,Branch Admin,mapped-read,enrollment-analyst mars-cmo mars-coo mars-cpo sla-request-monitor,HTTP 200 (development GET probe)
+GET,/api/branch/students,Branch Admin,mapped-read,enrollment-analyst mars-cfo mars-cmo mars-cpo,HTTP 200 (development GET probe)
+GET,/api/branch/students/{id},Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/students/{id}/payments,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/students/{id}/transferred-summary,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/students/{id}/transfers,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/substitutions,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/transfers,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/waitlist,Branch Admin,mapped-read,enrollment-analyst mars-cmo mars-cpo,HTTP 200 (development GET probe)
+GET,/api/branch/workload-planning,Branch Admin,mapped-read,mars-coo mars-hr workforce-capacity-analyst,HTTP 200 (development GET probe)
+GET,/api/finance/debtors,Finance - Debtors,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/expenses,Finance - Expenses,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/expenses/{id},Finance - Expenses,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/overview,Finance - Analytics,mapped-read,cashier-reporter mars-cfo,OpenAPI; live operation not probed in this check
+GET,/api/finance/owner/mentor-earnings,Finance - Analytics,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/owner/monthly-fees,Finance - Analytics,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/owner/summary,Finance - Analytics,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/payments,Finance - Payments,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/payments/{id},Finance - Payments,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/reports/branches,Finance - Analytics,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/salaries,Finance - Salaries,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/salaries/{id},Finance - Salaries,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/finance/staff,Finance - Staff,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/health,Health,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/attendance,Attendance,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/audit-logs,Audit,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/balance,Finance,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/grades,Grades,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/group,Group,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/leaderboard,Group,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/mentor,Profile,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/payments/history,Finance,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/profile,Profile,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/space,Intern Space,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/tasks,Tasks,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/tasks/{id},Tasks,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/intern/tasks/{id}/status,Tasks,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/attendance,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/attendance-risks,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/discussions,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/discussions/{id},Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/earnings,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/extra-lessons,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/groups,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/groups/{id},Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/homework,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/homework/{id},Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/inactive-students,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/lessons,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/lessons/{id}/diagnostic,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/me,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/noise-reports,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/notifications,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/projects,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/projects/{id},Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/students/{id},Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/mentor/substitutions,Mentor Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/parent/children/{childId}/attendance,Parent,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/parent/children/{childId}/grades,Parent,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/parent/children/{childId}/homework,Parent,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/parent/children/{childId}/notifications,Parent,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/parent/children/{childId}/payments,Parent,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/parent/children/{childId}/schedule,Parent,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/parent/children/{childId}/space,Parent,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/parent/children/{childId}/summary,Parent,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/parent/me,Parent,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/payments,Payments,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/rating,Rating,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/student,Student API,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/student-portal/billing,Student Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/student-portal/me,Student Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/student-portal/payments,Student Portal,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/teams,Teams,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/tutor-bookings/my,Tutor Bookings,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/tutor-bookings/tutors,Tutor Bookings,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/tutor-bookings/workspace,Tutor Bookings,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/workspace/me,Role Workspace,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/workspace/overview,Role Workspace,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/workspace/sections/logs/export,Role Workspace,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/workspace/sections/{name},Role Workspace,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/attendance,Attendance,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/attendance/group/{groupId},Attendance,mapped-read,mars-cpo student-progress-auditor,OpenAPI; live operation not probed in this check
+GET,/groups,Groups,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/homework,Homework,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/homework/group/{groupId},Homework,mapped-read,mars-cpo student-progress-auditor,OpenAPI; live operation not probed in this check
+GET,/mentors,Mentors,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/parents/{parentId},Parents,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/parents/{parentId}/children,Parents,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/parents/{parentId}/children/{studentId}/attendance,Parents,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/parents/{parentId}/children/{studentId}/grades,Parents,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/parents/{parentId}/children/{studentId}/homework,Parents,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/parents/{parentId}/children/{studentId}/schedule,Parents,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/parents/{parentId}/notifications,Parents,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students,Students,mapped-read,mars-cpo student-progress-auditor,HTTP 200 (development GET probe)
+GET,/students/me,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/attendance,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/extra-lessons,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/grades,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/group,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/homework,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/lessons/{id}/diagnostic,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/notifications,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/payments,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/progress,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/schedule,Student Self,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/students/me/space,Student Space,unmapped-read,,OpenAPI; live operation not probed in this check
+PATCH,/api/auth/profile,Auth,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/admins/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/curriculum-topic-review,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/expenses/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/feature-feedback/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/groups/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/noise-incidents/{id}/resolve,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/parents/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/payments/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/rooms/{id}/acoustics,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/staff-accounts/{role}/{id},Branch Staff,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/students/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/branch/waitlist/{id},Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/finance/payments/{id}/status,Finance - Payments,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/finance/salaries/{id}/status,Finance - Salaries,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/mentor/discussions/{id}/solutions/{solutionId}/review,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/mentor/homework/{id},Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/mentor/homework/{id}/grade,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/mentor/lessons/{id}/reschedule,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/mentor/notifications/{id}/read,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/tutor-bookings/{id}/status,Tutor Bookings,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/api/workspace/groups/{id}/schedule,Role Workspace,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/parents/{parentId}/notifications/{notificationId}/read,Parents,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/students/me,Student Self,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/students/me/homework/{id}/submission,Student Self,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/students/me/notifications/{id}/read,Student Self,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PATCH,/students/{studentId}/password,Students,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/admins/create,Admins,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/assistant,Assistant,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/auth/login,Auth,operator-authentication,attendance-sentinel branch-audit-reviewer cashier-reporter debt-collector enrollment-analyst mars-ceo mars-cfo mars-cmo mars-coo mars-cpo mars-cto mars-hr product-analytics-analyst room-schedule-optimizer sla-request-monitor student-progress-auditor workforce-capacity-analyst,HTTP 200 (development login; required for probe)
+POST,/api/auth/logout,Auth,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/auth/refresh,Auth,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/admins,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/attendance-risks/{id}/resolve,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/attendance/{id}/resolve,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/create,Branches,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/debtors,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/directions,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/expenses,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/expenses/{id}/void,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/feature-feedback,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/groups,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/groups/{id}/students,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/groups/{id}/students/{studentId}/freeze,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/groups/{id}/students/{studentId}/remove,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/noise-incidents,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/parents,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/payments,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/payments/{id}/void,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/staff-accounts,Branch Staff,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/students,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/students/{id}/freeze-current,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/students/{id}/transfer,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/substitutions,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/substitutions/{id}/cancel,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/waitlist,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/waitlist/{id}/enroll,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/chat,Chat,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/finance/expenses,Finance - Expenses,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/finance/payments,Finance - Payments,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/finance/salaries,Finance - Salaries,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/finance/staff,Finance - Staff,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/intern/attendance/check-in,Attendance,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/intern/attendance/check-out,Attendance,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/intern/space/checkin,Intern Space,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/intern/space/quests/{key}/claim,Intern Space,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/intern/tasks/{id}/submit,Tasks,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/attendance,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/attendance-risks/{id}/resolve,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/code-compare,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/discussions,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/discussions/{id}/solutions,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/extra-lessons,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/extra-lessons/{id}/cancel,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/homework,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/lessons,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/lessons/{id}/diagnostic,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/lessons/{id}/noise-report,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/notifications/read-all,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/projects,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/projects/{id}/defend,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/students/{id}/notes,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/substitutions/request,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/mentor/test-cases/run,Mentor Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/payments,Payments,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/student-portal/login,Student Portal,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/teams,Teams,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/tutor-bookings,Tutor Bookings,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/workspace/lessons,Role Workspace,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/attendance/create,Attendance,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/groups/create,Groups,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/homework/create,Homework,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/homework/{id}/submit,Homework,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/mentors/create,Mentors,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/parents/create,Parents,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/parents/login,Parents,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/parents/{parentId}/children,Parents,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/parents/{parentId}/notifications,Parents,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/students/create,Students,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/students/me/attendance/{id}/respond,Student Self,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/students/me/extra-lessons/{id}/book,Student Self,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/students/me/homework/{id}/resubmit,Student Self,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/students/me/homework/{id}/submit,Student Self,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/students/me/lessons/{id}/diagnostic/submit,Student Self,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/students/me/space/checkin,Student Space,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/students/me/space/quests/{key}/claim,Student Space,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PUT,/api/finance/expenses/{id},Finance - Expenses,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PUT,/api/finance/payments/{id},Finance - Payments,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PUT,/api/intern/profile/update,Profile,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PUT,/api/intern/space/theme,Intern Space,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PUT,/api/student,Student API,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+PUT,/students/me/space/theme,Student Space,unmapped-non-GET,,OpenAPI; live operation not probed in this check

@@ -17,7 +17,7 @@ def catalog():
     roles={r['id']:dict(r) for r in data['roles']}
     roles['mars-ceo']['tools']=sorted({t for r in roles.values() for t in r['tools']}|{'c_level_delegation_plan'})
     for r in data['specialists']:
-        if r.get('standalone'):roles[r['id']]=dict(r,children=[],mission='MARS scoped leaf specialist')
+        if r.get('standalone'):roles[r['id']]=dict(r, children=[], mission=r.get('mission', 'MARS scoped leaf specialist'))
     return roles
 
 def finance_module():
@@ -31,10 +31,10 @@ def render_soul(role):
     runtime=(SOURCE/'runtime.md').read_text(encoding='utf-8')
     result=(path/'soul.md').read_text(encoding='utf-8')+'\n\n'+agent.read_text(encoding='utf-8')+'\n\n'+runtime
     if role['id']=='mars-ceo':
-        result+='\n\n## Department Routing\n\n'+json.dumps([{k:r[k] for k in ['id','title','contact','owner']} for r in catalog().values() if r['id'] in role['children']],ensure_ascii=False)
+        result+='\n\n## Department Routing\n\n'+json.dumps([{k:r[k] for k in ['id','title','contact','owner']} for r in catalog().values() if r['id'] in role['children'] and 'title' in r],ensure_ascii=False)
     if role['id']=='mars-cfo':
         result+='\n\n## Native Finance Delegation Arguments\n\n'+json.dumps({'tasks':finance_module().delegation_tasks('USER_CONFIRMED_MONTH')},ensure_ascii=False)
-    if role['id'] in ['debt-collector','cashier-reporter','budget-planner']:
+    if role['id'] in ['debt-collector','cashier-reporter']:
         result=finance_module().render_soul(role['id'])+'\n\n'+runtime
     if len(result)>18000:raise ValueError(f"SOUL budget exceeded: {role['id']} ({len(result)})")
     return result,agent
