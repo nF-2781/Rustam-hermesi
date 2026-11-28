@@ -29,7 +29,12 @@ Thumbs.db
 /cache/
 
 
-# Local credentials and generated root state (preserve files, do not commit)
+# Credentials and lock files
+.env
+auth.json
+*.lock
+
+# Local runtime state
 /profiles/*/skills/.hub/
 /runtime/backups/
 /runtime/aios-pilot/
