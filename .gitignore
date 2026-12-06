@@ -15,6 +15,7 @@ Thumbs.db
 # Tracked bo'lib qolgan bo'lsa: git rm --cached <fayl>
 .env
 **/.env
+.env*.local
 !**/.env.example
 !**/.env.template
 auth.json

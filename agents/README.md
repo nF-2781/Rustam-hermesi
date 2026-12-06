@@ -29,7 +29,7 @@ CEO (mars-ceo) — Rustam
 ├── CMO (mars-cmo) — Muhammadrizo: o'sish
 │   ├── lead-nurturer
 │   └── growth-analyst
-├── CPO (mars-cpo) — Muhammadsolih: mahsulot
+├── CPO (mars-cpo) — Miraziz: mahsulot (Muhammadsolih chiqarilmoqda)
 │   ├── product-analyst
 │   └── quality-coordinator
 └── HR (mars-hr) — Muhammadali "Chihuahua": odamlar

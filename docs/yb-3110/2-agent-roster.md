@@ -2,7 +2,7 @@
 
 **Jamoa:** Mars | **Topshiruvchi:** @bmt_430 | **Muddat:** 24.11.2026, 18:40
 **Team Lead:** Rustam (@rustam106) — CEO agenti (`mars-ceo`)
-**Holat:** 7 a'zo, 7 agent — barcha fayl repo'da. Ustoz `ceo` va `cto` fayllarini qabul qilgan;
+**Holat:** 8 a'zo, 7 agent (CPO ikki kishida) — barcha fayl repo'da. Ustoz `ceo` va `cto` fayllarini qabul qilgan;
 `coo` Kamollidin branchidagi ishi asosida birlashtirildi va **Team Lead o'z qabulidan o'tkazdi**
 (23.11: 5 ta read-only tool + 3 sub-agent, jonli audit o'tdi); `cfo` Islom branchidan
 birlashtirildi (24.11: 3 sub-agent, api-contracts, hierarchy); qolgan 3 rol fayli a'zo
@@ -35,8 +35,14 @@ lekin har bir `agents.md` da ularning joyi allaqachon belgilangan.
 | 3 | Islom | @vxrnox | https://github.com/muxsimovislom98-sketch | `mars-cfo` | CFO | "Pul: tushum, qarzdorlik, xarajat, qoldiq" |
 | 4 | Saidabzal | @Saidabza1 | https://github.com/vmio75494-bot | `mars-cto` | CTO | "Platforma (MCP, backend, dashboard, agentlar) sog'lommi?" |
 | 5 | Muhammadrizo | @rizo_x7k | https://github.com/rizo04684-sudo | `mars-cmo` | CMO | "O'sish: yangi o'quvchi, waitlist, murojaatlar" |
-| 6 | Muhammadsolih | @muhammad_solih13 | https://github.com/muhammadsolihtolqinxojaev13-bot | `mars-cpo` | CPO | "Mahsulot: o'quvchi tajribasi, sifat, takliflar" |
-| 7 | Muhammadali "Chihuahua" | Chihuahua | https://github.com/muhammadali850 | `mars-hr` | HR | "Odamlar: mentor yuklamasi, sifat, onboarding" |
+| 6 | Muhammadsolih | @muhammad_solih13 | https://github.com/muhammadsolihtolqinxojaev13-bot | `mars-cpo` | CPO — *chiqayotgan* | "Mahsulot: o'quvchi tajribasi, sifat, takliflar" |
+| 7 | Miraziz | @miraziz_017 | https://github.com/ubaydullayevmiraziz2012-tech | `mars-cpo` | CPO — *yangi* | "Mahsulot: o'quvchi tajribasi, sifat, takliflar" |
+| 8 | Muhammadali "Chihuahua" | Chihuahua | https://github.com/muhammadali850 | `mars-hr` | HR | "Odamlar: mentor yuklamasi, sifat, onboarding" |
+
+> **Nega bitta lavozimga ikki kishi (CPO):** Muhammadsolih hozir amalda ishlamayapti;
+> u qisqa muddatdan keyin jamoadan chiqariladi. O'rniga **Miraziz** (@miraziz_017,
+> `mars-cpo`) qo'shildi. Miraziz chiqarish yakunlangach CPO'ning yagona egasi bo'ladi;
+> shu vaqtgacha `agents/cpo/` fayllari ikkalasiga ham tegishli.
 
 > **CEO — o'z jamoamizdan:** Rustam (@rustam106, https://github.com/ahshdhdh) — Team Lead.
 > Boshqa jamoadan olingan `@jamkaILZ` bu hujjatdan butunlay olib tashlandi.
@@ -57,7 +63,8 @@ agents/
   cto/soul.md  cto/agents.md      ← ✅ mazmun qabul (namuna — Rustam; egasi Saidabzal tasdiqlaydi)
   cto/charter.md                  ← Saidabzalning batafsil CTO charteri (repo yo'li va ierarxiyasi tuzatilgan)
   cmo/soul.md  cmo/agents.md      ← skelet: Muhammadrizo o'zi yozadi/tasdiqlaydi
-  cpo/soul.md  cpo/agents.md      ← skelet: Muhammadsolih o'zi yozadi/tasdiqlaydi
+  cpo/soul.md  cpo/agents.md      ← skelet: egasi Miraziz (@miraziz_017) — o'zi yozadi/tasdiqlaydi
+                                       (Muhammadsolih chiqarilmoqda, fayl unga o'tmaydi)
   hr/soul.md   hr/agents.md       ← skelet: Muhammadali o'zi yozadi/tasdiqlaydi
   install.sh         — soul.md + agents.md → Hermes profil SOUL.md
 ```

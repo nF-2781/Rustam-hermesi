@@ -24,7 +24,7 @@ yozmaguncha "bajarildi" hisoblanmaydi (§8, §11).
 | 7 | Jonli suhbat namunasi (4-band) | ✅ `mars-cto` profili bilan o'tkazildi | shu fayl, §7 |
 | 8 | Yangi rol: Rustam — CEO, `agents/ceo/` | ✅ **qabul** (o'zi yozgan, vaqt hisobga olindi) | `agents/ceo/soul.md`, `agents/ceo/agents.md` |
 
-## 2. Jamoa va agentlar (7 kishi — 7 agent)
+## 2. Jamoa va agentlar (8 kishi — 7 agent; CPO ikki kishida)
 
 | # | Ism | Telegram | GitHub | Agent | Lavozim |
 |---|---|---|---|---|---|
@@ -33,8 +33,11 @@ yozmaguncha "bajarildi" hisoblanmaydi (§8, §11).
 | 3 | Islom | @vxrnox | https://github.com/muxsimovislom98-sketch | `mars-cfo` | CFO |
 | 4 | Saidabzal | @Saidabza1 | https://github.com/vmio75494-bot | `mars-cto` | CTO |
 | 5 | Muhammadrizo | @rizo_x7k | https://github.com/rizo04684-sudo | `mars-cmo` | CMO |
-| 6 | Muhammadsolih | @muhammad_solih13 | https://github.com/muhammadsolihtolqinxojaev13-bot | `mars-cpo` | CPO |
-| 7 | Muhammadali (Chihuahua) | Chihuahua | https://github.com/muhammadali850 | `mars-hr` | HR |
+| 6 | Muhammadsolih | @muhammad_solih13 | https://github.com/muhammadsolihtolqinxojaev13-bot | `mars-cpo` | CPO (chiqayotgan) |
+| 7 | Miraziz | @miraziz_017 | https://github.com/ubaydullayevmiraziz2012-tech | `mars-cpo` | CPO (yangi) |
+| 8 | Muhammadali (Chihuahua) | Chihuahua | https://github.com/muhammadali850 | `mars-hr` | HR |
+
+> CPO ikki kishida: Muhammadsolih ishlamayapti va tez orada chiqariladi, o'rniga Miraziz qo'shildi.
 
 Ierarxiya: **CEO → C-level → sub-agentlar** (sub-agentlar `agents.md` ichida belgilangan).
 
