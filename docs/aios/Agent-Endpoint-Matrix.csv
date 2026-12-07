@@ -10,7 +10,9 @@ mars-coo,profile,coo_attendance_audit,GET,/api/branch/me,HTTP 200 (development G
 mars-coo,profile,coo_attendance_audit,GET,/api/branch/attendance,HTTP 200 (development GET probe)
 mars-coo,profile,coo_schedule_audit,GET,/api/branch/me,HTTP 200 (development GET probe)
 mars-coo,profile,coo_schedule_audit,GET,/api/branch/groups,HTTP 200 (development GET probe)
-mars-coo,profile,coo_schedule_audit,GET,/api/branch/groups/{id},OpenAPI; live operation not probed in this check
+mars-coo,profile,coo_schedule_audit,GET,/api/branch/groups/{id},HTTP 200 (2026-12-07 COO GET probe)
+mars-coo,profile,coo_capacity_snapshot,GET,/api/branch/me,HTTP 200 (2026-12-07 COO GET probe)
+mars-coo,profile,coo_capacity_snapshot,GET,/api/branch/workload-planning,HTTP 200 (2026-12-07 COO GET probe)
 mars-coo,profile,coo_status_request_sla,GET,/api/branch/me,HTTP 200 (development GET probe)
 mars-coo,profile,coo_status_request_sla,GET,/api/branch/status-requests,HTTP 200 (development GET probe)
 mars-coo,guarded-kanban,pilot_room_capacity,GET,/api/branch/me,HTTP 200 (development GET probe)
@@ -92,7 +94,7 @@ room-schedule-optimizer,profile,login,POST,/api/auth/login,HTTP 200 (development
 room-schedule-optimizer,profile,coo_branch_context,GET,/api/branch/me,HTTP 200 (development GET probe)
 room-schedule-optimizer,profile,coo_schedule_audit,GET,/api/branch/me,HTTP 200 (development GET probe)
 room-schedule-optimizer,profile,coo_schedule_audit,GET,/api/branch/groups,HTTP 200 (development GET probe)
-room-schedule-optimizer,profile,coo_schedule_audit,GET,/api/branch/groups/{id},OpenAPI; live operation not probed in this check
+room-schedule-optimizer,profile,coo_schedule_audit,GET,/api/branch/groups/{id},HTTP 200 (2026-12-07 COO GET probe)
 sla-request-monitor,profile,login,POST,/api/auth/login,HTTP 200 (development login; required for probe)
 sla-request-monitor,profile,coo_branch_context,GET,/api/branch/me,HTTP 200 (development GET probe)
 sla-request-monitor,profile,coo_status_request_sla,GET,/api/branch/me,HTTP 200 (development GET probe)

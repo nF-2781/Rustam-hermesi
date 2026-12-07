@@ -14,7 +14,7 @@ class LoginCompatibilityTests(unittest.IsolatedAsyncioTestCase):
     async def test_alias_uses_same_client_and_preserves_explicit_role_with_saved_credentials(self):
         api=SimpleNamespace(login=AsyncMock(return_value={'success':True,'status':200}))
         server=FastMCP('fixture')
-        with patch.object(profile_tools,'LMSClient',return_value=api),patch.object(profile_tools,'read_settings',return_value={'MARS_PHONE':'fixture','MARS_PASSWORD':'fixture','MARS_ROLE':'saved-role'}):
+        with patch.object(profile_tools,'LMSClient',return_value=api),patch.object(profile_tools,'profile_settings',return_value={'MARS_PHONE':'fixture','MARS_PASSWORD':'fixture','MARS_ROLE':'saved-role'}):
             profile_tools.register_profile_tools(server)
             register_coo(server)
             login=server._tool_manager.get_tool('login').fn
@@ -22,7 +22,7 @@ class LoginCompatibilityTests(unittest.IsolatedAsyncioTestCase):
             self.assertIs(login,alias)
             await alias(role='explicit-role')
             api.login.assert_awaited_once_with('fixture','fixture','explicit-role')
-        self.assertEqual(len(await server.list_tools()),21)
+        self.assertEqual(len(await server.list_tools()),22)
 
 class HierarchyTests(unittest.TestCase):
     def test_direct_department_context_contains_real_identity_and_contract(self):
