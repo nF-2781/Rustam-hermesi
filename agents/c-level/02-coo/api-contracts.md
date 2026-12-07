@@ -8,7 +8,8 @@ underlying OpenAPI source. The browser reader could not render `/api-docs`.
 Cross-checked source in `C:/Users/Asus/Desktop/MARS-LMS/mars-backend/src`:
 `router/branchAdmin.router.js`, `router/branchAdminExtra.router.js`,
 `models/attendance.models.js`, `models/studentStatusRequest.model.js`,
-`models/group.models.js`. Credentials stay in `mcp-servers/mars_lms/.env`.
+`models/group.models.js`. The project `.env` supplies the default account.
+Existing installations can fall back to `mcp-servers/mars_lms/.env`.
 
 ## Read Contracts
 
@@ -20,7 +21,7 @@ Cross-checked source in `C:/Users/Asus/Desktop/MARS-LMS/mars-backend/src`:
 | GET `/api/branch/groups/{id}` | Branch-scoped group detail includes room/schedule; student fields are discarded |
 | GET `/api/branch/attendance` | Paginated attendance, group/student/date filters; no actual class-start event |
 | GET `/api/branch/status-requests` | Paginated frozen-status applications; status pending/approved/rejected; not a generic inbox |
-| GET `/api/branch/workload-planning` | Existing `get_room_plan` uses this planning estimate; not proof of room availability |
+| GET `/api/branch/workload-planning` | `coo_capacity_snapshot` returns counts and gaps for branch planning. Dated room or mentor availability remains unknown. |
 
 Authenticated live checks returned 200 for branch identity, groups, attendance,
 pending status requests and workload planning. Native Hermes calls to all five
@@ -29,6 +30,13 @@ three role packets passed the current native delegate_task schema/normalizer and
 output-schema validation; actual LLM child execution was not run. No approval or mutation
 route is exposed to COO. Source GET `/api/branch/attendance-risks` performs a scan
 with persistence in this backend, so it is deliberately excluded.
+
+On 2026-12-07 the deployed OpenAPI and all seven operations in the table were
+checked again. The native COO profile discovered login and six COO tools.
+All seven calls returned 200 using the project .env login. A request for a
+different branch returned 403. The capacity tool projects counts only. The
+delegation plan prepared three tasks. Model inference requires an active Nous
+session.
 
 ## Evidence Rules
 
@@ -44,5 +52,5 @@ with persistence in this backend, so it is deliberately excluded.
 ## Newly Added Tools
 
 `coo_branch_context`, `coo_attendance_audit`, `coo_schedule_audit`,
-`coo_status_request_sla`, `coo_delegation_plan`. The last tool prepares role context;
+`coo_capacity_snapshot`, `coo_status_request_sla`, `coo_delegation_plan`. The last tool prepares role context;
 native Hermes `delegate_task` actually launches the three children.

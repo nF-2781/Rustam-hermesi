@@ -1,11 +1,10 @@
 """Scoped progress/reception tools registered on the shared MCP server."""
 import json
 import os
-from pathlib import Path
 
 from mcp.types import CallToolResult, TextContent
 from scoped_client import DEFAULT_API_URL, LMSClient
-from scoped_settings import read_settings
+from scoped_settings import profile_settings
 import agent_workflows as workflow
 from coo_tools import register_coo_tools
 
@@ -18,7 +17,8 @@ def result(payload):
 def register_profile_tools(mcp):
     if getattr(mcp, '_mars_profiles_registered', False):
         return
-    api = LMSClient(os.environ.get('MARS_API_URL', DEFAULT_API_URL),
+    settings = profile_settings()
+    api = LMSClient(settings.get('MARS_API_URL') or DEFAULT_API_URL,
                     timeout=float(os.environ.get('MARS_API_TIMEOUT_SECONDS', '20')))
     register_coo_tools(mcp, api, result)
     from hierarchy_tools import register_hierarchy_tools
@@ -56,12 +56,12 @@ def register_profile_tools(mcp):
 
     @mcp.tool()
     async def login(phone: str | None = None, password: str | None = None, role: str | None = None):
-        """Authenticate with explicit credentials or the authorized local .env account. Never returns credentials/token. Pass both phone and password, or neither."""
+        """Call with no arguments to use the project .env account. Never request credentials or tokens in chat."""
         if (phone is None) != (password is None):
             return result(LMSClient.error(400, 'Pass both phone and password, or neither'))
         if phone is None:
-            settings = read_settings(Path(__file__).with_name('.env'))
-            phone, password = settings.get('MARS_PHONE', ''), settings.get('MARS_PASSWORD', '')
+            phone = settings.get('MARS_PHONE') or settings.get('MARS_EMAIL') or ''
+            password = settings.get('MARS_PASSWORD', '')
             role = role or settings.get('MARS_ROLE')
         return result(await api.login(phone, password, role))
 

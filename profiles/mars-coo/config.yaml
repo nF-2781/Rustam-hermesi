@@ -13,6 +13,7 @@ mcp_servers:
       - coo_delegation_plan
       - coo_attendance_audit
       - coo_schedule_audit
+      - coo_capacity_snapshot
       - coo_status_request_sla
       prompts: false
       resources: false

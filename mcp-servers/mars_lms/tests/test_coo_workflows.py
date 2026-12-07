@@ -229,6 +229,8 @@ class ContractTests(unittest.IsolatedAsyncioTestCase):
                 elif self.path=='/api/branch/groups/'+GROUP:body={'group':{'_id':GROUP,'room':ROOM,'mentor':MENTOR,'schedule':'Du 18:00-20:00'}}
                 elif self.path.startswith('/api/branch/status-requests'):body={'requests':[{'_id':'r','student':STUDENT,'status':'pending','createdAt':'2025-01-01T00:00:00Z'}],'pagination':{'total':1}}
                 elif self.path.startswith('/api/branch/attendance'):body={'attendance':[], 'pagination':{'total':0}}
+                elif self.path=='/api/branch/workload-planning':
+                    body={'planning':{'overview':{'totalRooms':0,'totalMentors':2},'mentors':[{'phone':'private'}]}}
                 else:return self.reply(404,{'success':False})
                 self.reply(200,{'success':True,**body})
             def log_message(self,*args):pass
@@ -237,11 +239,16 @@ class ContractTests(unittest.IsolatedAsyncioTestCase):
         try:
             params=StdioServerParameters(command=sys.executable,args=[str(ROOT/'server.py')],env={'MARS_API_URL':f'http://127.0.0.1:{backend.server_port}'})
             async with connected_client(params) as client:
-                self.assertEqual(len((await client.list_tools()).tools),43)
+                self.assertEqual(len((await client.list_tools()).tools),44)
                 denied=await client.call_tool('coo_branch_context',{})
                 self.assertTrue(denied.isError);self.assertEqual(calls,[])
                 logged=await client.call_tool('coo_login',{'phone':'fixture','password':'fixture'})
                 self.assertFalse(logged.isError)
+                capacity=await client.call_tool('coo_capacity_snapshot',{})
+                self.assertFalse(capacity.isError)
+                self.assertEqual(capacity.structuredContent['data']['counts'], {'totalRooms':0,'totalMentors':2})
+                self.assertEqual(capacity.structuredContent['data']['dated_availability'], 'unverified')
+                self.assertNotIn('private', json.dumps(capacity.structuredContent))
                 arguments={'period_start':'2025-01-01','period_end':'2025-01-31'}
                 for tool,args in [('coo_branch_context',{}),('coo_attendance_audit',arguments),
                                   ('coo_schedule_audit',{}),('coo_status_request_sla',{'sla_hours':24}),
