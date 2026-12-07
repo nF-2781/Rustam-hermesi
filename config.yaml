@@ -1,7 +1,6 @@
 model:
-  provider: openai-codex
-  base_url: https://chatgpt.com/backend-api/codex
-  default: gpt-6.1-terra
+  provider: nous
+  default: qwen/qwen4-max:free
 web:
   backend: nous
 browser:

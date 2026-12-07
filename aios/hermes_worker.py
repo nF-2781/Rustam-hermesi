@@ -11,6 +11,8 @@ from pilot import ROOT
 from policy import SLOT_ENDPOINT, STEPS, assess_availability, assess_scoped, decision
 
 SERVER = "mars_pilot_guard"
+PROVIDER = "nous"
+MODEL = "qwen/qwen4-max:free"
 ENDPOINTS = {
     "demand": ("/api/branch/waitlist", "response_page_only"),
     "rooms": ("/api/branch/workload-planning", "branch_summary_only"),
@@ -20,25 +22,32 @@ ENDPOINTS = {
 
 def current_inference():
     import yaml
-    from hermes_cli.auth_codex import _codex_access_token_is_expiring
+    from hermes_cli.auth_nous import _nous_invoke_jwt_is_usable
 
     settings = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    model = settings["model"]
-    provider = model.get("provider")
-    if provider != "openai-codex" or not model.get("default"):
-        raise ValueError("The isolated pilot currently supports the configured root OpenAI Codex provider")
-    model = {key: model[key] for key in ("provider", "default", "base_url") if key in model}
-    auth = json.loads((ROOT / "auth.json").read_text(encoding="utf-8"))
-    entry = auth.get("providers", {}).get(provider, {})
-    token = entry.get("tokens", {}).get("access_token")
-    if not token or _codex_access_token_is_expiring(token, 600):
-        raise ValueError("Refresh the configured Codex login before starting parallel pilot workers")
-    # The parallel copies share an access token, but cannot spend a rotating
-    # refresh token or write back credentials to the main Hermes home.
-    selected = {"version": auth.get("version", 1), "providers": {provider: {
-        **entry, "tokens": {**entry["tokens"], "refresh_token": "isolated-worker-refresh-disabled"},
-    }}}
+    model = {"provider": PROVIDER, "default": MODEL}
+    if any(settings["model"].get(key) != value for key, value in model.items()):
+        raise ValueError("The isolated pilot requires the project's Nous Qwen model")
+    auth = json.loads((ROOT / "auth.json").read_text(encoding="utf-8-sig"))
+    entry = auth.get("providers", {}).get(PROVIDER, {})
+    if not _nous_invoke_jwt_is_usable(
+            entry.get("access_token"), scope=entry.get("scope"),
+            expires_at=entry.get("expires_at"), min_ttl_seconds=600):
+        raise ValueError("Sign in to Nous Portal before starting the isolated pilot")
+    # Give workers only the inference token and the metadata the resolver needs.
+    selected = {"version": auth.get("version", 1), "active_provider": PROVIDER,
+                "providers": {PROVIDER: {key: entry[key] for key in
+                    ("access_token", "scope", "expires_at", "inference_base_url", "portal_base_url",
+                     "token_type", "client_id") if key in entry}}}
     return model, selected
+
+
+def worker_environment(home):
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith(("HERMES_", "MARS_"))}
+    env.update(HERMES_HOME=str(home), HERMES_SHARED_AUTH_DIR=str(home / "shared"),
+               PYTHONPATH=str(ROOT / "hermes-agent"), PYTHONIOENCODING="utf-8")
+    return env
 
 
 def read_receipt(path, task, step, scope):
@@ -138,13 +147,9 @@ async def hermes_turn(task, step, scope, db_path, token, parents, inference):
             expected, proof = decision(scope, parents)
             prompt += (f"Review the receipts and return exactly {expected}, the policy decision. "
                        "A proposal is for human review only. There is no authorization to open a group.")
-        env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("HERMES_", "MARS_"))}
-        env.update(HERMES_HOME=str(home), PYTHONPATH=str(ROOT / "hermes-agent"),
-                   PYTHONIOENCODING="utf-8")
         process = await asyncio.create_subprocess_exec(
             sys.executable, "-m", "hermes_cli.main", "--ignore-rules", "--toolsets",
-            SERVER if tool else "todo", "-z", prompt, cwd=scratch, env=env,
+            SERVER if tool else "todo", "-z", prompt, cwd=scratch, env=worker_environment(home),
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
         )
         try:
