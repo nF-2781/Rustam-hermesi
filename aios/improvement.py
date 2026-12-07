@@ -3,18 +3,17 @@
 import argparse
 import hashlib
 import json
-import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 from pilot import ROOT, identifier
+from hermes_worker import MODEL, PROVIDER, current_inference, worker_environment
 
 SUITE = Path(__file__).with_name("evals") / "cmo-demand-v1.json"
 STORE = ROOT / "runtime/aios-pilot/improvement"
-MODELS = {"baseline": ("gpt-6.2-sol", "medium"), "candidate": ("gpt-6-luna", "low")}
-PROVIDER = "openai-codex"
+REASONING_LEVELS = {"baseline": "medium", "candidate": "low"}
 
 
 def digest(data):
@@ -68,16 +67,12 @@ def compare(baseline, candidate):
 
 def measure(home, prompt, suite, suite_hash, model, reasoning):
     usage = home / "usage.json"
-    env = {key: value for key, value in os.environ.items()
-           if not key.startswith(("HERMES_", "MARS_"))}
-    env.update(HERMES_HOME=str(home), PYTHONPATH=str(ROOT / "hermes-agent"),
-               PYTHONIOENCODING="utf-8")
     try:
         result = subprocess.run([
             sys.executable, "-m", "hermes_cli.main", "--ignore-rules",
             "--provider", PROVIDER, "-m", model, "--reasoning", reasoning,
             "--toolsets", "todo", "--usage-file", str(usage), "-z", prompt,
-        ], cwd=home, env=env, capture_output=True, text=True, encoding="utf-8",
+        ], cwd=home, env=worker_environment(home), capture_output=True, text=True, encoding="utf-8",
             errors="replace", timeout=120)
     except subprocess.TimeoutExpired:
         result = None
@@ -101,26 +96,23 @@ def write_json(path, content):
 
 
 def run(experiment):
+    sys.path.insert(0, str(ROOT / "hermes-agent"))
+    model_config, auth_subset = current_inference()
     snapshot = SUITE.read_bytes()
     suite = json.loads(snapshot)
     prompt = prompt_for(suite)
     run_path = STORE / experiment
     run_path.mkdir(parents=True, exist_ok=False)
     (run_path / "suite.json").write_bytes(snapshot)
-    auth = json.loads((ROOT / "auth.json").read_text(encoding="utf-8"))
-    auth_subset = {"version": auth.get("version", 1)}
-    for group in ("providers", "credential_pool"):
-        if PROVIDER in auth.get(group, {}):
-            auth_subset[group] = {PROVIDER: auth[group][PROVIDER]}
     measurements = {}
-    for label, (model, reasoning) in MODELS.items():
+    for label, reasoning in REASONING_LEVELS.items():
         with tempfile.TemporaryDirectory(prefix="mars-eval-hermes-") as temp:
             home = Path(temp)
             write_json(home / "auth.json", auth_subset)
             # JSON is valid YAML; this home has no production MCP servers or hooks.
-            write_json(home / "config.yaml", {"plugins":{"enabled":[]}, "mcp_servers": {},
+            write_json(home / "config.yaml", {"model": model_config, "plugins":{"enabled":[]}, "mcp_servers": {},
                                               "agent": {"max_turns": 3}})
-            measurements[label] = measure(home, prompt, suite, digest(snapshot), model, reasoning)
+            measurements[label] = measure(home, prompt, suite, digest(snapshot), MODEL, reasoning)
         write_json(run_path / f"{label}.json", measurements[label])
         print(f"{label} recorded", flush=True)
     report = compare(measurements["baseline"], measurements["candidate"])
