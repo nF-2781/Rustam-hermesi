@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 from pilot import ROOT, identifier
-from hermes_worker import MODEL, PROVIDER, current_inference, worker_environment
+from hermes_worker import MODEL, PROVIDER, current_inference, worker_environment, write_worker_key
 
 SUITE = Path(__file__).with_name("evals") / "cmo-demand-v1.json"
 STORE = ROOT / "runtime/aios-pilot/improvement"
@@ -97,7 +97,7 @@ def write_json(path, content):
 
 def run(experiment):
     sys.path.insert(0, str(ROOT / "hermes-agent"))
-    model_config, auth_subset = current_inference()
+    model_config, key = current_inference()
     snapshot = SUITE.read_bytes()
     suite = json.loads(snapshot)
     prompt = prompt_for(suite)
@@ -108,7 +108,7 @@ def run(experiment):
     for label, reasoning in REASONING_LEVELS.items():
         with tempfile.TemporaryDirectory(prefix="mars-eval-hermes-") as temp:
             home = Path(temp)
-            write_json(home / "auth.json", auth_subset)
+            write_worker_key(home, key)
             # JSON is valid YAML; this home has no production MCP servers or hooks.
             write_json(home / "config.yaml", {"model": model_config, "plugins":{"enabled":[]}, "mcp_servers": {},
                                               "agent": {"max_turns": 3}})

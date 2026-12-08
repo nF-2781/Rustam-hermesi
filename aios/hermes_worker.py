@@ -11,8 +11,8 @@ from pilot import ROOT
 from policy import SLOT_ENDPOINT, STEPS, assess_availability, assess_scoped, decision
 
 SERVER = "mars_pilot_guard"
-PROVIDER = "nous"
-MODEL = "qwen/qwen4-max:free"
+PROVIDER = "openrouter"
+MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
 ENDPOINTS = {
     "demand": ("/api/branch/waitlist", "response_page_only"),
     "rooms": ("/api/branch/workload-planning", "branch_summary_only"),
@@ -22,24 +22,24 @@ ENDPOINTS = {
 
 def current_inference():
     import yaml
-    from hermes_cli.auth_nous import _nous_invoke_jwt_is_usable
+    from agent.secret_scope import load_env_file
+    from hermes_cli.auth import has_usable_secret
+    from hermes_constants import OPENROUTER_BASE_URL
 
     settings = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    model = {"provider": PROVIDER, "default": MODEL}
+    model = {"provider": PROVIDER, "default": MODEL, "base_url": OPENROUTER_BASE_URL,
+             "api_mode": "chat_completions", "use_project_openrouter_key": True}
     if any(settings["model"].get(key) != value for key, value in model.items()):
-        raise ValueError("The isolated pilot requires the project's Nous Qwen model")
-    auth = json.loads((ROOT / "auth.json").read_text(encoding="utf-8-sig"))
-    entry = auth.get("providers", {}).get(PROVIDER, {})
-    if not _nous_invoke_jwt_is_usable(
-            entry.get("access_token"), scope=entry.get("scope"),
-            expires_at=entry.get("expires_at"), min_ttl_seconds=600):
-        raise ValueError("Sign in to Nous Portal before starting the isolated pilot")
-    # Give workers only the inference token and the metadata the resolver needs.
-    selected = {"version": auth.get("version", 1), "active_provider": PROVIDER,
-                "providers": {PROVIDER: {key: entry[key] for key in
-                    ("access_token", "scope", "expires_at", "inference_base_url", "portal_base_url",
-                     "token_type", "client_id") if key in entry}}}
-    return model, selected
+        raise ValueError("The isolated pilot requires the project's free OpenRouter Nemotron Ultra model")
+    key = load_env_file(ROOT / ".env").get("OPENROUTER_API_KEY", "").strip()
+    if not has_usable_secret(key):
+        raise ValueError("Set OPENROUTER_API_KEY in the project root .env")
+    return model, key
+
+
+def write_worker_key(home, key):
+    # The isolated home receives only its selected provider key, not the project .env.
+    (home / ".env").write_text(f"OPENROUTER_API_KEY={json.dumps(key)}\n", encoding="utf-8")
 
 
 def worker_environment(home):
@@ -105,7 +105,7 @@ def verify_receipt(receipt, task_id, run_id, step, scope):
 async def hermes_turn(task, step, scope, db_path, token, parents, inference):
     import yaml
 
-    model, auth = inference
+    model, key = inference
     tool = STEPS[step].tools[0] if STEPS[step].tools else None
     with tempfile.TemporaryDirectory(prefix="mars-kanban-worker-") as temporary:
         root = Path(temporary)
@@ -113,7 +113,7 @@ async def hermes_turn(task, step, scope, db_path, token, parents, inference):
         home.mkdir()
         scratch = root / "workspace"
         scratch.mkdir()
-        (home / "auth.json").write_text(json.dumps(auth), encoding="utf-8")
+        write_worker_key(home, key)
         config = {"model": model, "plugins": {"enabled": []}, "mcp_servers": {}}
         receipt = root / "guard-receipt.json"
         if tool:
