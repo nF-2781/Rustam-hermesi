@@ -27,7 +27,7 @@ CEO — mars-ceo  · Rustam (@rustam106)
 ├── CPO — mars-cpo  · Miraziz (@miraziz_017)
 │   ├── student-progress-auditor
 │   └── product-analytics-analyst
-├── HR — mars-hr  · Muhammadali "Chihuahua"
+├── HR — mars-hr  · Muhammadali (Chihuahua)
 │   └── workforce-capacity-analyst
 └── branch-audit-reviewer (CEO ning mustaqil auditori)
 ```
@@ -45,7 +45,7 @@ Mashina o'qiydigan to'liq ro'yxat (7 rol + 10 sub-agent, tool'lar, egalar):
 | CTO | `mars-cto` | `c-level/04-cto/` | Saidabzal (@Saidabza1) |
 | CMO | `mars-cmo` | `c-level/05-cmo/` | Muhammadrizo (@rizo_x7k) |
 | CPO | `mars-cpo` | `c-level/06-cpo/` | **Miraziz (@miraziz_017)** |
-| HR | `mars-hr` | `c-level/07-hr/` | Muhammadali "Chihuahua" |
+| HR | `mars-hr` | `c-level/07-hr/` | Muhammadali (Chihuahua) |
 
 `c-level/runtime.md` — barcha C-level agentlar uchun umumiy qoidalar (API semantikasi,
 maxfiylik, delegatsiya chegaralari). Har bir `agents.md` shu faylga tayanadi.

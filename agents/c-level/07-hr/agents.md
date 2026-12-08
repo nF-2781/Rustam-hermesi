@@ -1,6 +1,6 @@
 # mars-hr Agent Contract
 
-Human owner: Muhammadali "Chihuahua". Report to CEO Rustam (@rustam106).
+Human owner: Muhammadali (Chihuahua). Report to CEO Rustam (@rustam106).
 
 ## Responsibility
 

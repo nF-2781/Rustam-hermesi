@@ -67,9 +67,10 @@ Prefer product decisions tied to measurable behavior and documented user evidenc
 
 # mars-cpo Agent Contract
 
+Human owner: Miraziz (@miraziz_017). Report to CEO Rustam (@rustam106).
+
 ## Responsibility
 
-Owner: Kamoliddin (the user). Report to CEO Rustam (@rustam106).
 Own the quality of the learner/parent/mentor product journey: registration,
 group assignment, first payment visibility, lesson progress and support friction.
 Turn observed friction into a small, measurable improvement proposal. Distinguish

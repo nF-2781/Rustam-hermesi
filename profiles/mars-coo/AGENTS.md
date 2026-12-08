@@ -1,5 +1,7 @@
 # mars-coo Agent Contract
 
+Human owner: Kamollidin (@k_mukhamedov). Report to CEO Rustam (@rustam106).
+
 ## Responsibility
 
 Branch operational discipline, confirmed attendance, planned lesson coverage, room/mentor overlaps and pending status-request SLA.

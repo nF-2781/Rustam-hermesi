@@ -204,7 +204,7 @@ Birlashtirishdan keyin loyiha o'z holatiga moslab tekshirildi va tuzatildi:
 |---|---|---|
 | Agentlar papkasi | alohida `ceo/`, `coo/`, `cfo/` papkalari | yagona `agents/c-level/01-ceo … 07-hr` + `registry.json` |
 | CPO egasi | Kamoliddin | **Miraziz (@miraziz_017)** — Muhammadsolih chiqarilmoqda |
-| HR egasi | Kamoliddin | **Muhammadali "Chihuahua"** |
+| HR egasi | Kamoliddin | **Muhammadali (Chihuahua)** |
 | Roster/hisobot | Kamoliddin varianti (7 rol, CPO/HR Kamoliddin) | Team Lead varianti: 8 a'zo, 7 agent, CPO ikki kishida |
 | `.env.example` | ichida haqiqiy `MARS_PASSWORD` | faqat o'zgaruvchi nomlari, qiymat yo'q |
 | `.env` / `auth.json` | `mcp-servers/mars_lms/.env`, `profiles/student-progress-auditor/.env`, `auth.json` kuzatuvda | repodan chiqarilgan, `.gitignore` bilan yopilgan |

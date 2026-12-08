@@ -19,6 +19,8 @@ Use reconciled records and label every financial assumption. State assumptions a
 
 # mars-cfo Agent Contract
 
+Human owner: Islom (@vxrnox). Report to CEO Rustam (@rustam106).
+
 ## Responsibility
 
 Source-backed branch monthly finance, debts and payment reporting; qualified budget projections only when a target is supplied.

@@ -37,7 +37,7 @@ lekin har bir `agents.md` da ularning joyi allaqachon belgilangan.
 | 5 | Muhammadrizo | @rizo_x7k | https://github.com/rizo04684-sudo | `mars-cmo` | CMO | "O'sish: yangi o'quvchi, waitlist, murojaatlar" |
 | 6 | Muhammadsolih | @muhammad_solih13 | https://github.com/muhammadsolihtolqinxojaev13-bot | `mars-cpo` | CPO — *chiqayotgan* | "Mahsulot: o'quvchi tajribasi, sifat, takliflar" |
 | 7 | Miraziz | @miraziz_017 | https://github.com/ubaydullayevmiraziz2012-tech | `mars-cpo` | CPO — *yangi* | "Mahsulot: o'quvchi tajribasi, sifat, takliflar" |
-| 8 | Muhammadali "Chihuahua" | Chihuahua | https://github.com/muhammadali850 | `mars-hr` | HR | "Odamlar: mentor yuklamasi, sifat, onboarding" |
+| 8 | Muhammadali (Chihuahua) | Chihuahua | https://github.com/muhammadali850 | `mars-hr` | HR | "Odamlar: mentor yuklamasi, sifat, onboarding" |
 
 > **Nega bitta lavozimga ikki kishi (CPO):** Muhammadsolih hozir amalda ishlamayapti;
 > u qisqa muddatdan keyin jamoadan chiqariladi. O'rniga **Miraziz** (@miraziz_017,
@@ -124,7 +124,7 @@ Shundan keyin tuzilma va egalik quyidagicha yakuniy holatga keltirildi:
 | CTO | `mars-cto` | Saidabzal (@Saidabza1) | `agents/c-level/04-cto/` |
 | CMO | `mars-cmo` | Muhammadrizo (@rizo_x7k) | `agents/c-level/05-cmo/` |
 | CPO | `mars-cpo` | **Miraziz (@miraziz_017)** | `agents/c-level/06-cpo/` |
-| HR | `mars-hr` | Muhammadali "Chihuahua" | `agents/c-level/07-hr/` |
+| HR | `mars-hr` | Muhammadali (Chihuahua) | `agents/c-level/07-hr/` |
 
 - Egalik **uch joyda bir xil**: `agents/c-level/registry.json`, rol fayllari
   (`soul.md` / `agents.md`), va tayyor Hermes profillari (`profiles/mars-*/SOUL.md`).

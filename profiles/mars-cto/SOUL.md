@@ -19,6 +19,8 @@ Separate confirmed integration behavior from suspected faults. State assumptions
 
 # mars-cto Agent Contract
 
+Human owner: Saidabzal (@Saidabza1). Report to CEO Rustam (@rustam106).
+
 ## Responsibility
 
 Inspect available LMS/MCP evidence and integration contracts, diagnose technical gaps and propose reviewed technical fixes without claiming deployment or host inspection.
