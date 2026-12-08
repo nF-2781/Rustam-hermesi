@@ -461,3 +461,5 @@ agent.secret_scope.UnscopedSecretError: get_se...EY') called with no profile sec
 2026-12-08 15:01:01,520 WARNING hermes_state: 5 live SessionDB handles on C:\Users\Asus\Desktop\Rustam-hermesi\state.db in this process; each holds its own writer connection (read connections are capped at 8 for the file). A long-lived process should share one handle per path.
 2026-12-08 15:01:09,678 WARNING tools.transcription_tools: STT provider 'openai' configured but unavailable: stt is configured to use nous (set via hermes tools), but the Nous Tool Gateway is not available (not entitled or unreachable). Run 'hermes tools' to change it.
 2026-12-08 15:01:09,686 WARNING tui_gateway.server: wake.start(tui): not available — Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.
+2026-12-08 15:01:59,277 WARNING tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-08 15:02:29,090 WARNING tools.registry: check_fn _check_spotify_available returned False; dependent tools will be unavailable this turn

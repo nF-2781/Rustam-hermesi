@@ -1703,3 +1703,8 @@ agent.secret_scope.UnscopedSecretError: get_se...EY') called with no profile sec
 2026-12-08 15:01:18,864 INFO run_agent: OpenAI client closed (agent_close, shared=True, tcp_force_closed=0) thread=asyncio_3:24384 provider=openrouter base_url=https://openrouter.ai/api/v1 model=nvidia/nemotron-3-ultra-550b-a55b:free
 2026-12-08 15:01:18,874 INFO tui_gateway.ws: ws closed peer=127.0.0.1:53765 reason=client_disconnect(code=1005,reason=) messages=1 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=1 detached_sessions=0
 2026-12-08 15:01:19,047 INFO run_agent: OpenAI client created (agent_init, shared=True) thread=Thread-117 (_build):21352 provider=openrouter base_url=https://openrouter.ai/api/v1 model=nvidia/nemotron-3-ultra-550b-a55b:free
+2026-12-08 15:01:59,277 WARNING tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-08 15:02:29,090 WARNING tools.registry: check_fn _check_spotify_available returned False; dependent tools will be unavailable this turn
+2026-12-08 15:02:47,736 INFO hermes_cli.web_server: plugins/hub rebuilt in 72.532s (plugins=57 memory_options=8)
+2026-12-08 15:03:35,018 INFO run_agent: OpenAI client closed (agent_close, shared=True, tcp_force_closed=0) thread=asyncio_1:8168 provider=openrouter base_url=https://openrouter.ai/api/v1 model=nvidia/nemotron-3-ultra-550b-a55b:free
+2026-12-08 15:03:35,025 INFO tui_gateway.ws: ws closed peer=127.0.0.1:63184 reason=client_disconnect(code=1005,reason=) messages=7 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=1 detached_sessions=0
