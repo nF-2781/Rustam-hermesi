@@ -62,6 +62,12 @@ Thumbs.db
 **/.env
 .env*.local
 **/auth.json
+
+# Sessiya tarixi va state fayllari (maxfiy suhbat/token bo'lishi mumkin)
+.hermes_history
+**/.hermes_history
+**/state.db*
+**/provider_models_cache.json
 !**/.env.example
 !**/.env.template
 
