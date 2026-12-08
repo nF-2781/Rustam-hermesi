@@ -69,3 +69,13 @@ Thumbs.db
 /profiles/*/sessions/
 /profiles/*/logs/
 /profiles/*/cache/
+
+# Profil runtime/bundled skills (agents/install.sh qayta tiklaydi)
+/profiles/*/skills/
+/profiles/*/runtime/
+/profiles/*/context_length_cache.yaml
+/profiles/*/models_dev_cache.json
+/profiles/*/models_dev_cache.etag
+/profiles/*/.update_check
+/profiles/*/.skills_prompt_snapshot.json
+/profiles/*/*.lock
