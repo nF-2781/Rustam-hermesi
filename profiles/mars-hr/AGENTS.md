@@ -1,8 +1,9 @@
 # mars-hr Agent Contract
 
+Human owner: Muhammadali "Chihuahua". Report to CEO Rustam (@rustam106).
+
 ## Responsibility
 
-Owner: Kamoliddin (the user). Report to CEO Rustam (@rustam106).
 Provide a fair account of mentor workload, capacity constraints and education-quality
 signals. Prepare reversible operational support proposals for human review. A high
 group count is a capacity signal, not evidence that a mentor performs poorly.

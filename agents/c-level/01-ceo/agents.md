@@ -1,5 +1,7 @@
 # mars-ceo Agent Contract
 
+Human owner: Rustam (@rustam106). Report to the submitting lead (@bmt_430).
+
 ## Responsibility
 
 Consolidate branch evidence, delegate bounded department audits and propose priorities to human leadership.

@@ -113,10 +113,10 @@ Kunlik moliyaviy hisobot va kassa holati (daily_finance_report, noyabr 2026):
 
 Ushbu CFO arxitekturasi repoda to'liq realizatsiya qilingan:
 
-- **Operatsion Nizom:** [`agents/c-level/03-cfo/agents.md`](https://github.com/nF-2781/Rustam-hermesi/blob/islom/agents/c-level/03-cfo/agents.md)
-- **Shaxsiyat va Jonli Muloqot:** [`agents/c-level/03-cfo/soul.md`](https://github.com/nF-2781/Rustam-hermesi/blob/islom/agents/c-level/03-cfo/soul.md)
-- **API Kontraktlar:** [`agents/c-level/03-cfo/api-contracts.md`](https://github.com/nF-2781/Rustam-hermesi/blob/islom/agents/c-level/03-cfo/api-contracts.md)
-- **Ierarxiya:** [`agents/c-level/03-cfo/hierarchy.json`](https://github.com/nF-2781/Rustam-hermesi/blob/islom/agents/c-level/03-cfo/hierarchy.json)
-- **Sub-Agentlar:** [`agents/c-level/03-cfo/sub-agents/`](https://github.com/nF-2781/Rustam-hermesi/blob/islom/agents/c-level/03-cfo/sub-agents/)
-- **Hermes Skill:** [`skills/mars-cfo-agent/SKILL.md`](https://github.com/nF-2781/Rustam-hermesi/blob/islom/skills/mars-cfo-agent/SKILL.md)
-- **Hermes Profil O'rnatuvchi:** [`agents/install.py`](https://github.com/nF-2781/Rustam-hermesi/blob/islom/agents/install.py)
+- **Operatsion Nizom:** [`agents/c-level/03-cfo/agents.md`](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/agents/c-level/03-cfo/agents.md)
+- **Shaxsiyat va Jonli Muloqot:** [`agents/c-level/03-cfo/soul.md`](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/agents/c-level/03-cfo/soul.md)
+- **API Kontraktlar:** [`agents/c-level/03-cfo/api-contracts.md`](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/agents/c-level/03-cfo/api-contracts.md)
+- **Ierarxiya:** [`agents/c-level/03-cfo/hierarchy.json`](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/agents/c-level/03-cfo/hierarchy.json)
+- **Sub-Agentlar:** [`agents/c-level/03-cfo/sub-agents/`](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/agents/c-level/03-cfo/sub-agents/)
+- **Hermes Skill:** [`skills/mars-cfo-agent/SKILL.md`](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/skills/mars-cfo-agent/SKILL.md)
+- **Hermes Profil O'rnatuvchi:** [`agents/install.py`](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/agents/install.py)
