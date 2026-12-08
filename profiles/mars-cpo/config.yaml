@@ -1,7 +1,9 @@
 model:
-  provider: nous
-  default: qwen/qwen4-max:free
-  base_url: https://inference-api.nousresearch.com/v1
+  provider: openrouter
+  default: nvidia/nemotron-3-ultra-550b-a55b:free
+  base_url: https://openrouter.ai/api/v1
+  api_mode: chat_completions
+  use_project_openrouter_key: true
 plugins:
   enabled: []
 _config_version: 43

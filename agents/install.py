@@ -52,7 +52,7 @@ def sync(role,*,check=False,overwrite=False):
     file=target/'config.yaml';config=yaml.safe_load(file.read_text(encoding='utf-8')) if file.exists() else {};config=config or {}
     if not exists:
         model=(yaml.safe_load((ROOT/'config.yaml').read_text(encoding='utf-8')) or {}).get('model') or {}
-        config['model']={k:model[k] for k in ['provider','default','base_url'] if k in model}
+        config['model']={k:model[k] for k in ['provider','default','base_url','api_mode','use_project_openrouter_key'] if k in model}
     servers=config.setdefault('mcp_servers',{});servers.pop('mars-lms',None)
     executable='Scripts/python.exe' if os.name=='nt' else 'bin/python'
     servers['mars_lms']={'command':'${PYTHONPATH}/../mcp-servers/mars_lms/.venv/'+executable,
