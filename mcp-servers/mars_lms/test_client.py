@@ -18,9 +18,6 @@ import sys
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-# `.env` shu import orqali o'qiladi: backend manzili yagona joyda sozlanadi.
-from lms_client import DEFAULT_API_URL
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 PYTHON = sys.executable
 SERVER = os.path.join(HERE, "server.py")
@@ -67,10 +64,7 @@ async def main() -> int:
     live = "--no-live" not in sys.argv
     env = {
         **os.environ,
-        "MARS_API_URL": os.environ.get("MARS_API_URL") or DEFAULT_API_URL,
-        "MARS_PHONE": os.environ.get("MARS_PHONE", "998990000001"),
-        "MARS_PASSWORD": os.environ.get("MARS_PASSWORD", "Admin123!"),
-        "MARS_ROLE": os.environ.get("MARS_ROLE", "admin"),
+        "MARS_API_URL": os.environ.get("MARS_API_URL", "https://mars-backend-six.vercel.app"),
         "PYTHONIOENCODING": "utf-8",
     }
     params = StdioServerParameters(command=PYTHON, args=[SERVER], env=env)
@@ -82,13 +76,14 @@ async def main() -> int:
             print(f"tools: {len(names)}")
             check(EXPECTED_AGENTS.issubset(names), "10 ta workflow-agent tool ro'yxatga olindi")
             check({"lms_login", "lms_context", "get_debts", "list_groups"} <= names, "yordamchi tool'lar mavjud")
+            check(len(names) == 44, "barcha 44 ta birlashtirilgan tool mavjud")
+
+            if not live:
+                return 1 if failures else 0
 
             payload = await session.call_tool("lms_login", {})
             data = body_of(payload)
             check(not data.get("error"), f"lms_login muvaffaqiyatli ({data.get('message')})")
-
-            if not live:
-                return 1 if failures else 0
 
             for tool_name, arguments in (
                 ("debt_control_agent", {}),

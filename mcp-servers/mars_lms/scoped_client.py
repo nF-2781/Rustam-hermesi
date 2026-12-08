@@ -16,6 +16,7 @@ class LMSClient:
         self.transport = transport
         self.token: str | None = None
         self._lock = asyncio.Lock()
+        self.session_lock = asyncio.Lock()
 
     @staticmethod
     def error(status: int | None, message: str, source: str = "mcp") -> dict[str, Any]:
@@ -50,20 +51,22 @@ class LMSClient:
                 "source": "backend", "data": body}
 
     async def login(self, phone: str, password: str, role: str | None = None) -> dict[str, Any]:
-        async with self._lock:
+        async with self.session_lock, self._lock:
             # A failed account switch must not leave the previous user's token active.
             self.token = None
-            if not phone.strip() or not password:
-                return self.error(400, "phone and password are required")
-            payload = {"phone": phone.strip(), "password": password}
+            account = phone.strip()
+            if not account or not password:
+                return self.error(400, "An account identifier and password are required")
+            payload = {"identifier": account, "email" if "@" in account else "phone": account,
+                       "password": password}
             if role and role.strip():
                 payload["role"] = role.strip()
             result = await self._request("POST", "/api/auth/login", json=payload)
             body = result.get("data")
             if not result["success"]:
                 # Do not return a login response containing incidental auth fields.
-                return {key: value for key, value in result.items() if key != "data"}
-            token = body.get("token") if isinstance(body, dict) else None
+                return self.error(result["status"], "LMS login failed", result["source"])
+            token = (body.get("token") or body.get("accessToken")) if isinstance(body, dict) else None
             if not isinstance(token, str) or not token.strip():
                 return self.error(result["status"], "Login response did not contain a token", "backend")
             self.token = token

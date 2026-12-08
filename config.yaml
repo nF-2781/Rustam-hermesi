@@ -1,22 +1,26 @@
 model:
-  provider: nous
-  base_url: https://inference-api.nousresearch.com/v1
-  default: qwen/qwen4-max:free
+  provider: openrouter
+  default: nvidia/nemotron-3-ultra-550b-a55b:free
+  base_url: https://openrouter.ai/api/v1
+  api_mode: chat_completions
+  use_project_openrouter_key: true
 web:
   backend: nous
 browser:
   cloud_provider: nous
 stt:
   provider: nous
+kanban:
+  auto_decompose: true
 onboarding:
   seen:
     openclaw_residue_cleanup: true
 _config_version: 43
 mcp_servers:
   mars_lms:
-    command: C:/Users/user/Documents/Hermes-2/mcp-servers/mars_lms/.venv/Scripts/python.exe
+    command: ${MARS_MCP_PYTHON}
     args:
-      - C:/Users/user/Documents/Hermes-2/mcp-servers/mars_lms/server.py
+      - ${PYTHONPATH}/../mcp-servers/mars_lms/server.py
     env:
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: '1'
