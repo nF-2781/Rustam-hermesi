@@ -331,3 +331,135 @@ AssertionError
 2026-11-24 18:47:17,853 WARNING tools.mcp_tool: MCP server 'mars_lms' failed initial connection with a permanent error, parking without retries (state: connecting → parked): FileNotFoundError: [WinError 2] Не удается найти указанный файл
 2026-11-24 18:47:17,859 WARNING tools.mcp_tool: Failed to connect to MCP server 'mars_lms' (command=${MARS_MCP_PYTHON}): [WinError 2] Не удается найти указанный файл
 2026-11-24 18:47:17,887 WARNING __main__: Background MCP discovery completed with zero connected servers
+2026-12-08 14:48:34,543 WARNING tools.registry: check_fn check_browser_back_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:35,009 WARNING tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:35,542 WARNING tools.registry: check_fn check_browser_click_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:36,619 WARNING tools.registry: check_fn check_browser_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:37,109 WARNING tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:37,140 WARNING tools.registry: check_fn is_browser_use_cli_mode returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:37,634 WARNING tools.registry: check_fn check_browser_navigate_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:38,071 WARNING tools.registry: check_fn check_browser_press_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:38,108 WARNING tools.transcription_tools: STT provider 'openai' configured but unavailable: stt is configured to use nous (set via hermes tools), but the Nous Tool Gateway is not available (not entitled or unreachable). Run 'hermes tools' to change it.
+2026-12-08 14:48:38,173 WARNING tui_gateway.server: wake.start(tui): not available — Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.
+2026-12-08 14:48:38,537 WARNING tools.registry: check_fn check_browser_scroll_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:39,015 WARNING tools.registry: check_fn check_browser_snapshot_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:39,624 WARNING tools.registry: check_fn check_browser_type_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:39,703 WARNING tools.registry: check_fn check_browser_type_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:40,726 WARNING tools.registry: check_fn check_browser_vision_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:40,745 WARNING tools.registry: check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:40,750 WARNING tools.registry: check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:40,752 WARNING tools.registry: check_fn _check_kanban_mode returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:40,754 WARNING tools.registry: check_fn _check_kanban_orchestrator_mode returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:40,765 WARNING tools.registry: check_fn _connectors_available returned False; dependent tools will be unavailable this turn
+2026-12-08 14:48:40,788 WARNING tools.registry: check_fn check_browser_vision_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:49:30,610 WARNING hermes_cli.web_server: Failed to read memory provider schema for mem0
+Traceback (most recent call last):
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\hermes_cli\web_server_memory.py", line 180, in _normalize_memory_provider_schema
+    raw = provider.get_config_schema()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\plugins\memory\mem0\__init__.py", line 162, in get_config_schema
+    api_key_required = _load_config().get("mode", "platform") != "oss"
+                       ^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\plugins\memory\mem0\__init__.py", line 105, in _load_config
+    config["api_key"] = get_secret("MEM0_API_KEY", "")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\agent\secret_scope.py", line 129, in get_secret
+    raise UnscopedSecretError(
+agent.secret_scope.UnscopedSecretError: get_se...EY') called with no profile secret scope active while multiplexing is on. This credential read must run inside a set_secret_scope(...) block (the per-turn / per-adapter profile scope). Reading os.environ here would risk leaking another profile's value. See docs/design/multiplexing-gateway.md (Workstream A).
+2026-12-08 14:49:30,612 WARNING hermes_cli.web_server: Failed to read memory provider schema for mem0
+Traceback (most recent call last):
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\hermes_cli\web_server_memory.py", line 180, in _normalize_memory_provider_schema
+    raw = provider.get_config_schema()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\plugins\memory\mem0\__init__.py", line 162, in get_config_schema
+    api_key_required = _load_config().get("mode", "platform") != "oss"
+                       ^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\plugins\memory\mem0\__init__.py", line 105, in _load_config
+    config["api_key"] = get_secret("MEM0_API_KEY", "")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\agent\secret_scope.py", line 129, in get_secret
+    raise UnscopedSecretError(
+agent.secret_scope.UnscopedSecretError: get_se...EY') called with no profile secret scope active while multiplexing is on. This credential read must run inside a set_secret_scope(...) block (the per-turn / per-adapter profile scope). Reading os.environ here would risk leaking another profile's value. See docs/design/multiplexing-gateway.md (Workstream A).
+2026-12-08 14:49:30,646 WARNING plugins.memory: Memory provider 'supermemory' loaded but no provider instance found
+2026-12-08 14:50:07,064 WARNING tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:36,032 WARNING tools.registry: check_fn _check_spotify_available returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:41,710 WARNING tui_gateway.ws: ws write slow (loop stalled >10.0s) peer=127.0.0.1:61881 — frame left in flight
+2026-12-08 14:50:51,721 WARNING tui_gateway.ws: ws write slow (loop stalled >10.0s) peer=127.0.0.1:60964 — frame left in flight
+2026-12-08 14:50:54,894 WARNING hermes_cli.web_server: event loop stalled 71.8s (GIL pressure suspected)
+2026-12-08 14:50:54,922 WARNING tui_gateway.ws: ws send failed peer=127.0.0.1:60964 error_type=WebSocketDisconnect error=
+2026-12-08 14:50:54,926 WARNING tui_gateway.ws: ws heartbeat reply send failed peer=127.0.0.1:60964 id=heartbeat-5
+2026-12-08 14:50:54,947 WARNING tui_gateway.ws: ws send failed peer=127.0.0.1:50311 error_type=WebSocketDisconnect error=
+2026-12-08 14:50:54,952 ERROR tui_gateway.ws: ws ready frame send failed peer=127.0.0.1:50311
+2026-12-08 14:50:55,450 WARNING tui_gateway.ws: ws send failed peer=127.0.0.1:61881 error_type=WebSocketDisconnect error=
+2026-12-08 14:50:55,451 WARNING tui_gateway.ws: ws response send failed peer=127.0.0.1:61881 id=r186 method=subagent.list
+2026-12-08 14:50:55,998 WARNING [20261208_144838_466112] tools.registry: check_fn check_browser_back_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:56,403 WARNING [20261208_144838_466112] tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:56,810 WARNING [20261208_144838_466112] tools.registry: check_fn check_browser_click_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:57,234 WARNING [20261208_144838_466112] tools.registry: check_fn check_browser_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:57,647 WARNING [20261208_144838_466112] tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:57,668 WARNING [20261208_144838_466112] tools.registry: check_fn is_browser_use_cli_mode returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:58,011 WARNING [20261208_144838_466112] tools.registry: check_fn check_browser_navigate_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:58,354 WARNING [20261208_144838_466112] tools.registry: check_fn check_browser_press_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:58,753 WARNING [20261208_144838_466112] tools.registry: check_fn check_browser_scroll_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:59,117 WARNING [20261208_144838_466112] tools.registry: check_fn check_browser_snapshot_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:50:59,476 WARNING [20261208_144838_466112] tools.registry: check_fn check_browser_type_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:51:00,226 WARNING [20261208_144838_466112] tools.registry: check_fn check_browser_vision_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:51:00,235 WARNING [20261208_144838_466112] tools.registry: check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:51:00,238 WARNING [20261208_144838_466112] tools.registry: check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:51:00,239 WARNING [20261208_144838_466112] tools.registry: check_fn _check_kanban_mode returned False; dependent tools will be unavailable this turn
+2026-12-08 14:51:00,240 WARNING [20261208_144838_466112] tools.registry: check_fn _check_kanban_orchestrator_mode returned False; dependent tools will be unavailable this turn
+2026-12-08 14:51:00,241 WARNING [20261208_144838_466112] tools.registry: check_fn _connectors_available returned False; dependent tools will be unavailable this turn
+2026-12-08 14:51:01,084 WARNING agent.credential_pool: Ingested OPENROUTER_API_KEY from environment into the openrouter credential pool — this enables OpenRouter spend. Remove the key or run hermes auth remove openrouter <n> to suppress.
+2026-12-08 14:56:24,609 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:56:32,293 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:56:39,932 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:56:47,648 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:56:53,625 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:00,211 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:00,543 WARNING tools.registry: check_fn check_browser_back_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:00,962 WARNING tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:01,359 WARNING tools.registry: check_fn check_browser_click_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:01,771 WARNING tools.registry: check_fn check_browser_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:02,163 WARNING tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:02,203 WARNING tools.registry: check_fn is_browser_use_cli_mode returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:02,610 WARNING tools.registry: check_fn check_browser_navigate_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:02,980 WARNING tools.registry: check_fn check_browser_press_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:03,363 WARNING tools.registry: check_fn check_browser_scroll_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:03,763 WARNING tools.registry: check_fn check_browser_snapshot_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:04,153 WARNING tools.registry: check_fn check_browser_type_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:04,930 WARNING tools.registry: check_fn check_browser_vision_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:04,945 WARNING tools.registry: check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:04,950 WARNING tools.registry: check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:04,951 WARNING tools.registry: check_fn _check_kanban_mode returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:04,953 WARNING tools.registry: check_fn _check_kanban_orchestrator_mode returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:04,963 WARNING tools.registry: check_fn _connectors_available returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:06,261 WARNING tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:08,484 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:13,242 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:18,353 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:24,166 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:30,542 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:35,169 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:35,947 WARNING tools.registry: check_fn _check_spotify_available returned False; dependent tools will be unavailable this turn
+2026-12-08 14:57:42,599 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:47,856 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:52,387 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:57,565 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:05,502 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:10,249 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:18,163 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:24,057 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:32,559 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:37,266 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:42,058 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:49,868 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:57,876 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:59:03,269 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:59:09,430 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:59:21,776 WARNING tools.transcription_tools: STT provider 'openai' configured but unavailable: stt is configured to use nous (set via hermes tools), but the Nous Tool Gateway is not available (not entitled or unreachable). Run 'hermes tools' to change it.
+2026-12-08 14:59:21,788 WARNING tui_gateway.server: wake.start(tui): not available — Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.
+2026-12-08 15:01:01,520 WARNING hermes_state: 5 live SessionDB handles on C:\Users\Asus\Desktop\Rustam-hermesi\state.db in this process; each holds its own writer connection (read connections are capped at 8 for the file). A long-lived process should share one handle per path.
+2026-12-08 15:01:09,678 WARNING tools.transcription_tools: STT provider 'openai' configured but unavailable: stt is configured to use nous (set via hermes tools), but the Nous Tool Gateway is not available (not entitled or unreachable). Run 'hermes tools' to change it.
+2026-12-08 15:01:09,686 WARNING tui_gateway.server: wake.start(tui): not available — Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.
+2026-12-08 15:01:59,277 WARNING tools.registry: check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-08 15:02:29,090 WARNING tools.registry: check_fn _check_spotify_available returned False; dependent tools will be unavailable this turn

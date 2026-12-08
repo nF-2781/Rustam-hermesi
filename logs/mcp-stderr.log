@@ -102,3 +102,20 @@
 2026-11-24 19:22:32,537 INFO mcp.server.lowlevel.server Processing request of type PingRequest
 2026-11-24 19:25:32,545 INFO mcp.server.lowlevel.server Processing request of type PingRequest
 2026-11-24 19:28:32,553 INFO mcp.server.lowlevel.server Processing request of type PingRequest
+
+===== [2026-12-08 14:46:27] starting MCP server 'mars_lms' =====
+2026-12-08 14:46:28,731 INFO mars_lms.server MARS LMS MCP server ishga tushdi (stdio)
+2026-12-08 14:46:28,756 INFO mcp.server.lowlevel.server Processing request of type ListToolsRequest
+2026-12-08 14:49:28,962 INFO mcp.server.lowlevel.server Processing request of type PingRequest
+2026-12-08 14:52:28,975 INFO mcp.server.lowlevel.server Processing request of type PingRequest
+2026-12-08 14:55:28,991 INFO mcp.server.lowlevel.server Processing request of type PingRequest
+ mars_lms.server MARS LMS MCP server ishga tushdi (stdio)
+
+===== [2026-12-08 14:56:19] starting MCP server 'mars_lms' =====
+2026-12-08 14:56:21,273 INFO mars_lms.server MARS LMS MCP server ishga tushdi (stdio)
+2026-12-08 14:56:21,303 INFO mcp.server.lowlevel.server Processing request of type ListToolsRequest
+2026-12-08 14:59:21,315 INFO mcp.server.lowlevel.server Processing request of type PingRequest
+2026-12-08 15:02:21,329 INFO mcp.server.lowlevel.server Processing request of type PingRequest
+2026-12-08 15:05:21,337 INFO mcp.server.lowlevel.server Processing request of type PingRequest
+2026-12-08 15:08:21,348 INFO mcp.server.lowlevel.server Processing request of type PingRequest
+2026-12-08 15:11:21,362 INFO mcp.server.lowlevel.server Processing request of type PingRequest

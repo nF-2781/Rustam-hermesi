@@ -69,12 +69,13 @@ runtime/venv/Scripts/python.exe aios/live_worker.py --tenant mars-dev --workflow
 ```
 
 This operator command launches CMO, then COO and HR concurrently, then CEO.
-Hermes uses the existing root OpenAI Codex model setting. Each read worker
+Hermes uses OpenRouter with `nvidia/nemotron-3-ultra-550b-a55b:free`. Each read worker
 uses an isolated temporary home and can call only its designated guarded LMS
 tool. The operator process verifies the receipt against the claim before
 completing the card. The CEO turn receives only the verified aggregate handoffs.
-Expired Codex access requires refreshing the primary login before dispatch.
-Temporary homes do not refresh shared OAuth credentials. For a scoped service
+Set `OPENROUTER_API_KEY` in the project root `.env` before dispatch. Managed
+profiles read that key locally and keep it out of their profile configurations.
+An isolated worker receives only the OpenRouter key. For a scoped service
 account, omit `--dev-admin`, supply `MARS_AIOS_SERVICE_TOKEN` and pass `--branch`.
 Use an operator-controlled machine. Isolation from users with access to the
 same OS account or Kanban database requires a separate service boundary.

@@ -296,6 +296,31 @@ async def schedule_audit(api, branch_id=None, group_limit=100):
                'assessment': 'partial' if len(details) != len(groups) or data['unknown'] else 'complete_observed_schedule', 'sent': False})
 
 
+async def capacity_snapshot(api, branch_id=None):
+    scope = await branch_context(api, branch_id)
+    if not scope['success']:
+        return scope
+    endpoint = '/api/branch/workload-planning'
+    reply = await api.get(endpoint)
+    if not reply['success']:
+        return reply
+    body = reply.get('data')
+    planning = body.get('planning') if isinstance(body, dict) else None
+    overview = planning.get('overview') if isinstance(planning, dict) else None
+    if not isinstance(overview, dict):
+        return error(502, 'Unexpected workload planning response')
+    fields = ('currentActiveGroupsCount', 'plannedNewGroupsCount', 'totalRooms', 'totalMentors',
+              'requiredMentors', 'roomDeficitAtPeak', 'mentorDeficit', 'peakConcurrentGroups')
+    counts = {field: overview[field] for field in fields
+              if type(overview.get(field)) is int and overview[field] >= 0}
+    if not counts:
+        return error(502, 'Workload planning contains no valid counts')
+    return ok({'scope': scope['data'], 'counts': counts,
+               'missing_counts': [field for field in fields if field not in counts],
+               'source_endpoint': endpoint, 'coverage': 'branch_planning_estimates',
+               'dated_availability': 'unverified'})
+
+
 def sla_report(rows, sla_hours, now):
     requests = []
     for row in rows:

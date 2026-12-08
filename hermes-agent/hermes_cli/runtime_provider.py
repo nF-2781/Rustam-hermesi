@@ -870,6 +870,16 @@ def _ladder_rungs(requested_provider, explicit_api_key, explicit_base_url, targe
     yield _resolve_explicit_runtime(provider=provider, requested_provider=requested_provider, model_cfg=model_cfg,
                                     explicit_api_key=explicit_api_key, explicit_base_url=explicit_base_url,
                                     target_model=target_model)
+    if (provider == "openrouter" and model_cfg.get("use_project_openrouter_key") is True
+            and not explicit_api_key and not explicit_base_url):
+        from agent.secret_scope import load_env_file
+        from hermes_constants import get_default_hermes_root
+
+        key = load_env_file(get_default_hermes_root() / ".env").get("OPENROUTER_API_KEY", "").strip()
+        if not has_usable_secret(key):
+            raise AuthError("Set OPENROUTER_API_KEY in the project root .env.", code="missing_api_key")
+        yield _runtime("openrouter", "chat_completions", OPENROUTER_BASE_URL, key,
+                       source="project-env", requested_provider=requested_provider)
     yield _resolve_from_pool(provider, requested_provider, model_cfg, explicit_api_key, explicit_base_url, target_model)
     if provider in _OAUTH_RUNTIME_PROVIDERS:
         yield _resolve_oauth_runtime(provider, requested_provider, model_cfg, target_model)

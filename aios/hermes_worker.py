@@ -11,6 +11,8 @@ from pilot import ROOT
 from policy import SLOT_ENDPOINT, STEPS, assess_availability, assess_scoped, decision
 
 SERVER = "mars_pilot_guard"
+PROVIDER = "openrouter"
+MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
 ENDPOINTS = {
     "demand": ("/api/branch/waitlist", "response_page_only"),
     "rooms": ("/api/branch/workload-planning", "branch_summary_only"),
@@ -20,25 +22,32 @@ ENDPOINTS = {
 
 def current_inference():
     import yaml
-    from hermes_cli.auth_codex import _codex_access_token_is_expiring
+    from agent.secret_scope import load_env_file
+    from hermes_cli.auth import has_usable_secret
+    from hermes_constants import OPENROUTER_BASE_URL
 
     settings = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    model = settings["model"]
-    provider = model.get("provider")
-    if provider != "openai-codex" or not model.get("default"):
-        raise ValueError("The isolated pilot currently supports the configured root OpenAI Codex provider")
-    model = {key: model[key] for key in ("provider", "default", "base_url") if key in model}
-    auth = json.loads((ROOT / "auth.json").read_text(encoding="utf-8"))
-    entry = auth.get("providers", {}).get(provider, {})
-    token = entry.get("tokens", {}).get("access_token")
-    if not token or _codex_access_token_is_expiring(token, 600):
-        raise ValueError("Refresh the configured Codex login before starting parallel pilot workers")
-    # The parallel copies share an access token, but cannot spend a rotating
-    # refresh token or write back credentials to the main Hermes home.
-    selected = {"version": auth.get("version", 1), "providers": {provider: {
-        **entry, "tokens": {**entry["tokens"], "refresh_token": "isolated-worker-refresh-disabled"},
-    }}}
-    return model, selected
+    model = {"provider": PROVIDER, "default": MODEL, "base_url": OPENROUTER_BASE_URL,
+             "api_mode": "chat_completions", "use_project_openrouter_key": True}
+    if any(settings["model"].get(key) != value for key, value in model.items()):
+        raise ValueError("The isolated pilot requires the project's free OpenRouter Nemotron Ultra model")
+    key = load_env_file(ROOT / ".env").get("OPENROUTER_API_KEY", "").strip()
+    if not has_usable_secret(key):
+        raise ValueError("Set OPENROUTER_API_KEY in the project root .env")
+    return model, key
+
+
+def write_worker_key(home, key):
+    # The isolated home receives only its selected provider key, not the project .env.
+    (home / ".env").write_text(f"OPENROUTER_API_KEY={json.dumps(key)}\n", encoding="utf-8")
+
+
+def worker_environment(home):
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith(("HERMES_", "MARS_"))}
+    env.update(HERMES_HOME=str(home), HERMES_SHARED_AUTH_DIR=str(home / "shared"),
+               PYTHONPATH=str(ROOT / "hermes-agent"), PYTHONIOENCODING="utf-8")
+    return env
 
 
 def read_receipt(path, task, step, scope):
@@ -96,7 +105,7 @@ def verify_receipt(receipt, task_id, run_id, step, scope):
 async def hermes_turn(task, step, scope, db_path, token, parents, inference):
     import yaml
 
-    model, auth = inference
+    model, key = inference
     tool = STEPS[step].tools[0] if STEPS[step].tools else None
     with tempfile.TemporaryDirectory(prefix="mars-kanban-worker-") as temporary:
         root = Path(temporary)
@@ -104,7 +113,7 @@ async def hermes_turn(task, step, scope, db_path, token, parents, inference):
         home.mkdir()
         scratch = root / "workspace"
         scratch.mkdir()
-        (home / "auth.json").write_text(json.dumps(auth), encoding="utf-8")
+        write_worker_key(home, key)
         config = {"model": model, "plugins": {"enabled": []}, "mcp_servers": {}}
         receipt = root / "guard-receipt.json"
         if tool:
@@ -138,13 +147,9 @@ async def hermes_turn(task, step, scope, db_path, token, parents, inference):
             expected, proof = decision(scope, parents)
             prompt += (f"Review the receipts and return exactly {expected}, the policy decision. "
                        "A proposal is for human review only. There is no authorization to open a group.")
-        env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("HERMES_", "MARS_"))}
-        env.update(HERMES_HOME=str(home), PYTHONPATH=str(ROOT / "hermes-agent"),
-                   PYTHONIOENCODING="utf-8")
         process = await asyncio.create_subprocess_exec(
             sys.executable, "-m", "hermes_cli.main", "--ignore-rules", "--toolsets",
-            SERVER if tool else "todo", "-z", prompt, cwd=scratch, env=env,
+            SERVER if tool else "todo", "-z", prompt, cwd=scratch, env=worker_environment(home),
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
         )
         try:

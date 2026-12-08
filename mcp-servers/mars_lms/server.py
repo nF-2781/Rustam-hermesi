@@ -21,8 +21,8 @@ from typing import Any, Optional
 
 from mcp.server.fastmcp import FastMCP
 
-from lms_client import ENDPOINTS, LMSError, LMSClient, envelope
 from profile_tools import register_profile_tools
+from lms_client import ENDPOINTS, LMSError, LMSClient, envelope
 
 logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("mars_lms.server")
