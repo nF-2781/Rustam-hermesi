@@ -649,6 +649,31 @@
         }
       },
       {
+        "name": "coo_capacity_snapshot",
+        "description": "Read branch room and staffing planning aggregates. The result cannot confirm a dated room or mentor booking.",
+        "inputSchema": {
+          "properties": {
+            "branch_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Branch Id"
+            }
+          },
+          "title": "coo_capacity_snapshotArguments",
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        }
+      },
+      {
         "name": "coo_status_request_sla",
         "description": "Read all bounded pending /api/branch/status-requests pages and compare elapsed UTC age with explicit SLA hours. Frozen-status applications only; missing timestamps unknown. No approvals/messages.",
         "inputSchema": {
@@ -692,7 +717,7 @@
       },
       {
         "name": "coo_delegation_plan",
-        "description": "Build native delegate_task arguments with actual agent.md/soul.md content for three COO children and explicit scope. Preparation only; COO must call delegate_task to execute them.",
+        "description": "Build native delegate_task arguments with actual agents.md/soul.md content for three COO children and explicit scope. Preparation only; COO must call delegate_task to execute them.",
         "inputSchema": {
           "properties": {
             "period_start": {
@@ -1007,7 +1032,7 @@
       },
       {
         "name": "login",
-        "description": "Authenticate with explicit credentials or the authorized local .env account. Never returns credentials/token. Pass both phone and password, or neither.",
+        "description": "Call with no arguments to use the project .env account. Never request credentials or tokens in chat.",
         "inputSchema": {
           "properties": {
             "phone": {
@@ -1056,7 +1081,7 @@
       },
       {
         "name": "coo_login",
-        "description": "Authenticate with explicit credentials or the authorized local .env account. Never returns credentials/token. Pass both phone and password, or neither.",
+        "description": "Call with no arguments to use the project .env account. Never request credentials or tokens in chat.",
         "inputSchema": {
           "properties": {
             "phone": {
@@ -1306,7 +1331,7 @@
     ],
     "utility_tools": [],
     "ttl_ms": 0,
-    "written_at": 1795529972.5271254,
+    "written_at": 1796723781.3128254,
     "cache_scope": "private"
   }
 }

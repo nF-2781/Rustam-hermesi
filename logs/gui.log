@@ -84,3 +84,106 @@
 2026-11-24 18:47:16,779 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/
 2026-11-24 19:19:28,842 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-achievements/
 2026-11-24 19:19:28,995 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/
+2026-12-08 14:46:27,527 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-achievements/
+2026-12-08 14:46:27,680 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/
+2026-12-08 14:48:31,491 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:60964
+2026-12-08 14:48:31,550 INFO hermes_cli.web_server: pty accepted peer=127.0.0.1 mode=loopback cred=token
+2026-12-08 14:48:37,975 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:61881
+2026-12-08 14:48:38,173 WARNING tui_gateway.server: wake.start(tui): not available — Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.
+2026-12-08 14:49:30,610 WARNING hermes_cli.web_server: Failed to read memory provider schema for mem0
+Traceback (most recent call last):
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\hermes_cli\web_server_memory.py", line 180, in _normalize_memory_provider_schema
+    raw = provider.get_config_schema()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\plugins\memory\mem0\__init__.py", line 162, in get_config_schema
+    api_key_required = _load_config().get("mode", "platform") != "oss"
+                       ^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\plugins\memory\mem0\__init__.py", line 105, in _load_config
+    config["api_key"] = get_secret("MEM0_API_KEY", "")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\agent\secret_scope.py", line 129, in get_secret
+    raise UnscopedSecretError(
+agent.secret_scope.UnscopedSecretError: get_se...EY') called with no profile secret scope active while multiplexing is on. This credential read must run inside a set_secret_scope(...) block (the per-turn / per-adapter profile scope). Reading os.environ here would risk leaking another profile's value. See docs/design/multiplexing-gateway.md (Workstream A).
+2026-12-08 14:49:30,612 WARNING hermes_cli.web_server: Failed to read memory provider schema for mem0
+Traceback (most recent call last):
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\hermes_cli\web_server_memory.py", line 180, in _normalize_memory_provider_schema
+    raw = provider.get_config_schema()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\plugins\memory\mem0\__init__.py", line 162, in get_config_schema
+    api_key_required = _load_config().get("mode", "platform") != "oss"
+                       ^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\plugins\memory\mem0\__init__.py", line 105, in _load_config
+    config["api_key"] = get_secret("MEM0_API_KEY", "")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\Desktop\Rustam-hermesi\hermes-agent\agent\secret_scope.py", line 129, in get_secret
+    raise UnscopedSecretError(
+agent.secret_scope.UnscopedSecretError: get_se...EY') called with no profile secret scope active while multiplexing is on. This credential read must run inside a set_secret_scope(...) block (the per-turn / per-adapter profile scope). Reading os.environ here would risk leaking another profile's value. See docs/design/multiplexing-gateway.md (Workstream A).
+2026-12-08 14:50:41,710 WARNING tui_gateway.ws: ws write slow (loop stalled >10.0s) peer=127.0.0.1:61881 — frame left in flight
+2026-12-08 14:50:51,721 WARNING tui_gateway.ws: ws write slow (loop stalled >10.0s) peer=127.0.0.1:60964 — frame left in flight
+2026-12-08 14:50:54,891 INFO hermes_cli.web_server: plugins/hub rebuilt in 71.984s (plugins=57 memory_options=8)
+2026-12-08 14:50:54,894 WARNING hermes_cli.web_server: event loop stalled 71.8s (GIL pressure suspected)
+2026-12-08 14:50:54,922 WARNING tui_gateway.ws: ws send failed peer=127.0.0.1:60964 error_type=WebSocketDisconnect error=
+2026-12-08 14:50:54,926 WARNING tui_gateway.ws: ws heartbeat reply send failed peer=127.0.0.1:60964 id=heartbeat-5
+2026-12-08 14:50:54,929 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:50311
+2026-12-08 14:50:54,936 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:55666
+2026-12-08 14:50:54,947 WARNING tui_gateway.ws: ws send failed peer=127.0.0.1:50311 error_type=WebSocketDisconnect error=
+2026-12-08 14:50:54,952 ERROR tui_gateway.ws: ws ready frame send failed peer=127.0.0.1:50311
+2026-12-08 14:50:54,978 INFO tui_gateway.ws: ws closed peer=127.0.0.1:50311 reason=ready_send_failed messages=0 parse_errors=0 dispatch_crashes=0 send_failures=1 reaped_sessions=0 detached_sessions=0
+2026-12-08 14:50:54,980 INFO tui_gateway.ws: ws closed peer=127.0.0.1:60964 reason=send_failed_after_heartbeat messages=6 parse_errors=0 dispatch_crashes=0 send_failures=1 reaped_sessions=1 detached_sessions=0
+2026-12-08 14:50:55,450 WARNING tui_gateway.ws: ws send failed peer=127.0.0.1:61881 error_type=WebSocketDisconnect error=
+2026-12-08 14:50:55,451 WARNING tui_gateway.ws: ws response send failed peer=127.0.0.1:61881 id=r186 method=subagent.list
+2026-12-08 14:50:55,452 INFO tui_gateway.ws: ws closed peer=127.0.0.1:61881 reason=send_failed_after_response messages=191 parse_errors=0 dispatch_crashes=0 send_failures=1 reaped_sessions=0 detached_sessions=1
+2026-12-08 14:50:55,525 INFO tui_gateway.server: tui prompt accepted: ui_session=9264d7e5 session_key=202612...6112 agent_session_id=20261208_144838_466112 kind=user chars=4 images=0
+2026-12-08 14:51:04,645 INFO [20261208_144838_466112] tui_gateway.server: tui turn finished: ui_session=9264d7e5 session_key=202612...6112 agent_session_id=20261208_144838_466112 status=complete error_retained=False duration=9.1s
+2026-12-08 14:53:40,193 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-achievements/
+2026-12-08 14:53:40,310 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/
+2026-12-08 14:56:19,369 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-achievements/
+2026-12-08 14:56:19,471 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/
+2026-12-08 14:56:24,609 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:56:32,293 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:56:39,856 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:64603
+2026-12-08 14:56:39,932 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:56:47,648 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:56:53,625 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:56:57,927 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:61405
+2026-12-08 14:57:00,211 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:05,664 INFO tui_gateway.server: tui prompt accepted: ui_session=df7c4d9e session_key=202612...bbce agent_session_id=20261208_145657_76bbce kind=user chars=51 images=0
+2026-12-08 14:57:08,484 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:11,617 INFO tui_gateway.ws: ws closed peer=127.0.0.1:61405 reason=client_disconnect(code=1000,reason=) messages=2 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=0 detached_sessions=1
+2026-12-08 14:57:11,618 INFO [20261208_145657_76bbce] tui_gateway.server: tui turn finished: ui_session=df7c4d9e session_key=202612...bbce agent_session_id=20261208_145657_76bbce status=complete error_retained=False duration=6.0s
+2026-12-08 14:57:13,242 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:18,353 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:24,166 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:30,542 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:35,169 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:42,599 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:47,856 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:52,387 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:57:54,317 INFO hermes_cli.web_server: plugins/hub rebuilt in 74.437s (plugins=57 memory_options=8)
+2026-12-08 14:57:54,510 INFO tui_gateway.ws: ws closed peer=127.0.0.1:64603 reason=client_disconnect(code=1000,reason=) messages=209 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=0 detached_sessions=0
+2026-12-08 14:57:57,565 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:05,502 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:10,249 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:18,163 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:24,057 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:32,559 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:37,266 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:42,058 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:49,868 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:58:57,876 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:59:03,269 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:59:09,430 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-12-08 14:59:16,225 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:64739
+2026-12-08 14:59:19,741 INFO hermes_cli.web_server: pty accepted peer=127.0.0.1 mode=loopback cred=token
+2026-12-08 14:59:21,704 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:61871
+2026-12-08 14:59:21,788 WARNING tui_gateway.server: wake.start(tui): not available — Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.
+2026-12-08 15:00:28,026 INFO tui_gateway.server: tui prompt accepted: ui_session=fc1a656c session_key=202612...1403 agent_session_id=20261208_145921_a21403 kind=user chars=5 images=0
+2026-12-08 15:00:42,563 INFO [20261208_145921_a21403] tui_gateway.server: tui turn finished: ui_session=fc1a656c session_key=202612...1403 agent_session_id=20261208_145921_a21403 status=complete error_retained=False duration=14.5s
+2026-12-08 15:01:07,526 INFO hermes_cli.web_server: pty accepted peer=127.0.0.1 mode=loopback cred=token
+2026-12-08 15:01:07,548 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:53765
+2026-12-08 15:01:07,550 INFO tui_gateway.ws: ws closed peer=127.0.0.1:64739 reason=client_disconnect(code=1005,reason=) messages=8 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=1 detached_sessions=0
+2026-12-08 15:01:09,636 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:50276
+2026-12-08 15:01:09,686 WARNING tui_gateway.server: wake.start(tui): not available — Wake word needs speech-to-text configured — run `hermes tools` (Voice section) or see the voice-mode docs.
+2026-12-08 15:01:18,839 INFO hermes_cli.web_server: pty accepted peer=127.0.0.1 mode=loopback cred=token
+2026-12-08 15:01:18,864 INFO tui_gateway.ws: ws accepted peer=127.0.0.1:63184
+2026-12-08 15:01:18,874 INFO tui_gateway.ws: ws closed peer=127.0.0.1:53765 reason=client_disconnect(code=1005,reason=) messages=1 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=1 detached_sessions=0

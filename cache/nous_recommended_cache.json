@@ -4,7 +4,7 @@
       "paidRecommendedModels": [
         {
           "modelName": "x-ai/grok-4.7",
-          "displayName": "SpaceXAI: Grok 4.7",
+          "displayName": "SpaceXSI: Grok 4.7",
           "source": "openrouter",
           "href": "https://openrouter.ai/x-ai/grok-4.7-20260916",
           "tokenPrice": "in $2.00 / out $6.00 per 1M",
@@ -20,27 +20,21 @@
           "position": 0,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "stepfun/step-5-preview",
-          "displayName": "StepFun: Step 5 Preview",
-          "source": "openrouter",
-          "href": "https://openrouter.ai/stepfun/step-5-preview-20261008",
-          "tokenPrice": "in $1.00 / out $2.70 per 1M",
-          "contextLength": 1000000,
-          "inputModalities": [
-            "text",
-            "image",
-            "video"
-          ],
-          "outputModalities": [
-            "text"
-          ],
+          "displayName": "stepfun/step-5-preview",
+          "source": "local",
+          "href": null,
+          "tokenPrice": null,
+          "contextLength": null,
+          "inputModalities": [],
+          "outputModalities": [],
           "position": 1,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "deepseek/deepseek-v4.1-flash:US",
@@ -54,7 +48,7 @@
           "position": 2,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "z-ai/glm-5.3:US",
@@ -68,7 +62,7 @@
           "position": 3,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "z-ai/glm-5.3-flash:US",
@@ -82,7 +76,7 @@
           "position": 4,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "openai/gpt-6-astra",
@@ -102,7 +96,7 @@
           "position": 5,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "openai/gpt-6-astra-fast",
@@ -122,7 +116,7 @@
           "position": 6,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "openai/gpt-6-astra-flex",
@@ -142,7 +136,7 @@
           "position": 7,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "openai/gpt-6-astra-pro",
@@ -162,7 +156,7 @@
           "position": 8,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "openai/gpt-6-astra-pro-fast",
@@ -182,7 +176,7 @@
           "position": 9,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "openai/gpt-6-astra-pro-flex",
@@ -202,11 +196,11 @@
           "position": 10,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
-          "modelName": "upstage/solar-mini4:free",
-          "displayName": "upstage/solar-mini4:free",
+          "modelName": "upstage/solar-mini-4-5:free",
+          "displayName": "upstage/solar-mini-4-5:free",
           "source": "local",
           "href": null,
           "tokenPrice": "$0.00/1M",
@@ -216,70 +210,36 @@
           "position": 11,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
-          "modelName": "qwen/qwen4-max:free",
-          "displayName": "qwen/qwen4-max:free",
-          "source": "local",
-          "href": null,
+          "modelName": "stealth/tinsel-alpha",
+          "displayName": "Tinsel Alpha",
+          "source": "openrouter",
+          "href": "https://openrouter.ai/stealth/tinsel-alpha",
           "tokenPrice": "$0.00/1M",
-          "contextLength": null,
-          "inputModalities": [],
-          "outputModalities": [],
+          "contextLength": 1048576,
+          "inputModalities": [
+            "text",
+            "image",
+            "video",
+            "file",
+            "audio"
+          ],
+          "outputModalities": [
+            "text"
+          ],
           "position": 12,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
-        },
-        {
-          "modelName": "tencent/hy4-flash:free",
-          "displayName": "tencent/hy4-flash:free",
-          "source": "local",
-          "href": null,
-          "tokenPrice": "$0.00/1M",
-          "contextLength": null,
-          "inputModalities": [],
-          "outputModalities": [],
-          "position": 13,
-          "isVisionModel": false,
-          "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
-        },
-        {
-          "modelName": "meituan/longcat-2.5:free",
-          "displayName": "meituan/longcat-2.5:free",
-          "source": "local",
-          "href": null,
-          "tokenPrice": "$0.00/1M",
-          "contextLength": null,
-          "inputModalities": [],
-          "outputModalities": [],
-          "position": 14,
-          "isVisionModel": false,
-          "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
-        },
-        {
-          "modelName": "stepfun/step-3.7-flash:free",
-          "displayName": "stepfun/step-3.7-flash:free",
-          "source": "local",
-          "href": null,
-          "tokenPrice": "$0.00/1M",
-          "contextLength": null,
-          "inputModalities": [],
-          "outputModalities": [],
-          "position": 15,
-          "isVisionModel": false,
-          "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "moonshotai/kimi-k3.1-pro",
           "displayName": "MoonshotAI: Kimi K3.1 Pro",
           "source": "openrouter",
           "href": "https://openrouter.ai/moonshotai/kimi-k3.1-pro-20261023",
-          "tokenPrice": "in $0.25 / out $8.80 per 1M",
+          "tokenPrice": "in $0.25 / out $8.10 per 1M",
           "contextLength": 1048576,
           "inputModalities": [
             "text",
@@ -289,10 +249,10 @@
           "outputModalities": [
             "text"
           ],
-          "position": 16,
+          "position": 13,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
           "modelName": "minimax/minimax-m3.1-flash",
@@ -309,16 +269,16 @@
           "outputModalities": [
             "text"
           ],
-          "position": 17,
+          "position": 14,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         }
       ],
       "freeRecommendedModels": [
         {
-          "modelName": "upstage/solar-mini4:free",
-          "displayName": "upstage/solar-mini4:free",
+          "modelName": "upstage/solar-mini-4-5:free",
+          "displayName": "upstage/solar-mini-4-5:free",
           "source": "local",
           "href": null,
           "tokenPrice": "$0.00/1M",
@@ -328,96 +288,78 @@
           "position": 0,
           "isVisionModel": false,
           "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         },
         {
-          "modelName": "qwen/qwen4-max:free",
-          "displayName": "qwen/qwen4-max:free",
-          "source": "local",
-          "href": null,
+          "modelName": "stealth/tinsel-alpha",
+          "displayName": "Tinsel Alpha",
+          "source": "openrouter",
+          "href": "https://openrouter.ai/stealth/tinsel-alpha",
           "tokenPrice": "$0.00/1M",
-          "contextLength": null,
-          "inputModalities": [],
-          "outputModalities": [],
+          "contextLength": 1048576,
+          "inputModalities": [
+            "text",
+            "image",
+            "video",
+            "file",
+            "audio"
+          ],
+          "outputModalities": [
+            "text"
+          ],
           "position": 1,
-          "isVisionModel": false,
-          "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
-        },
-        {
-          "modelName": "tencent/hy4-flash:free",
-          "displayName": "tencent/hy4-flash:free",
-          "source": "local",
-          "href": null,
-          "tokenPrice": "$0.00/1M",
-          "contextLength": null,
-          "inputModalities": [],
-          "outputModalities": [],
-          "position": 2,
-          "isVisionModel": false,
-          "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
-        },
-        {
-          "modelName": "meituan/longcat-2.5:free",
-          "displayName": "meituan/longcat-2.5:free",
-          "source": "local",
-          "href": null,
-          "tokenPrice": "$0.00/1M",
-          "contextLength": null,
-          "inputModalities": [],
-          "outputModalities": [],
-          "position": 3,
-          "isVisionModel": false,
-          "isCompactionModel": false,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
-        },
-        {
-          "modelName": "stepfun/step-3.7-flash:free",
-          "displayName": "stepfun/step-3.7-flash:free",
-          "source": "local",
-          "href": null,
-          "tokenPrice": "$0.00/1M",
-          "contextLength": null,
-          "inputModalities": [],
-          "outputModalities": [],
-          "position": 4,
           "isVisionModel": true,
           "isCompactionModel": true,
-          "updatedAt": "2026-11-18T18:34:55.393Z"
+          "updatedAt": "2026-12-05T15:13:52.645Z"
         }
       ],
       "paidRecommendedVisionModel": null,
       "paidRecommendedCompactionModel": null,
       "freeRecommendedVisionModel": {
-        "modelName": "stepfun/step-3.7-flash:free",
-        "displayName": "stepfun/step-3.7-flash:free",
-        "source": "local",
-        "href": null,
+        "modelName": "stealth/tinsel-alpha",
+        "displayName": "Tinsel Alpha",
+        "source": "openrouter",
+        "href": "https://openrouter.ai/stealth/tinsel-alpha",
         "tokenPrice": "$0.00/1M",
-        "contextLength": null,
-        "inputModalities": [],
-        "outputModalities": [],
-        "position": 4,
+        "contextLength": 1048576,
+        "inputModalities": [
+          "text",
+          "image",
+          "video",
+          "file",
+          "audio"
+        ],
+        "outputModalities": [
+          "text"
+        ],
+        "position": 1,
         "isVisionModel": true,
         "isCompactionModel": true,
-        "updatedAt": "2026-11-18T18:34:55.393Z"
+        "updatedAt": "2026-12-05T15:13:52.645Z"
       },
       "freeRecommendedCompactionModel": {
-        "modelName": "stepfun/step-3.7-flash:free",
-        "displayName": "stepfun/step-3.7-flash:free",
-        "source": "local",
-        "href": null,
+        "modelName": "stealth/tinsel-alpha",
+        "displayName": "Tinsel Alpha",
+        "source": "openrouter",
+        "href": "https://openrouter.ai/stealth/tinsel-alpha",
         "tokenPrice": "$0.00/1M",
-        "contextLength": null,
-        "inputModalities": [],
-        "outputModalities": [],
-        "position": 4,
+        "contextLength": 1048576,
+        "inputModalities": [
+          "text",
+          "image",
+          "video",
+          "file",
+          "audio"
+        ],
+        "outputModalities": [
+          "text"
+        ],
+        "position": 1,
         "isVisionModel": true,
         "isCompactionModel": true,
-        "updatedAt": "2026-11-18T18:34:55.393Z"
+        "updatedAt": "2026-12-05T15:13:52.645Z"
       }
     },
-    "ts": 1795097573.315225
+    "ts": 1796724093.5238802
   }
 }
