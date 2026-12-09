@@ -1,0 +1,35 @@
+mcp_servers:
+  mars_lms:
+    command: ${PYTHONPATH}/../mcp-servers/mars_lms/.venv/Scripts/python.exe
+    args:
+    - ${PYTHONPATH}/../mcp-servers/mars_lms/server.py
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: '1'
+    tools:
+      include:
+      - login
+      - coo_branch_context
+      - coo_delegation_plan
+      - coo_attendance_audit
+      - coo_schedule_audit
+      - coo_capacity_snapshot
+      - coo_status_request_sla
+      prompts: false
+      resources: false
+    timeout: 180
+    connect_timeout: 60
+platform_toolsets:
+  cli:
+  - delegation
+  - mars_lms
+delegation:
+  max_concurrent_children: 3
+  max_spawn_depth: 1
+  orchestrator_enabled: false
+model:
+  provider: openrouter
+  default: nvidia/nemotron-3-ultra-550b-a55b:free
+  base_url: https://openrouter.ai/api/v1
+  api_mode: chat_completions
+  use_project_openrouter_key: true

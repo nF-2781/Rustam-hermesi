@@ -153,3 +153,104 @@
 2026-11-19 18:17:00,999 WARNING tools.registry: check_fn check_video_generation_requirements returned False; dependent tools will be unavailable this turn
 2026-11-19 18:17:01,000 WARNING tools.registry: check_fn _check_xai_video_requirements returned False; dependent tools will be unavailable this turn
 2026-11-19 18:17:01,006 WARNING tools.registry: check_fn check_x_search_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:08:56,633 WARNING hermes_cli.auth: Nous OAuth state quarantined (terminal auth death): {"agent_key_id": null, "auth_json_exists": true, "auth_json_mtime": 1795096500.077379, "auth_json_path": "C:\\Users\\user\\Documents\\Hermes-2\\auth.json", "auth_json_size": 10541, "client_id": "hermes-cli", "error_code": "invalid_grant", "reason": "runtime_access_refresh_failure", "refresh_token_fp": "1eac92fbb37b", "token_already_expired": true}
+2026-11-21 19:08:56,660 WARNING hermes_cli.auth: Nous OAuth state quarantined (terminal auth death): {"agent_key_id": null, "auth_json_exists": true, "auth_json_mtime": 1795270136.6392987, "auth_json_path": "C:\\Users\\user\\Documents\\Hermes-2\\auth.json", "auth_json_size": 1263, "client_id": "hermes-cli", "error_code": "invalid_grant", "reason": "credential_pool_refresh_failure", "refresh_token_fp": null, "token_already_expired": null}
+2026-11-21 19:24:51,890 WARNING hermes_cli.web_server: event loop stalled 30.1s (GIL pressure suspected)
+2026-11-21 19:25:33,459 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:25:34,241 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:25:35,885 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:25:38,978 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:25:43,417 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:25:48,910 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:25:55,769 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:25:59,855 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:26:04,681 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:26:10,270 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:31:45,718 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:31:50,365 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:31:57,205 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:32:04,187 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:32:10,257 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:32:16,715 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:32:23,860 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:32:30,833 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:32:36,859 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:32:42,120 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:32:50,302 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:32:58,942 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:33:05,066 WARNING hermes_cli.web_server: pty auth rejected reason=token_mismatch mode=loopback cred=token peer=127.0.0.1
+2026-11-21 19:34:01,380 WARNING hermes_state: 5 live SessionDB handles on C:\Users\user\Documents\Hermes-2\state.db in this process; each holds its own writer connection (read connections are capped at 8 for the file). A long-lived process should share one handle per path.
+2026-11-21 19:38:23,984 WARNING agent.auxiliary_client: Auxiliary client: PAID lane engaged for auxiliary task — OpenRouter fallback model 'openrouter/free' is not a :free SKU and may incur real spend. Set auxiliary.free_only: true to restrict auxiliary fallbacks to free models, or auxiliary.openrouter_model to a :free model.
+2026-11-21 19:38:23,993 WARNING agent.auxiliary_client: Auxiliary: marking openrouter unhealthy for 60s (payment / credit error). Subsequent auxiliary calls will skip it until 19:39:23.
+2026-11-21 19:38:24,002 WARNING agent.auxiliary_client: resolve_provider_client: openrouter requested but OPENROUTER_API_KEY not set
+2026-11-21 19:45:07,733 WARNING agent.auxiliary_client: Auxiliary: marking openrouter unhealthy for 60s (payment / credit error). Subsequent auxiliary calls will skip it until 19:46:07.
+2026-11-21 19:45:14,234 WARNING tools.registry: check_fn check_browser_back_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,272 WARNING tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,308 WARNING tools.registry: check_fn check_browser_click_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,344 WARNING tools.registry: check_fn check_browser_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,380 WARNING tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,523 WARNING tools.registry: check_fn check_browser_navigate_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,560 WARNING tools.registry: check_fn check_browser_press_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,601 WARNING tools.registry: check_fn check_browser_scroll_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,645 WARNING tools.registry: check_fn check_browser_snapshot_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,679 WARNING tools.registry: check_fn check_browser_type_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:14,749 WARNING tools.registry: check_fn check_browser_vision_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:25,724 WARNING tools.registry: check_fn _check_kanban_mode returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:25,735 WARNING tools.registry: check_fn _check_kanban_orchestrator_mode returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:25,742 WARNING tools.registry: check_fn _check_kanban_orchestrator_mode returned False; dependent tools will be unavailable this turn
+2026-11-21 19:45:38,276 ERROR agent.chat_completion_helpers: Streaming failed before delivery: Error code: 429 - {'status': 429, 'message': "The requested model is temporarily at capacity upstream. This is not your API key's rate limit — please retry shortly."}
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\agent\chat_completion_helpers.py", line 3166, in _call
+    self.result["response"] = _with_stream_emitters(
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\agent\chat_completion_helpers.py", line 2265, in _with_stream_emitters
+    response = run()
+               ^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\agent\chat_completion_helpers.py", line 3167, in <lambda>
+    self.agent, lambda: self._call_wire(stream_attempt_id))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\agent\chat_completion_helpers.py", line 3149, in _call_wire
+    return self._call_chat_completions(stream_attempt_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\agent\chat_completion_helpers.py", line 2776, in _call_chat_completions
+    stream = self._set_managed_stream(relay_llm.stream(self.api_kwargs, _open_stream,
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\agent\relay_llm.py", line 297, in __init__
+    self._start_unmanaged(request)
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\agent\relay_llm.py", line 303, in _start_unmanaged
+    raw_stream = self._stream_factory(request)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\agent\chat_completion_helpers.py", line 2767, in _open_stream
+    return self._open_chat_stream({**next_api_kwargs, "stream": True, "timeout": timeout})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\agent\chat_completion_helpers.py", line 2704, in _open_chat_stream
+    return request_client.chat.completions.create(**stream_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\.venv\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1204, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\.venv\Lib\site-packages\openai\_base_client.py", line 1297, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Hermes-2\hermes-agent\.venv\Lib\site-packages\openai\_base_client.py", line 1070, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'status': 429, 'message': "The requested model is temporarily at capacity upstream. This is not your API key's rate limit — please retry shortly."}
+2026-11-21 19:45:38,328 WARNING [20261121_194510_ee2255] agent.conversation_loop: API call failed (attempt 1/3) error_type=RateLimitError thread=Thread-52 (run):21476 provider=nous base_url=https://inference-api.nousresearch.com/v1 model=qwen/qwen4-max:free summary=HTTP 429: The requested model is temporarily at capacity upstream. This is not your API key's rate limit — please retry shortly.
+2026-11-21 19:45:38,332 WARNING [20261121_194510_ee2255] agent.conversation_loop: Retrying API call in 30.0s (attempt 1/3) thread=Thread-52 (run):21476 provider=nous base_url=https://inference-api.nousresearch.com/v1 model=qwen/qwen4-max:free policy=default error=Error code: 429 - {'status': 429, 'message': "The requested model is temporarily at capacity upstream. This is not your API key's rate limit — please retry shortly."}
+2026-11-21 20:09:52,383 WARNING tools.registry: check_fn check_browser_back_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,408 WARNING tools.registry: check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,423 WARNING tools.registry: check_fn check_browser_click_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,442 WARNING tools.registry: check_fn check_browser_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,466 WARNING tools.registry: check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,545 WARNING tools.registry: check_fn check_browser_navigate_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,564 WARNING tools.registry: check_fn check_browser_press_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,588 WARNING tools.registry: check_fn check_browser_scroll_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,602 WARNING tools.registry: check_fn check_browser_snapshot_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,619 WARNING tools.registry: check_fn check_browser_type_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,644 WARNING tools.registry: check_fn check_browser_vision_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,664 WARNING tools.registry: check_fn check_cronjob_requirements returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,792 WARNING tools.registry: check_fn _check_kanban_mode returned False; dependent tools will be unavailable this turn
+2026-11-21 20:09:52,794 WARNING tools.registry: check_fn _check_kanban_orchestrator_mode returned False; dependent tools will be unavailable this turn

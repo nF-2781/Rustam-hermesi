@@ -7,27 +7,81 @@
 # Node dependencies
 **/node_modules/
 
+# MCP credentials stay local after server consolidation
+/mcp-servers/**/.env
+/mcp-servers/**/.env.local
+
+# Local runtime downloads and dashboard build
+/runtime/bootstrap/
+/runtime/python/
+/cache/uv/
+/hermes-agent/hermes_cli/web_dist/
+
 # OS metadata
 Thumbs.db
 .DS_Store
 
-# Maxfiy kalitlar (MCP server credentials)
-.env
+# Isolated Hermes profiles: retain config/SOUL/skills, exclude credentials and runtime state
+/profiles/*/.env
+/profiles/*/auth.json
+/profiles/*/.anthropic_oauth.json
+/profiles/*/credentials/
+/profiles/*/sessions/
+/profiles/*/state.db*
+/profiles/*/shared-state.db*
+/profiles/*/spawn-ledger.json
+/profiles/*/logs/
+/profiles/*/cache/
+/profiles/*/audio_cache/
+/profiles/*/image_cache/
 
 # Hermes runtime holati va sessiya tokenlari
-/auth.json
-/shared/
 /logs/
 /cache/
-/runtime/
-/state.db
-/state.db-shm
-/state.db-wal
-/spawn-ledger.json
+
+
+# Local credentials and generated root state (preserve files, do not commit)
+/.env
+/auth.json
+/shared/
+/state.db*
+/shared-state.db*
 /provider_models_cache.json
 /ollama_cloud_models_cache.json
 /models_dev_cache.json
 /models_dev_cache.etag
 /.mcp-discovery.lock
-/skills/.curator_state
 /.update_check
+/spawn-ledger.json
+/profiles/*/skills/.hub/
+/runtime/backups/
+/runtime/aios-pilot/
+
+# Maxfiy kalitlar — hech qachon commit qilinmasin
+.env
+**/.env
+.env*.local
+**/auth.json
+
+# Sessiya tarixi va state fayllari (maxfiy suhbat/token bo'lishi mumkin)
+.hermes_history
+**/.hermes_history
+**/state.db*
+**/provider_models_cache.json
+!**/.env.example
+!**/.env.template
+
+# Hermes profil runtime state (SOUL/config/profile kuzatiladi)
+/profiles/*/sessions/
+/profiles/*/logs/
+/profiles/*/cache/
+
+# Profil runtime/bundled skills (agents/install.sh qayta tiklaydi)
+/profiles/*/skills/
+/profiles/*/runtime/
+/profiles/*/context_length_cache.yaml
+/profiles/*/models_dev_cache.json
+/profiles/*/models_dev_cache.etag
+/profiles/*/.update_check
+/profiles/*/.skills_prompt_snapshot.json
+/profiles/*/*.lock

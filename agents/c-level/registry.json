@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "roles": [
+    {
+      "id": "mars-ceo",
+      "folder": "01-ceo",
+      "title": "Chief Executive Officer",
+      "owner": "Rustam",
+      "contact": "@rustam106",
+      "mission": "Consolidate branch evidence, delegate bounded department audits and propose priorities to human leadership.",
+      "tools": [
+        "c_level_delegation_plan",
+        "login",
+        "branch_me"
+      ],
+      "children": [
+        "mars-coo",
+        "mars-cfo",
+        "mars-cto",
+        "mars-cmo",
+        "mars-cpo",
+        "mars-hr",
+        "branch-audit-reviewer"
+      ]
+    },
+    {
+      "id": "mars-coo",
+      "folder": "02-coo",
+      "title": "Chief Operating Officer",
+      "owner": "Kamollidin",
+      "contact": "@k_mukhamedov",
+      "mission": "Branch operational discipline, confirmed attendance, planned lesson coverage, room/mentor overlaps and pending status-request SLA.",
+      "tools": [
+        "login",
+        "coo_branch_context",
+        "coo_delegation_plan",
+        "coo_attendance_audit",
+        "coo_schedule_audit",
+        "coo_capacity_snapshot",
+        "coo_status_request_sla"
+      ],
+      "children": [
+        "attendance-sentinel",
+        "room-schedule-optimizer",
+        "sla-request-monitor"
+      ]
+    },
+    {
+      "id": "mars-cfo",
+      "folder": "03-cfo",
+      "title": "Chief Financial Officer",
+      "owner": "Islom",
+      "contact": "@vxrnox",
+      "mission": "Source-backed branch monthly finance, debts and payment reporting; qualified budget projections only when a target is supplied.",
+      "tools": [
+        "lms_login",
+        "lms_context",
+        "get_debts",
+        "debt_control_agent",
+        "daily_finance_report",
+        "get_finance_report",
+        "get_payments",
+        "list_students",
+        "c_level_delegation_plan"
+      ],
+      "children": [
+        "debt-collector",
+        "cashier-reporter"
+      ]
+    },
+    {
+      "id": "mars-cto",
+      "folder": "04-cto",
+      "title": "Chief Technology Officer",
+      "owner": "Saidabzal",
+      "contact": "@Saidabza1",
+      "mission": "Inspect available LMS/MCP evidence and integration contracts, diagnose technical gaps and propose reviewed technical fixes without claiming deployment or host inspection.",
+      "tools": [
+        "lms_login",
+        "lms_context",
+        "login",
+        "coo_branch_context"
+      ],
+      "children": []
+    },
+    {
+      "id": "mars-cmo",
+      "folder": "05-cmo",
+      "title": "Chief Marketing Officer",
+      "owner": "Muhammadrizo",
+      "contact": "@rizo_x7k",
+      "mission": "Analyze observable new-student follow-up and waiting-list signals; distinguish verified stages from unavailable advertising, CAC and conversion data.",
+      "tools": [
+        "lms_login",
+        "lms_context",
+        "new_student_followup",
+        "get_pending_approvals",
+        "list_students",
+        "get_payments",
+        "c_level_delegation_plan"
+      ],
+      "children": [
+        "enrollment-analyst"
+      ]
+    },
+    {
+      "id": "mars-cpo",
+      "folder": "06-cpo",
+      "title": "Chief Product Officer",
+      "owner": "Miraziz",
+      "contact": "@miraziz_017",
+      "mission": "Assess student, parent and mentor product experience using verified progress, curriculum and supplied feedback; prioritize measurable product improvements and prepare routing drafts without claiming unsupported inbox or UI telemetry.",
+      "tools": [
+        "login",
+        "students",
+        "student_progress",
+        "attendance",
+        "homework",
+        "curriculum",
+        "c_level_delegation_plan",
+        "incoming_requests",
+        "reception_triage",
+        "lms_login",
+        "get_pending_approvals",
+        "new_student_followup",
+        "lms_context"
+      ],
+      "children": [
+        "student-progress-auditor",
+        "product-analytics-analyst"
+      ]
+    },
+    {
+      "id": "mars-hr",
+      "folder": "07-hr",
+      "title": "Human Resources Director",
+      "owner": "Muhammadali (Chihuahua)",
+      "contact": "Chihuahua",
+      "mission": "Mentor workload, staffing needs and education-quality evidence, with human review and no unsupported causal or personnel decisions.",
+      "tools": [
+        "lms_login",
+        "lms_context",
+        "mentor_workload_analysis",
+        "get_room_plan",
+        "list_groups",
+        "login",
+        "mentors",
+        "curriculum",
+        "c_level_delegation_plan"
+      ],
+      "children": [
+        "workforce-capacity-analyst"
+      ]
+    }
+  ],
+  "specialists": [
+    {
+      "id": "attendance-sentinel",
+      "parent": "mars-coo",
+      "folder": "02-coo/sub-agents/01-attendance-sentinel",
+      "tools": [
+        "login",
+        "coo_branch_context",
+        "coo_attendance_audit"
+      ],
+      "standalone": false
+    },
+    {
+      "id": "room-schedule-optimizer",
+      "parent": "mars-coo",
+      "folder": "02-coo/sub-agents/02-room-schedule-optimizer",
+      "tools": [
+        "login",
+        "coo_branch_context",
+        "coo_schedule_audit"
+      ],
+      "standalone": false
+    },
+    {
+      "id": "sla-request-monitor",
+      "parent": "mars-coo",
+      "folder": "02-coo/sub-agents/03-sla-request-monitor",
+      "tools": [
+        "login",
+        "coo_branch_context",
+        "coo_status_request_sla"
+      ],
+      "standalone": false
+    },
+    {
+      "id": "debt-collector",
+      "parent": "mars-cfo",
+      "folder": "03-cfo/sub-agents/01-debt-collector",
+      "tools": [
+        "lms_login",
+        "get_debts",
+        "debt_control_agent"
+      ],
+      "standalone": true
+    },
+    {
+      "id": "cashier-reporter",
+      "parent": "mars-cfo",
+      "folder": "03-cfo/sub-agents/02-cashier-reporter",
+      "tools": [
+        "lms_login",
+        "daily_finance_report",
+        "get_payments"
+      ],
+      "standalone": true
+    },
+    {
+      "id": "student-progress-auditor",
+      "parent": "mars-cpo",
+      "folder": "06-cpo/sub-agents/01-student-progress-auditor",
+      "tools": [
+        "login",
+        "students",
+        "student_progress",
+        "attendance",
+        "homework",
+        "curriculum"
+      ],
+      "standalone": true,
+      "skill": "mars-student-progress-auditor"
+    },
+    {
+      "id": "enrollment-analyst",
+      "parent": "mars-cmo",
+      "folder": "05-cmo/sub-agents/01-enrollment-analyst",
+      "tools": [
+        "lms_login",
+        "lms_context",
+        "get_pending_approvals",
+        "new_student_followup"
+      ],
+      "standalone": true,
+      "mission": "Assess demand and enrollment friction by course and branch."
+    },
+    {
+      "id": "product-analytics-analyst",
+      "parent": "mars-cpo",
+      "folder": "06-cpo/sub-agents/02-product-analytics-analyst",
+      "tools": [
+        "login",
+        "curriculum",
+        "reception_triage"
+      ],
+      "standalone": true,
+      "mission": "Assess product friction and propose measurable improvements."
+    },
+    {
+      "id": "workforce-capacity-analyst",
+      "parent": "mars-hr",
+      "folder": "07-hr/sub-agents/01-workforce-capacity-analyst",
+      "tools": [
+        "lms_login",
+        "lms_context",
+        "mentor_workload_analysis",
+        "get_room_plan",
+        "list_groups"
+      ],
+      "standalone": true,
+      "mission": "Estimate teaching coverage and staffing capacity for a branch."
+    },
+    {
+      "id": "branch-audit-reviewer",
+      "parent": "mars-ceo",
+      "folder": "01-ceo/sub-agents/01-branch-audit-reviewer",
+      "tools": [
+        "login",
+        "branch_me"
+      ],
+      "standalone": true,
+      "mission": "Independently assess the evidence behind branch decisions."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "hermes-2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Digital Organization State qatlami - A2A vazifalari Prisma Postgres da",
+  "scripts": {
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:counts": "node digital-org/state/task_store.mjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.20.0"
+  }
+}
