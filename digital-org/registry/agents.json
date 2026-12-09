@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "description": "Agent Registry — har agentning yagona yozuvi: profil, daraja, fayllar, MCP serverlar, skill, ruxsat manbasi. Manba fayllar o'zgarsa, yozuv shu yerdan yangilanadi (yagona havola nuqtasi).",
+  "updated_at": "2026-12-09",
+  "auth": {
+    "method": "jwt",
+    "login": "POST /api/auth/login",
+    "refresh": "POST /api/auth/refresh",
+    "whoami": "GET /api/auth/me"
+  },
+  "rbac_matrix": "digital-org/security/rbac_matrix.json",
+  "a2a_schema": "digital-org/security/a2a_schema.json",
+  "agents": [
+    {
+      "id": "orchestrator",
+      "title": "Orchestrator",
+      "profile": "mars-ai-orchestrator",
+      "level": 0,
+      "path": "digital-org/agents/00-orchestrator",
+      "files": ["soul.md", "agents.md", "workflow.md"],
+      "skill": "digital-org/skills/agents/orchestrator.md",
+      "mcp_servers": ["mcp-mars-auth", "mcp-obsidian-rag"],
+      "reports_to": "odam — Team Lead (@rustam106)",
+      "wakes": ["ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent"]
+    },
+    {
+      "id": "ceo-strategist",
+      "title": "CEO Strategist",
+      "profile": "mars-ai-ceo",
+      "level": 1,
+      "path": "digital-org/agents/01-ceo-strategist",
+      "files": ["soul.md", "agents.md", "workflow.md"],
+      "skill": "digital-org/skills/agents/ceo-strategist.md",
+      "mcp_servers": ["mcp-mars-auth", "mcp-mars-finance", "mcp-mars-analytics", "mcp-obsidian-rag"],
+      "reports_to": "odam — CEO (Rustam, mars-ceo)"
+    },
+    {
+      "id": "academic-manager",
+      "title": "Academic Manager",
+      "profile": "mars-ai-academic",
+      "level": 2,
+      "path": "digital-org/agents/02-academic-manager",
+      "files": ["soul.md", "agents.md", "workflow.md"],
+      "skill": "digital-org/skills/agents/academic-manager.md",
+      "mcp_servers": ["mcp-mars-auth", "mcp-mars-branch", "mcp-mars-analytics", "mcp-obsidian-rag"],
+      "reports_to": "ceo-strategist"
+    },
+    {
+      "id": "branch-manager",
+      "title": "Branch Manager",
+      "profile": "mars-ai-branch",
+      "level": 2,
+      "path": "digital-org/agents/03-branch-manager",
+      "files": ["soul.md", "agents.md", "workflow.md"],
+      "skill": "digital-org/skills/agents/branch-manager.md",
+      "mcp_servers": ["mcp-mars-auth", "mcp-mars-branch", "mcp-obsidian-rag"],
+      "reports_to": "ceo-strategist"
+    },
+    {
+      "id": "finance-payroll",
+      "title": "Finance & Payroll",
+      "profile": "mars-ai-finance",
+      "level": 2,
+      "path": "digital-org/agents/04-finance-payroll",
+      "files": ["soul.md", "agents.md", "workflow.md"],
+      "skill": "digital-org/skills/agents/finance-payroll.md",
+      "mcp_servers": ["mcp-mars-auth", "mcp-mars-finance", "mcp-obsidian-rag"],
+      "reports_to": "ceo-strategist",
+      "approval_required": ["POST /api/finance/salaries", "PATCH /api/finance/salaries/{id}/status"]
+    },
+    {
+      "id": "auditor-security",
+      "title": "Auditor & Security",
+      "profile": "mars-ai-auditor",
+      "level": 2,
+      "path": "digital-org/agents/05-auditor-security",
+      "files": ["soul.md", "agents.md", "workflow.md"],
+      "skill": "digital-org/skills/agents/auditor-security.md",
+      "mcp_servers": ["mcp-mars-auth", "mcp-mars-branch", "mcp-mars-analytics", "mcp-obsidian-rag"],
+      "reports_to": "odam — CTO (Saidabzal, mars-cto)"
+    },
+    {
+      "id": "mentor-assistant",
+      "title": "Mentor Assistant",
+      "profile": "mars-ai-mentor",
+      "level": 3,
+      "path": "digital-org/agents/06-mentor-assistant",
+      "files": ["soul.md", "agents.md", "workflow.md"],
+      "skill": "digital-org/skills/agents/mentor-assistant.md",
+      "mcp_servers": ["mcp-mars-auth", "mcp-mars-mentor", "mcp-obsidian-rag"],
+      "reports_to": "academic-manager"
+    },
+    {
+      "id": "tutor-intern",
+      "title": "Tutor & Intern",
+      "profile": "mars-ai-tutor",
+      "level": 3,
+      "path": "digital-org/agents/07-tutor-intern",
+      "files": ["soul.md", "agents.md", "workflow.md"],
+      "skill": "digital-org/skills/agents/tutor-intern.md",
+      "mcp_servers": ["mcp-mars-auth", "mcp-mars-mentor", "mcp-obsidian-rag"],
+      "reports_to": "academic-manager"
+    },
+    {
+      "id": "student-parent",
+      "title": "Student & Parent",
+      "profile": "mars-ai-student",
+      "level": 3,
+      "path": "digital-org/agents/08-student-parent",
+      "files": ["soul.md", "agents.md", "workflow.md"],
+      "skill": "digital-org/skills/agents/student-parent.md",
+      "mcp_servers": ["mcp-mars-auth", "mcp-mars-portal", "mcp-obsidian-rag"],
+      "reports_to": "branch-manager"
+    }
+  ]
+}
