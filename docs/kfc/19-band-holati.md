@@ -12,7 +12,7 @@
 | 4 | Qoidalar | ✅ soft qoidalar + kod devori (hard guardrail) | [RULES.md](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/digital-org/memory/vault/00_system/RULES.md) · [security_sandbox.py](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/digital-org/security/security_sandbox.py) |
 | 5 | `soul.md` har agent bo'yicha | ✅ 9/9 | [agents/](https://github.com/nF-2781/Rustam-hermesi/tree/rustam/digital-org/agents) |
 | 6 | `agents.md` har agent bo'yicha | ✅ 9/9 (vazifa, API/MCP xaritasi, nima qilmaydi) | [00-orchestrator/agents.md](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/digital-org/agents/00-orchestrator/agents.md) |
-| 7 | Channel: har agent o'z Telegram botiga ulangan | ❌ Yo'q — Hermes `config.yaml` da Telegram bo'limi yo'q, 9 profilga bot biriktirilmagan | **Mas'ul:** Rustam (+ CTO Saidabzal) · **Muddat:** 10.12, 18:00 |
+| 7 | Channel: har agent o'z Telegram botiga ulangan | ◐ 5/9 — bot yaratildi, gateway ulandi, 5 bot o'z roli bilan javob berdi (orchestrator, ceo, academic, branch, finance); 4 profil tokeni qoldi (BotFather kunlik limiti) | **Mas'ul:** Rustam · **Muddat:** 10.12, 18:00 |
 | 8 | Har engineerga AI agent biriktirilgan | ✅ 8 a'zo → 7 C-level agent, registrda `reports_to` | [2-agent-roster.md](https://github.com/nF-2781/Rustam-hermesi/blob/rustam/docs/yb-3110/2-agent-roster.md) |
 | 9 | Har engineer WC MCP sozlagan; "salom" → yangi/chala vazifalar + brainstorm | ◐ 6 kishidan 1 tasi tugatgan (Miraziz). 5 ochiq: [Abduxakim](https://worker.tezcode.dev/tasks/53ecefc3-2f4d-4341-9c9b-881f1a6a5691), [Muhammadsolih](https://worker.tezcode.dev/tasks/631664f6-407c-4101-8148-ec684665f8ba), [Islom](https://worker.tezcode.dev/tasks/e909fe73-91c8-40a3-b2b1-2fd0654878ed), [Saidabzal](https://worker.tezcode.dev/tasks/3f9f113e-3630-414b-a07f-4ed71385ccaf), [Rizo](https://worker.tezcode.dev/tasks/b3d48cec-1f7b-4081-8559-ed4c6a0a1f21) | **Mas'ul:** har engineer · **Muddat:** 09.12, 18:00 |
 | 10 | Tool engineering: har agent bo'yicha har engineerga topshiriq | ❌ Yo'q — WC da bunday topshiriqlar yaratilmagan | **Mas'ul:** Rustam · **Muddat:** 10.12, 18:00 |
@@ -29,14 +29,16 @@
 ## Hisob
 
 - **✅ Bajarilgan:** 13 band — 1, 2, 3, 4, 5, 6, 8, 11, 12, 13, 17, 18, 19
-- **◐ Qisman:** 3 band — 9, 14, 16
-- **❌ Bajarilmagan:** 3 band — 7, 10, 15
+- **◐ Qisman:** 4 band — 7, 9, 14, 16
+- **❌ Bajarilmagan:** 2 band — 10, 15
+
+**09.12 kechki yangilanish:** band 7 bo'yicha 9 botdan 5 tasi yaratildi va gateway orqali ulandi (`mars_ai_<agent>_bot`). Qolgan 4 tasi (auditor, mentor, tutor, student) BotFather kunlik limiti tugagach 10.12 da qo'shiladi.
 
 ## Bajarilmagan bandlar — kim, qachon
 
 | Band | Mas'ul | Muddat | Nima qilinadi |
 |---|---|---|---|
-| 7 | Rustam + Saidabzal (CTO) | 10.12, 18:00 | har agent profiliga alohida Telegram bot tokeni + `config.yaml` kanal bo'limi |
+| 7 | Rustam | 10.12, 18:00 | qolgan 4 profil (auditor, mentor, tutor, student) uchun bot tokeni + `.env`; 5 tasi tayyor |
 | 10 | Rustam | 10.12, 18:00 | WC da har engineer × har agent uchun tool engineering vazifasi |
 | 15 | Rustam | 10.12, 18:00 | `profiles/mars-*` uchun cron jadvali (health, nizo skani, retention) |
 
