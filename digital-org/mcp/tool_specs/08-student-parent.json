@@ -1,0 +1,3190 @@
+{
+  "schema_version": 1,
+  "agent": "student-parent",
+  "profile": "mars-ai-student",
+  "level": 3,
+  "branch_scoped": false,
+  "servers": [
+    "mcp-mars-auth",
+    "mcp-mars-portal",
+    "mcp-obsidian-rag"
+  ],
+  "source": "https://mars-backend-six.vercel.app/swagger.json",
+  "conventions": {
+    "envelope": [
+      "error",
+      "status_code",
+      "message",
+      "endpoint",
+      "details"
+    ],
+    "runtime": "specification_only",
+    "token": "memory_only",
+    "error_codes": "swagger_errors are observed in OpenAPI; errors include local guard handling",
+    "write_retries": "never automatically retry writes after an uncertain outcome"
+  },
+  "error_catalog": {
+    "400": {
+      "meaning": "Bad request",
+      "action": "Correct the supplied fields before retrying."
+    },
+    "401": {
+      "meaning": "Authentication required or invalid",
+      "action": "Reauthenticate the same principal; never replay a write automatically."
+    },
+    "403": {
+      "meaning": "RBAC, ABAC or operation policy denies access",
+      "action": "Stop; keep identities and resource details private."
+    },
+    "404": {
+      "meaning": "Resource unavailable",
+      "action": "Do not infer existence or try unrelated IDs."
+    },
+    "409": {
+      "meaning": "Conflict with current state",
+      "action": "Read the authorized state and reconcile before requesting a retry."
+    },
+    "422": {
+      "meaning": "Field or business-rule validation failed",
+      "action": "Identify the fields or policy that failed and request correction."
+    },
+    "428": {
+      "meaning": "Human approval required",
+      "action": "Obtain approval for this exact principal, resource and payload."
+    },
+    "429": {
+      "meaning": "Rate limit reached",
+      "action": "Observe the retry delay for reads and do not replay writes."
+    },
+    "500": {
+      "meaning": "Backend error",
+      "action": "Report the error; reconcile an uncertain write before attempting another."
+    }
+  },
+  "tools": [
+    {
+      "name": "student_portal_login_create",
+      "purpose": "O'quvchi telefon va parol bilan kiradi",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/api/student-portal/login",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "phone",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "source": "secure credential entry only; never model arguments, logs or memory"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist. Return authentication status only. Store tokens in scoped runtime memory."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group",
+          "Authenticate the requesting principal through secure credential entry and bind the returned identity to this session"
+        ],
+        "approval": false,
+        "sandbox": "secure-login"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "401"
+      ]
+    },
+    {
+      "name": "student_portal_me_read",
+      "purpose": "O'quvchi profili va joriy oylik to'lov holati",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/student-portal/me",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_portal_payments_read",
+      "purpose": "Faqat joriy o'quvchining to'lovlar tarixi",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/student-portal/payments",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_portal_billing_read",
+      "purpose": "O'quvchining so'nggi 12 oylik to'lov holati",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/student-portal/billing",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_read",
+      "purpose": "Talaba profili",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/student",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "phone",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": true,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "documented_backend_fields": [
+          "game",
+          "message",
+          "student",
+          "success"
+        ],
+        "note": "Swagger response fields are backend fields. Apply the output allowlist before exposing any details."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group",
+          "If phone is needed, the server injects the authenticated student's verified phone; a user-supplied phone is denied"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "404"
+      ]
+    },
+    {
+      "name": "student_replace",
+      "purpose": "O'quvchi interfeys mavzusini (theme) saqlaydi",
+      "server": "mcp-mars-portal",
+      "method": "PUT",
+      "endpoint": "/api/student",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "theme",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z0-9_-]{1,30}$"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "403"
+      ]
+    },
+    {
+      "name": "student_self_read",
+      "purpose": "Joriy o'quvchi profili va oylik to'lov eslatmasi",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_update",
+      "purpose": "Joriy o'quvchi age yoki parentPhone ni yangilaydi",
+      "server": "mcp-mars-portal",
+      "method": "PATCH",
+      "endpoint": "/students/me",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "blocked_until_request_schema_is_verified"
+    },
+    {
+      "name": "student_self_group_read",
+      "purpose": "O'quvchining guruhi, mentori va kursi",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/group",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_schedule_read",
+      "purpose": "O'z guruhining dars jadvali",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/schedule",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_progress_read",
+      "purpose": "Davomat, uy vazifasi va baholar asosidagi natija",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/progress",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_grades_read",
+      "purpose": "O'z imtihon va baholangan uy vazifalari natijalari",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/grades",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_payments_read",
+      "purpose": "Faqat o'z to'lovlari va oyma-oy qarzdorligi",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/payments",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_payments_read",
+      "purpose": "To'lovlar tarixi",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/payments",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "phone",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer",
+          "required": false,
+          "default": 20
+        }
+      ],
+      "outputs": {
+        "verified": true,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "documented_backend_fields": [
+          "message",
+          "payments",
+          "success",
+          "total",
+          "totalPaid"
+        ],
+        "note": "Swagger response fields are backend fields. Apply the output allowlist before exposing any details."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group",
+          "If phone is needed, the server injects the authenticated student's verified phone; a user-supplied phone is denied"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "404"
+      ]
+    },
+    {
+      "name": "student_self_attendance_read",
+      "purpose": "Faqat o'z davomat yozuvlari",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/attendance",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_attendance_respond_create",
+      "purpose": "Mentor \"keldi\" deb belgilagan darsni tasdiqlash (yes) yoki rad etish (no)",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/students/me/attendance/{id}/respond",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        },
+        {
+          "name": "answer",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "reason",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "maxLength": 300
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group",
+          "The attendance record must be the student's own and awaiting confirmation"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "409"
+      ],
+      "input_rules": [
+        "If answer is no, ask for a reason before dispatch."
+      ]
+    },
+    {
+      "name": "student_self_homework_read",
+      "purpose": "O'z guruhining uy vazifalari va faqat o'z topshirig'i",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/homework",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_homework_submit_create",
+      "purpose": "O'z guruhidagi uy vazifasiga javob yuborish",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/students/me/homework/{id}/submit",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "content",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 5000
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "409"
+      ]
+    },
+    {
+      "name": "student_self_homework_submission_update",
+      "purpose": "Baholanmagan javobni muddat tugaguncha tahrirlash",
+      "server": "mcp-mars-portal",
+      "method": "PATCH",
+      "endpoint": "/students/me/homework/{id}/submission",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "409"
+      ],
+      "execution": "blocked_until_request_schema_is_verified"
+    },
+    {
+      "name": "student_self_homework_resubmit_create",
+      "purpose": "Xatolarni tuzatib, xato sababini tushuntirgan holda qayta topshirish",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/students/me/homework/{id}/resubmit",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "content",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        {
+          "name": "errorReason",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "minLength": 5,
+          "maxLength": 2000
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "404"
+      ]
+    },
+    {
+      "name": "student_self_lessons_diagnostic_read",
+      "purpose": "Dars yakuni diagnostik savollarini ko'rish",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/lessons/{id}/diagnostic",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_lessons_diagnostic_submit_create",
+      "purpose": "Dars yakuni diagnostik savollariga javob berish",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/students/me/lessons/{id}/diagnostic/submit",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "answers",
+          "in": "body",
+          "type": "array",
+          "required": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "questionIndex",
+              "selectedOption"
+            ],
+            "properties": {
+              "questionIndex": {
+                "type": "integer"
+              },
+              "selectedOption": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_space_read",
+      "purpose": "MARS Space — daraja, XP, coin, streak, kunlik kometa vazifalari va guruh ekipaji",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/space",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_space_checkin_create",
+      "purpose": "Kunlik kirish — kuniga bir marta 100 XP va 10 coin, streak yangilanadi (takroriy chaqiruv xavfsiz)",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/students/me/space/checkin",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_space_quests_claim_create",
+      "purpose": "Bajarilgan kunlik vazifa mukofotini olish (homework yoki attendance)",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/students/me/space/quests/{key}/claim",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "key",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "409"
+      ]
+    },
+    {
+      "name": "student_self_space_theme_replace",
+      "purpose": "Interfeys mavzusini saqlash (neon, pixel, yolak, eski)",
+      "server": "mcp-mars-portal",
+      "method": "PUT",
+      "endpoint": "/students/me/space/theme",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400"
+      ],
+      "execution": "blocked_until_request_schema_is_verified"
+    },
+    {
+      "name": "student_self_extra_lessons_read",
+      "purpose": "O'quvchi yozila oladigan qo'shimcha darslar va o'z yozilishlari",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/extra-lessons",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_extra_lessons_book_create",
+      "purpose": "Qo'shimcha darsga yozilish (o'rin bo'lsa)",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/students/me/extra-lessons/{id}/book",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "409"
+      ]
+    },
+    {
+      "name": "student_self_extra_lessons_book_delete",
+      "purpose": "Yozilishni bekor qilish (dars boshlanishidan kamida 1 soat oldin)",
+      "server": "mcp-mars-portal",
+      "method": "DELETE",
+      "endpoint": "/students/me/extra-lessons/{id}/book",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group",
+          "Cancel only the student's own booking at least 60 minutes before start, using backend time and the scheduled timezone"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_rating_read",
+      "purpose": "Reyting (o'z filiali, faol o'quvchilar)",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/rating",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group",
+          "Expose only the branch-scoped ranking fields allowed for this student"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "403"
+      ]
+    },
+    {
+      "name": "student_teams_read",
+      "purpose": "Xakaton jamoalari",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/teams",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": true,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "documented_backend_fields": [
+          "message",
+          "success",
+          "teams",
+          "total"
+        ],
+        "note": "Swagger response fields are backend fields. Apply the output allowlist before exposing any details."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group",
+          "Resolve team membership and branch server-side before returning team information"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_teams_create",
+      "purpose": "Xakaton jamoasi qo'shish",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/api/teams",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "name",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 80
+        },
+        {
+          "name": "members",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        {
+          "name": "project",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "maxLength": 200
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group",
+          "Resolve team membership and branch server-side before returning team information"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "409"
+      ],
+      "execution": "blocked_until_student_write_permission_is_reviewed"
+    },
+    {
+      "name": "student_self_notifications_read",
+      "purpose": "O'z bildirishnomalari va joriy oy to'lov eslatmasi",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/students/me/notifications",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "student_self_notifications_read_update",
+      "purpose": "Faqat o'z bildirishnomasini o'qilgan deb belgilash",
+      "server": "mcp-mars-portal",
+      "method": "PATCH",
+      "endpoint": "/students/me/notifications/{id}/read",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_legacy_create_create",
+      "purpose": "Yangi ota-ona yaratish",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/parents/create",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "fullname",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "source": "secure credential entry only; never model arguments, logs or memory"
+        },
+        {
+          "name": "email",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "address",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "relation",
+          "in": "body",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Relationship change or outbound notification requires verified target, purpose and human approval"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "409",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_legacy_login_create",
+      "purpose": "Ota-ona tizimga kirishi",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/parents/login",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "phone",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "source": "secure credential entry only; never model arguments, logs or memory"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist. Return authentication status only. Store tokens in scoped runtime memory."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch",
+          "Authenticate the requesting principal through secure credential entry and bind the returned identity to this session"
+        ],
+        "approval": false,
+        "sandbox": "secure-login"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_me_read",
+      "purpose": "Ota-ona profili va biriktirilgan farzandlari",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/parent/me",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_legacy_by_id_read",
+      "purpose": "Ota-ona profilini olish",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/parents/{parentId}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "404",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_legacy_children_read",
+      "purpose": "Ota-onaning farzandlari ro'yxatini olish",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/parents/{parentId}/children",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "404",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_legacy_children_create",
+      "purpose": "Farzandni ota-onaga bog'lash",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/parents/{parentId}/children",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "studentId",
+          "in": "body",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Relationship change or outbound notification requires verified target, purpose and human approval"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "404",
+        "409",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_children_summary_read",
+      "purpose": "Biriktirilgan farzandning umumiy ko‘rsatkichlari",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/parent/children/{childId}/summary",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "childId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_children_space_read",
+      "purpose": "Farzandning MARS Space holati — daraja, XP, coin, streak va bugungi kometa vazifalari (faqat o'qish)",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/parent/children/{childId}/space",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "childId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_children_attendance_read",
+      "purpose": "Farzand davomati",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/parent/children/{childId}/attendance",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "childId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_children_grades_read",
+      "purpose": "Farzandning imtihon va uy vazifasi baholari",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/parent/children/{childId}/grades",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "childId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_children_homework_read",
+      "purpose": "Farzand guruhining vazifalari va uning topshirig‘i",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/parent/children/{childId}/homework",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "childId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_children_schedule_read",
+      "purpose": "Farzand dars jadvali",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/parent/children/{childId}/schedule",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "childId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_children_payments_read",
+      "purpose": "Farzand to‘lov tarixi va oylar bo‘yicha hisob",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/parent/children/{childId}/payments",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "childId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_children_notifications_read",
+      "purpose": "Farzandga tegishli bildirishnomalarni ko‘rish",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/api/parent/children/{childId}/notifications",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "childId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "parent_legacy_children_attendance_read",
+      "purpose": "Farzandning davomatini olish",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/parents/{parentId}/children/{studentId}/attendance",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "studentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "403",
+        "404",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_legacy_children_grades_read",
+      "purpose": "Farzandning baholari va vazifa natijalarini olish",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/parents/{parentId}/children/{studentId}/grades",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "studentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "403",
+        "404",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_legacy_children_homework_read",
+      "purpose": "Farzandning uy vazifalari va bajarilish holatini olish",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/parents/{parentId}/children/{studentId}/homework",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "studentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "403",
+        "404",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_legacy_children_schedule_read",
+      "purpose": "Farzandning dars jadvalini olish",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/parents/{parentId}/children/{studentId}/schedule",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "studentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "403",
+        "404",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_legacy_notifications_read",
+      "purpose": "Ota-onaning bildirishnomalarini olish",
+      "server": "mcp-mars-portal",
+      "method": "GET",
+      "endpoint": "/parents/{parentId}/notifications",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "404",
+        "500"
+      ]
+    },
+    {
+      "name": "parent_legacy_notifications_create",
+      "purpose": "Yangi bildirishnoma yaratish",
+      "server": "mcp-mars-portal",
+      "method": "POST",
+      "endpoint": "/parents/{parentId}/notifications",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "message",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "attendance",
+            "grade",
+            "homework",
+            "announcement"
+          ]
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Relationship change or outbound notification requires verified target, purpose and human approval"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "404",
+        "500"
+      ],
+      "execution": "draft_only_until_human_channel_approval"
+    },
+    {
+      "name": "parent_legacy_notifications_read_update",
+      "purpose": "Bildirishnomani o'qilgan deb belgilash",
+      "server": "mcp-mars-portal",
+      "method": "PATCH",
+      "endpoint": "/parents/{parentId}/notifications/{notificationId}/read",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "parentId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "notificationId",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated parent_id; supplied parentId must equal it",
+          "childId/studentId must be currently linked to that parent and read in the child's authorized branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "404",
+        "500"
+      ]
+    },
+    {
+      "name": "portal_auth_login_create",
+      "purpose": "Login for supported account roles",
+      "server": "mcp-mars-auth",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "identifier",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "desc": "Phone or email"
+        },
+        {
+          "name": "role",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "owner",
+            "admin",
+            "mentor",
+            "student",
+            "parent",
+            "intern",
+            "financeManager",
+            "bugalter",
+            "auditor",
+            "bm",
+            "tutor"
+          ]
+        },
+        {
+          "name": "phone",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "email",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "source": "secure credential entry only; never model arguments, logs or memory"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist. Return authentication status only. Store tokens in scoped runtime memory."
+      },
+      "rbac": {
+        "allow_roles": [
+          "student",
+          "parent"
+        ],
+        "abac": [
+          "Use the authenticated student_id; apply the verified branch_id when the resource is branch-bound",
+          "A path record must belong to that student or their authorized group",
+          "Authenticate the requesting principal through secure credential entry and bind the returned identity to this session"
+        ],
+        "approval": false,
+        "sandbox": "secure-login"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "401",
+        "403"
+      ],
+      "input_rules": [
+        "Supply identifier, phone or email from the verified principal's secure authentication flow."
+      ]
+    }
+  ]
+}

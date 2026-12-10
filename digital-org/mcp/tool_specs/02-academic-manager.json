@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "agent": "academic-manager",
+  "profile": "mars-ai-academic",
+  "level": 2,
+  "branch_scoped": true,
+  "servers": ["mcp-mars-auth", "mcp-mars-branch", "mcp-mars-analytics", "mcp-obsidian-rag"],
+  "source": "https://mars-backend-six.vercel.app/swagger.json (v2.0.0) + digital-org/security/rbac_matrix.json",
+  "conventions": {
+    "envelope": ["error", "status_code", "message", "endpoint", "details"],
+    "token": "memory_only",
+    "period_rule": "davr (period/date) ko'rsatilmagan hisobot chiqarilmaydi",
+    "verify": "har tool endpointi digital-org/mcp/verify_registry.py bilan Swagger'da tekshiriladi"
+  },
+  "error_catalog": {
+    "400": {"meaning": "so'rov maydoni xato (validatsiya)", "action": "maydonni tuzat; ko'r-ko'rona qayta yuborma"},
+    "401": {"meaning": "token yo'q yoki eskirgan", "action": "1 marta refresh; yana 401 -> odamga eskalatsiya"},
+    "403": {"meaning": "rol yoki ABAC ruxsati yo'q", "action": "to'xta; amalni bajarmay eskalatsiya qil"},
+    "404": {"meaning": "resurs topilmadi", "action": "'topilmadi' deb qaytar; yangi ID to'qima"},
+    "409": {"meaning": "holat to'qnashuvi", "action": "joriy holatni qaytar, ikkinchi urinish qilma"},
+    "428": {"meaning": "inson tasdig'i kerak (security_sandbox)", "action": "tasdiq so'ra; amal bajarilmagan holda qaytar"},
+    "500": {"meaning": "server xatosi", "action": "1 marta qayta urin; keyin eskalatsiya"}
+  },
+  "tools": [
+    {
+      "name": "academic_demand_overview",
+      "purpose": "Yonalishlar bo'yicha talab: qancha o'quvchi kutmoqda, qaysi yonalishda guruh ochish kerak.",
+      "server": "mcp-mars-analytics",
+      "method": "GET",
+      "endpoint": "/api/branch/demand-stats",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "threshold", "in": "query", "type": "integer", "required": false, "default": 3, "desc": "Shu sondan kam talabli yonalishlar chiqarilmaydi"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.totalWaitlist", "data.directions[]"], "note": "Swagger'da javob sxemasi yo'q; maydonlar analitika javobi asosida"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["401", "403", "500"]
+    },
+    {
+      "name": "academic_waitlist",
+      "purpose": "Kutish ro'yxati: kim qaysi yonalishga yozilgan, qancha kun kutgan.",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/waitlist",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "status", "in": "query", "type": "string", "required": false, "desc": "waiting | enrolled | cancelled"},
+        {"name": "direction", "in": "query", "type": "string", "required": false, "desc": "Yonalish ID yoki nomi"},
+        {"name": "search", "in": "query", "type": "string", "required": false, "desc": "O'quvchi nomi yoki telefoni (chiqishda maskalanadi)"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.waitlist[]"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["401", "403", "500"]
+    },
+    {
+      "name": "academic_workload_plan",
+      "purpose": "Mentor yuklamasi rejasi: mentor x guruh x soat; bo'sh mentorlarni topish.",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/workload-planning",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "maxGroupsPerMentor", "in": "query", "type": "integer", "required": false, "default": 5, "desc": "Normadan oshgan mentor bayrog'i"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.mentors[]", "data.freeMentors[]"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["401", "403", "500"]
+    },
+    {
+      "name": "academic_topic_analytics",
+      "purpose": "Qiyin mavzular: o'zlashtirish past bo'lgan mavzularni topish.",
+      "server": "mcp-mars-analytics",
+      "method": "GET",
+      "endpoint": "/api/branch/curriculum-topic-analytics",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "failThresholdPercent", "in": "query", "type": "integer", "required": false, "default": 40, "desc": "Shu foizdan past o'zlashtirish 'qiyin' hisoblanadi"},
+        {"name": "scoreThreshold", "in": "query", "type": "integer", "required": false, "desc": "Baholash chegarasi"},
+        {"name": "crossGroupThreshold", "in": "query", "type": "integer", "required": false, "desc": "Bir nechta guruhda takrorlanish chegarasi"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.topics[]"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["401", "403", "500"]
+    },
+    {
+      "name": "academic_direction_create",
+      "purpose": "Yangi o'quv yonalishini ochish.",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/directions",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "name", "in": "body", "type": "string", "required": true, "desc": "Yonalish nomi"}
+      ],
+      "outputs": {"verified": true, "fields": ["success", "message", "data.id"], "note": "201 qaytaradi"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id"], "approval": false, "sandbox": "write_ops"},
+      "errors": ["400", "401", "403", "409", "500"]
+    },
+    {
+      "name": "academic_topic_review",
+      "purpose": "Qiyin mavzu uchun metodik tuzatishni yozish (tavsiya darajasida).",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/branch/curriculum-topic-review",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "topic", "in": "body", "type": "string", "required": true, "desc": "Mavzu nomi"},
+        {"name": "status", "in": "body", "type": "string", "required": false, "desc": "new | in_progress | resolved"},
+        {"name": "methodistNotes", "in": "body", "type": "string", "required": false, "desc": "Metodik izoh"},
+        {"name": "actionTaken", "in": "body", "type": "string", "required": false, "desc": "Bajarilgan chora"},
+        {"name": "courseId", "in": "body", "type": "string", "required": false, "desc": "Kurs ID"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.topic", "data.status"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id"], "approval": true, "approval_reason": "yakuniy tasdiq odamda (methodist)", "sandbox": "write_ops"},
+      "errors": ["400", "401", "403", "404", "428", "500"]
+    },
+    {
+      "name": "academic_attendance_risks",
+      "purpose": "Davomat xavfi ostidagi o'quvchilar ro'yxati.",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/attendance-risks",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "page", "in": "query", "type": "integer", "required": false, "default": 1, "desc": "Sahifa"},
+        {"name": "limit", "in": "query", "type": "integer", "required": false, "default": 20, "desc": "Sahifadagi yozuv soni"},
+        {"name": "status", "in": "query", "type": "string", "required": false, "desc": "open | resolved"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.risks[]", "data.total"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["400", "401", "403", "500"]
+    },
+    {
+      "name": "academic_risk_resolve",
+      "purpose": "Davomat xavfini yopish: sabab va chora yozish.",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/attendance-risks/{id}/resolve",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "id", "in": "path", "type": "string", "required": true, "desc": "Xavf yozuvi ID"},
+        {"name": "reasonCategory", "in": "body", "type": "string", "required": false, "desc": "Sabab toifasi (sickness, finance, family, other)"},
+        {"name": "reasonDetails", "in": "body", "type": "string", "required": false, "desc": "Sabab tafsiloti"},
+        {"name": "actionType", "in": "body", "type": "string", "required": false, "desc": "call | tutor | meeting | freeze"},
+        {"name": "actionTaken", "in": "body", "type": "string", "required": false, "desc": "Qilingan amal"},
+        {"name": "expectedReturnDate", "in": "body", "type": "string", "required": false, "desc": "Qaytish sanasi (ISO)"},
+        {"name": "status", "in": "body", "type": "string", "required": false, "desc": "resolved | monitoring"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.risk"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id", "student_id"], "approval": false, "sandbox": "write_ops (reason majburiy)"},
+      "errors": ["400", "401", "403", "404", "409", "500"]
+    },
+    {
+      "name": "academic_student_performance",
+      "purpose": "Bitta o'quvchining o'zlashtirishi: XP, streak, davomat.",
+      "server": "mcp-mars-analytics",
+      "method": "GET",
+      "endpoint": "/api/ai/analytics/student-performance",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "studentId", "in": "query", "type": "string", "required": true, "desc": "O'quvchi ID (PII emas)"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.xp", "data.streak", "data.attendance"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id", "student_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["400", "401", "403", "404", "500"]
+    },
+    {
+      "name": "academic_feature_feedback",
+      "purpose": "Metodik taklifni yozish (feedback).",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/feature-feedback",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "featureKey", "in": "body", "type": "string", "required": true, "desc": "Taklif kaliti"},
+        {"name": "featureName", "in": "body", "type": "string", "required": false, "desc": "Taklif nomi"},
+        {"name": "rating", "in": "body", "type": "integer", "required": true, "desc": "1..5"},
+        {"name": "primaryIssue", "in": "body", "type": "string", "required": false, "desc": "Asosiy muammo"},
+        {"name": "comment", "in": "body", "type": "string", "required": false, "desc": "Izoh"}
+      ],
+      "outputs": {"verified": true, "fields": ["success", "message", "data.id"], "note": "201 qaytaradi"},
+      "rbac": {"allow_roles": ["branch_admin", "admin"], "abac": ["branch_id"], "approval": false, "sandbox": "write_ops"},
+      "errors": ["400", "401", "403", "500"]
+    }
+  ]
+}

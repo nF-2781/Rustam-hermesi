@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "agent": "mentor-assistant",
+  "profile": "mars-ai-mentor",
+  "level": 3,
+  "branch_scoped": true,
+  "servers": ["mcp-mars-auth", "mcp-mars-mentor", "mcp-obsidian-rag"],
+  "source": "https://mars-backend-six.vercel.app/swagger.json (v2.0.0) + digital-org/security/rbac_matrix.json",
+  "conventions": {
+    "envelope": ["error", "status_code", "message", "endpoint", "details"],
+    "token": "memory_only",
+    "period_rule": "kun/oy ko'rsatilmagan davomat va jadval so'ralmaydi",
+    "verify": "har tool endpointi digital-org/mcp/verify_registry.py bilan Swagger'da tekshiriladi"
+  },
+  "error_catalog": {
+    "400": {"meaning": "so'rov maydoni xato (validatsiya)", "action": "maydonni tuzat; ko'r-ko'rona qayta yuborma"},
+    "401": {"meaning": "token yo'q yoki eskirgan", "action": "1 marta refresh; yana 401 -> odamga eskalatsiya"},
+    "403": {"meaning": "rol yoki ABAC ruxsati yo'q (boshqa mentor guruhi)", "action": "to'xta; amalni bajarmay eskalatsiya qil"},
+    "404": {"meaning": "resurs topilmadi", "action": "'topilmadi' deb qaytar; yangi ID to'qima"},
+    "409": {"meaning": "holat to'qnashuvi (davomat allaqachon yozilgan)", "action": "joriy holatni qaytar, ikkinchi urinish qilma"},
+    "428": {"meaning": "inson tasdig'i kerak (security_sandbox)", "action": "tasdiq so'ra; amal bajarilmagan holda qaytar"},
+    "500": {"meaning": "server xatosi", "action": "1 marta qayta urin; keyin eskalatsiya"}
+  },
+  "tools": [
+    {
+      "name": "mentor_me",
+      "purpose": "Mentor profili + kutilayotgan davomatlar + tekshirilmagan vazifalar.",
+      "server": "mcp-mars-mentor",
+      "method": "GET",
+      "endpoint": "/api/mentor/me",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.mentor", "data.pendingAttendance[]", "data.uncheckedHomework[]"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["401", "403", "500"]
+    },
+    {
+      "name": "mentor_groups",
+      "purpose": "Mentorga biriktirilgan faol guruhlar.",
+      "server": "mcp-mars-mentor",
+      "method": "GET",
+      "endpoint": "/api/mentor/groups",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.groups[]"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["401", "403", "500"]
+    },
+    {
+      "name": "mentor_group_detail",
+      "purpose": "Bitta guruh tafsiloti va o'quvchilar ro'yxati.",
+      "server": "mcp-mars-mentor",
+      "method": "GET",
+      "endpoint": "/api/mentor/groups/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "id", "in": "path", "type": "string", "required": true, "desc": "Guruh ID"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.group", "data.students[]"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id", "group_id -> mentor_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["401", "403", "404", "500"]
+    },
+    {
+      "name": "mentor_attendance_list",
+      "purpose": "Tanlangan kun va guruh uchun davomat ro'yxati.",
+      "server": "mcp-mars-mentor",
+      "method": "GET",
+      "endpoint": "/api/mentor/attendance",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "groupId", "in": "query", "type": "string", "required": true, "desc": "Guruh ID"},
+        {"name": "day", "in": "query", "type": "string", "required": true, "desc": "Sana (YYYY-MM-DD)"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.rows[]"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id", "group_id -> mentor_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["400", "401", "403", "500"]
+    },
+    {
+      "name": "mentor_attendance_save",
+      "purpose": "Dars davomatini yozish (keldi/kelmadi).",
+      "server": "mcp-mars-mentor",
+      "method": "POST",
+      "endpoint": "/api/mentor/attendance",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "groupId", "in": "body", "type": "string", "required": true, "desc": "Guruh ID"},
+        {"name": "date", "in": "body", "type": "string", "required": true, "desc": "Dars sanasi (YYYY-MM-DD)"},
+        {"name": "records", "in": "body", "type": "array<object>", "required": true, "desc": "[{studentId, status: present|absent|late, note}]"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.saved"], "note": "Swagger'da body va javob sxemasi yo'q; maydonlar MCP dizayni"},
+      "schema_source": "mcp-design",
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id", "group_id -> mentor_id"], "approval": false, "sandbox": "write_ops"},
+      "errors": ["400", "401", "403", "409", "500"]
+    },
+    {
+      "name": "mentor_homework_list",
+      "purpose": "Guruhlar uy vazifalari va topshirish statistikasi.",
+      "server": "mcp-mars-mentor",
+      "method": "GET",
+      "endpoint": "/api/mentor/homework",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.homework[]"], "note": "Swagger'da javob sxemasi yo'q"},
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id"], "approval": false, "sandbox": "read-only"},
+      "errors": ["401", "403", "500"]
+    },
+    {
+      "name": "mentor_homework_create",
+      "purpose": "Yangi uy vazifasini yuklash.",
+      "server": "mcp-mars-mentor",
+      "method": "POST",
+      "endpoint": "/api/mentor/homework",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "groupId", "in": "body", "type": "string", "required": true, "desc": "Guruh ID"},
+        {"name": "title", "in": "body", "type": "string", "required": true, "desc": "Topshiriq nomi"},
+        {"name": "description", "in": "body", "type": "string", "required": false, "desc": "Matn (user_data sifatida ajratiladi)"},
+        {"name": "deadline", "in": "body", "type": "string", "required": false, "desc": "Muddat (ISO)"},
+        {"name": "testCases", "in": "body", "type": "array<object>", "required": false, "desc": "[{input, expected}]"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.id"], "note": "Swagger'da body va javob sxemasi yo'q; maydonlar MCP dizayni"},
+      "schema_source": "mcp-design",
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id", "group_id -> mentor_id"], "approval": false, "sandbox": "write_ops"},
+      "errors": ["400", "401", "403", "404", "500"]
+    },
+    {
+      "name": "mentor_homework_grade",
+      "purpose": "Topshirilgan vazifani baholash (tavsiya baho + taqriz).",
+      "server": "mcp-mars-mentor",
+      "method": "PATCH",
+      "endpoint": "/api/mentor/homework/{id}/grade",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "id", "in": "path", "type": "string", "required": true, "desc": "Topshiriq ID"},
+        {"name": "submissionId", "in": "body", "type": "string", "required": false, "desc": "Topshiriq yozuvi ID"},
+        {"name": "grade", "in": "body", "type": "integer", "required": true, "desc": "Tavsiya baho (0..100)"},
+        {"name": "feedback", "in": "body", "type": "string", "required": false, "desc": "Taqriz matni"},
+        {"name": "approved", "in": "body", "type": "boolean", "required": true, "desc": "Mentor tasdig'i. false -> faqat qoralama"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.grade"], "note": "Swagger'da body va javob sxemasi yo'q; maydonlar MCP dizayni"},
+      "schema_source": "mcp-design",
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id"], "approval": true, "approval_reason": "yakuniy baho faqat mentor tasdig'i bilan (approved=true)", "sandbox": "write_ops"},
+      "errors": ["400", "401", "403", "404", "428", "500"]
+    },
+    {
+      "name": "mentor_code_compare",
+      "purpose": "O'quvchi kodini etalon bilan solishtirish; baho qo'ymaydi.",
+      "server": "mcp-mars-mentor",
+      "method": "POST",
+      "endpoint": "/api/mentor/code-compare",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "studentCode", "in": "body", "type": "string", "required": true, "desc": "O'quvchi kodi (user_data)"},
+        {"name": "referenceCode", "in": "body", "type": "string", "required": true, "desc": "Etalon kod"},
+        {"name": "language", "in": "body", "type": "string", "required": false, "desc": "python | javascript | ..."}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.diff", "data.verdict"], "note": "Swagger'da body va javob sxemasi yo'q; maydonlar MCP dizayni"},
+      "schema_source": "mcp-design",
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id"], "approval": false, "sandbox": "write_ops (tashqi AI)"},
+      "errors": ["400", "401", "403", "500"]
+    },
+    {
+      "name": "mentor_lesson_reschedule",
+      "purpose": "Dars vaqtini ko'chirish.",
+      "server": "mcp-mars-mentor",
+      "method": "PATCH",
+      "endpoint": "/api/mentor/lessons/{id}/reschedule",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "id", "in": "path", "type": "string", "required": true, "desc": "Dars ID"},
+        {"name": "date", "in": "body", "type": "string", "required": true, "desc": "Yangi sana (YYYY-MM-DD)"},
+        {"name": "startTime", "in": "body", "type": "string", "required": false, "desc": "Yangi boshlanish vaqti (HH:MM)"},
+        {"name": "reason", "in": "body", "type": "string", "required": true, "desc": "Sabab (jurnalga yoziladi)"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.lesson"], "note": "Swagger'da body va javob sxemasi yo'q; maydonlar MCP dizayni"},
+      "schema_source": "mcp-design",
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id"], "approval": false, "sandbox": "write_ops (reason majburiy)"},
+      "errors": ["400", "401", "403", "404", "409", "500"]
+    },
+    {
+      "name": "mentor_substitution_request",
+      "purpose": "O'rniga dars o'tish so'rovini yuborish (kasal bo'lganda).",
+      "server": "mcp-mars-mentor",
+      "method": "POST",
+      "endpoint": "/api/mentor/substitutions/request",
+      "verify": "swagger",
+      "inputs": [
+        {"name": "lessonId", "in": "body", "type": "string", "required": true, "desc": "Dars ID"},
+        {"name": "date", "in": "body", "type": "string", "required": false, "desc": "Dars sanasi"},
+        {"name": "reason", "in": "body", "type": "string", "required": true, "desc": "Sabab"},
+        {"name": "suggestedMentorId", "in": "body", "type": "string", "required": false, "desc": "Taklif qilingan mentor ID"}
+      ],
+      "outputs": {"verified": false, "fields": ["success", "message", "data.requestId"], "note": "Swagger'da body va javob sxemasi yo'q; maydonlar MCP dizayni"},
+      "schema_source": "mcp-design",
+      "rbac": {"allow_roles": ["mentor"], "abac": ["mentor_id"], "approval": false, "sandbox": "write_ops (reason majburiy)"},
+      "errors": ["400", "401", "403", "404", "409", "500"]
+    }
+  ]
+}

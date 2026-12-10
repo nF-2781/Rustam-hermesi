@@ -1,0 +1,3074 @@
+{
+  "schema_version": 1,
+  "agent": "branch-manager",
+  "profile": "mars-ai-branch",
+  "level": 2,
+  "branch_scoped": true,
+  "servers": [
+    "mcp-mars-auth",
+    "mcp-mars-branch",
+    "mcp-obsidian-rag"
+  ],
+  "source": "https://mars-backend-six.vercel.app/swagger.json",
+  "conventions": {
+    "envelope": [
+      "error",
+      "status_code",
+      "message",
+      "endpoint",
+      "details"
+    ],
+    "runtime": "specification_only",
+    "token": "memory_only",
+    "error_codes": "swagger_errors are observed in OpenAPI; errors include local guard handling",
+    "write_retries": "never automatically retry writes after an uncertain outcome"
+  },
+  "error_catalog": {
+    "400": {
+      "meaning": "Bad request",
+      "action": "Correct the supplied fields before retrying."
+    },
+    "401": {
+      "meaning": "Authentication required or invalid",
+      "action": "Reauthenticate the same principal; never replay a write automatically."
+    },
+    "403": {
+      "meaning": "RBAC, ABAC or operation policy denies access",
+      "action": "Stop; keep identities and resource details private."
+    },
+    "404": {
+      "meaning": "Resource unavailable",
+      "action": "Do not infer existence or try unrelated IDs."
+    },
+    "409": {
+      "meaning": "Conflict with current state",
+      "action": "Read the authorized state and reconcile before requesting a retry."
+    },
+    "422": {
+      "meaning": "Field or business-rule validation failed",
+      "action": "Identify the fields or policy that failed and request correction."
+    },
+    "428": {
+      "meaning": "Human approval required",
+      "action": "Obtain approval for this exact principal, resource and payload."
+    },
+    "429": {
+      "meaning": "Rate limit reached",
+      "action": "Observe the retry delay for reads and do not replay writes."
+    },
+    "500": {
+      "meaning": "Backend error",
+      "action": "Report the error; reconcile an uncertain write before attempting another."
+    }
+  },
+  "tools": [
+    {
+      "name": "branch_me_read",
+      "purpose": "Filial admini va uning filiali",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/me",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_overview_read",
+      "purpose": "Filialning tanlangan oy bo'yicha tushum, chiqim va o'quvchi holati",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/overview",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "month",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_reports_groups_read",
+      "purpose": "Guruhlar bo'yicha o'quvchi va oylik qarz hisoboti",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/reports/groups",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "month",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_groups_read",
+      "purpose": "Shu filial guruhlari (sig'im, bo'sh joylar, mentor va dars jadvali bilan)",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/groups",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "search",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hasSeats",
+          "in": "query",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "schedule",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_groups_create",
+      "purpose": "Yangi guruh yaratish (sig‘im, kurs, mentor, dars jadvali va dastlabki o'quvchilar bilan)",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/groups",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "name",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "mentorId",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "courseId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "direction",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "schedule",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "capacity",
+          "in": "body",
+          "type": "integer",
+          "required": false,
+          "default": 15,
+          "minimum": 1,
+          "maximum": 50
+        },
+        {
+          "name": "studentIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Require a valid approved GROUP_LAUNCH_ORDER scoped to the branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "409"
+      ]
+    },
+    {
+      "name": "branch_groups_by_id_read",
+      "purpose": "Filial guruhi va unga biriktirilgan o'quvchilar",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/groups/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "404"
+      ]
+    },
+    {
+      "name": "branch_groups_by_id_update",
+      "purpose": "Guruh ma'lumotlarini (nom, mentor, kurs, jadval, sig‘im) yangilash",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/branch/groups/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "mentorId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "courseId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "direction",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "schedule",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "capacity",
+          "in": "body",
+          "type": "integer",
+          "required": false,
+          "minimum": 1,
+          "maximum": 50
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "404"
+      ]
+    },
+    {
+      "name": "branch_groups_by_id_delete",
+      "purpose": "Guruhni o‘chirish",
+      "server": "mcp-mars-branch",
+      "method": "DELETE",
+      "endpoint": "/api/branch/groups/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Approval and a recorded reason are required; no autonomous deletion"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "human_only"
+    },
+    {
+      "name": "branch_workspace_groups_schedule_update",
+      "purpose": "Filial boshqaruvchisi o‘z guruhining jadvalini yangilaydi",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/workspace/groups/{id}/schedule",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "blocked_until_request_schema_is_verified"
+    },
+    {
+      "name": "branch_students_read",
+      "purpose": "Shu filial o'quvchilari va tanlangan oy to'lov holati",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/students",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "month",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_students_create",
+      "purpose": "Filialga o'quvchi va uning loginini yaratish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/students",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "fullname",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "direction",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "desc": "GET /api/branch/directions ro'yxatidan biri"
+        },
+        {
+          "name": "phone",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "minLength": 8,
+          "source": "secure credential entry only; never model arguments, logs or memory"
+        },
+        {
+          "name": "monthlyFee",
+          "in": "body",
+          "type": "number",
+          "required": true,
+          "minimum": 1
+        },
+        {
+          "name": "billingStartMonth",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "groupId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_students_by_id_read",
+      "purpose": "O'quvchi va tanlangan oy to'lov holati",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/students/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_students_by_id_update",
+      "purpose": "Shu filial o'quvchisining narxi, holati, guruhi yoki parolini o'zgartirish",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/branch/students/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "fullname",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "desc": "Rasmiy ism; o'zgarish auditga yoziladi",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        {
+          "name": "monthlyFee",
+          "in": "body",
+          "type": "number",
+          "required": false,
+          "desc": "Joriy oydan kuchga kiradi",
+          "minimum": 1
+        },
+        {
+          "name": "billingStartMonth",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "status",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "desc": "Keyingi oydan kuchga kiradi",
+          "enum": [
+            "active",
+            "frozen",
+            "left",
+            "graduated"
+          ]
+        },
+        {
+          "name": "groupId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "direction",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "desc": "O'quvchi yo'nalishi; o'zgarish auditga yoziladi"
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "minLength": 8,
+          "source": "secure credential entry only; never model arguments, logs or memory"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Fee changes require approval by the authorized finance owner; password changes require a secure operator channel"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_students_by_id_delete",
+      "purpose": "O‘quvchini o‘chirish yoki ro‘yxatdan chiqarish",
+      "server": "mcp-mars-branch",
+      "method": "DELETE",
+      "endpoint": "/api/branch/students/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Approval and a recorded reason are required; no autonomous deletion"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "human_only"
+    },
+    {
+      "name": "branch_groups_students_create",
+      "purpose": "Guruhga o'quvchilarni qo'shish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/groups/{id}/students",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "studentIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "studentId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "force",
+          "in": "body",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Do not forward force=true or bypass enrollment and capacity checks"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "404"
+      ]
+    },
+    {
+      "name": "branch_groups_students_remove_create",
+      "purpose": "O'quvchini guruhdan chiqarish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/groups/{id}/students/{studentId}/remove",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        },
+        {
+          "name": "studentId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_groups_students_freeze_create",
+      "purpose": "Guruhdagi o'quvchini muzlatish yoki muzlatishdan chiqarish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/groups/{id}/students/{studentId}/freeze",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        },
+        {
+          "name": "studentId",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "blocked_until_request_schema_is_verified"
+    },
+    {
+      "name": "branch_waitlist_read",
+      "purpose": "Filialning kutish ro'yxati (kurslarga yozilish navbati)",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/waitlist",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "status",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "waiting",
+            "enrolled",
+            "cancelled"
+          ]
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_waitlist_create",
+      "purpose": "Yangi talabgorni kutish ro'yxatiga qo'shish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/waitlist",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "fullname",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "parentPhone",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "direction",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "courseName",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "preferredSchedule",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "notes",
+          "in": "body",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_waitlist_by_id_update",
+      "purpose": "Kutish ro'yxatidagi yozuvni yangilash yoki bekor qilish",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/branch/waitlist/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "status",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "waiting",
+            "enrolled",
+            "cancelled"
+          ]
+        },
+        {
+          "name": "preferredSchedule",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "notes",
+          "in": "body",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_waitlist_enroll_create",
+      "purpose": "Kutish ro'yxatidagi o'quvchini guruhga qabul qilish (biriktirish)",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/waitlist/{id}/enroll",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "groupId",
+          "in": "body",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_students_transfer_create",
+      "purpose": "O'quvchini boshqa guruh yoki filialga ko'chirish va barcha tarixlarni (baholar, davomat, vazifalar) meros qilib o'tkazish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/students/{id}/transfer",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "toGroupId",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "toBranchId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reason",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "inheritHistory",
+          "in": "body",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "force",
+          "in": "body",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "toBranchId, if supplied, must equal the verified branch_id; cross-branch transfer is denied",
+          "Do not forward force=true or bypass enrollment and capacity checks"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_students_transfers_read",
+      "purpose": "O'quvchining barcha guruh ko'chirishlar tarixi",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/students/{id}/transfers",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_transfers_read",
+      "purpose": "Filial bo'yicha barcha guruh ko'chirishlar jurnali",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/transfers",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "studentId",
+          "in": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "groupId",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_students_transferred_summary_read",
+      "purpose": "O'quvchining umumiy meros qilingan o'quv ko'rsatkichlari xulosasi",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/students/{id}/transferred-summary",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_substitutions_read",
+      "purpose": "Filial bo'yicha zamena darslar ro'yxati (tarix va faol tayinlovlar)",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/substitutions",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "assigned",
+            "completed",
+            "cancelled"
+          ]
+        },
+        {
+          "name": "day",
+          "in": "query",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_substitutions_create",
+      "purpose": "Darsga o'rinbosar mentor (zamena) tayinlash va to'lovni unga yo'naltirish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/substitutions",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "groupId",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "day",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "substituteMentorId",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "originalMentorId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reason",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "illness",
+            "emergency",
+            "training",
+            "leave",
+            "other"
+          ]
+        },
+        {
+          "name": "reasonDetails",
+          "in": "body",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Approve the substitution and its payroll effect before dispatch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_substitutions_cancel_create",
+      "purpose": "Dars o'tilmasdan oldin zamena tayinlovini bekor qilish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/substitutions/{id}/cancel",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cancelReason",
+          "in": "body",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_noise_analytics_read",
+      "purpose": "Xonalardagi shovqin tahlili, qo'shni xonalar to'qnashuvi va muammoli vaqtlar",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/noise-analytics",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "status",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "open",
+            "investigating",
+            "resolved"
+          ]
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_noise_incidents_create",
+      "purpose": "Shovqin murojaatini qayd etish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/noise-incidents",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "roomId",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "adjacentRoomId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "lessonId",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "noiseLevel",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        {
+          "name": "noiseSource",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "impactOnQuality",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "in": "body",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_noise_incidents_resolve_update",
+      "purpose": "Shovqin murojaatini hal qilingan deb belgilash va ko'rilgan chora izohini saqlash",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/branch/noise-incidents/{id}/resolve",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resolutionNotes",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "status",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "investigating",
+            "resolved"
+          ]
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_rooms_acoustics_update",
+      "purpose": "Xonaning akustik xususiyatlari, joylashuvi va qo'shni xonalarini yangilash",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/branch/rooms/{id}/acoustics",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "soundInsulation",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "poor",
+            "standard",
+            "good",
+            "soundproof"
+          ]
+        },
+        {
+          "name": "activityType",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "floor",
+          "in": "body",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "wing",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "adjacentRoomIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_admins_read",
+      "purpose": "Filial adminlari ro‘yxati (BM va Admin uchun)",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/admins",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_admins_create",
+      "purpose": "Yangi filial admini qo‘shish (BM va Admin uchun)",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/admins",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "admin"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "blocked_until_request_schema_is_verified"
+    },
+    {
+      "name": "branch_admins_by_id_update",
+      "purpose": "Filial admini ma‘lumotlarini yangilash",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/branch/admins/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "admin"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "blocked_until_request_schema_is_verified"
+    },
+    {
+      "name": "branch_admins_by_id_delete",
+      "purpose": "Filial adminini o‘chirish",
+      "server": "mcp-mars-branch",
+      "method": "DELETE",
+      "endpoint": "/api/branch/admins/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "admin"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Approval and a recorded reason are required; no autonomous deletion"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "human_only"
+    },
+    {
+      "name": "branch_staff_accounts_read",
+      "purpose": "Filialga biriktirilgan xodim akkauntlarini olish",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/staff-accounts",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "403"
+      ]
+    },
+    {
+      "name": "branch_staff_accounts_create",
+      "purpose": "Auditor, boshqaruvchi, tutor, intern yoki mentor akkaunti yaratish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/staff-accounts",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "role",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "auditor",
+            "bm",
+            "tutor",
+            "intern",
+            "mentor"
+          ]
+        },
+        {
+          "name": "firstname",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "minLength": 2
+        },
+        {
+          "name": "lastname",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "minLength": 2
+        },
+        {
+          "name": "phone",
+          "in": "body",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "minLength": 8,
+          "source": "secure credential entry only; never model arguments, logs or memory"
+        },
+        {
+          "name": "email",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "desc": "Mentor uchun majburiy",
+          "format": "email"
+        },
+        {
+          "name": "groupIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Prevent role escalation and credential disclosure; approval must identify the exact permitted target role"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "409"
+      ]
+    },
+    {
+      "name": "branch_staff_accounts_by_id_update",
+      "purpose": "Xodim paroli, faolligi yoki guruhlarini yangilash",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/branch/staff-accounts/{role}/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "role",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "auditor",
+            "bm",
+            "tutor",
+            "intern",
+            "mentor"
+          ]
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "minLength": 8,
+          "source": "secure credential entry only; never model arguments, logs or memory"
+        },
+        {
+          "name": "isActive",
+          "in": "body",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "groupIds",
+          "in": "body",
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "assignToCurrentBranch",
+          "in": "body",
+          "type": "boolean",
+          "required": false,
+          "desc": "Legacy mentor akkauntini shu filialga biriktirish"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Prevent role escalation and credential disclosure; approval must identify the exact permitted target role"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "404"
+      ]
+    },
+    {
+      "name": "branch_parents_read",
+      "purpose": "Filial ota-onalari",
+      "server": "mcp-mars-branch",
+      "method": "GET",
+      "endpoint": "/api/branch/parents",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    },
+    {
+      "name": "branch_parents_create",
+      "purpose": "Ota-ona akkauntini ochish va farzandlarni biriktirish",
+      "server": "mcp-mars-branch",
+      "method": "POST",
+      "endpoint": "/api/branch/parents",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "201"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "blocked_until_request_schema_is_verified"
+    },
+    {
+      "name": "branch_parents_by_id_update",
+      "purpose": "Ota-ona ma’lumotlari va farzandlarini yangilash",
+      "server": "mcp-mars-branch",
+      "method": "PATCH",
+      "endpoint": "/api/branch/parents/{id}",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "source": "OpenAPI path template; parameter schema omitted"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": true,
+        "sandbox": "write_ops"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "428",
+        "500"
+      ],
+      "swagger_errors": [],
+      "execution": "blocked_until_request_schema_is_verified"
+    },
+    {
+      "name": "branch_auth_login_create",
+      "purpose": "Login for supported account roles",
+      "server": "mcp-mars-auth",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "verify": "swagger",
+      "inputs": [
+        {
+          "name": "identifier",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "desc": "Phone or email"
+        },
+        {
+          "name": "role",
+          "in": "body",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "owner",
+            "admin",
+            "mentor",
+            "student",
+            "parent",
+            "intern",
+            "financeManager",
+            "bugalter",
+            "auditor",
+            "bm",
+            "tutor"
+          ]
+        },
+        {
+          "name": "phone",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "email",
+          "in": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string",
+          "required": true,
+          "source": "secure credential entry only; never model arguments, logs or memory"
+        }
+      ],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [
+          "200"
+        ],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist. Return authentication status only. Store tokens in scoped runtime memory."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch",
+          "Authenticate the requesting principal through secure credential entry and bind the returned identity to this session"
+        ],
+        "approval": false,
+        "sandbox": "secure-login"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": [
+        "400",
+        "401",
+        "403"
+      ],
+      "input_rules": [
+        "Supply identifier, phone or email from the verified principal's secure authentication flow."
+      ]
+    },
+    {
+      "name": "branch_auth_me_read",
+      "purpose": "Joriy tizimga kirgan foydalanuvchi ma'lumotlari",
+      "server": "mcp-mars-auth",
+      "method": "GET",
+      "endpoint": "/api/auth/me",
+      "verify": "swagger",
+      "inputs": [],
+      "outputs": {
+        "verified": false,
+        "fields": [
+          "error",
+          "status_code",
+          "message",
+          "endpoint",
+          "details"
+        ],
+        "backend_success_codes": [],
+        "note": "Swagger does not publish a typed success body. Envelope fields are the tool contract; backend details require a verified allowlist."
+      },
+      "rbac": {
+        "allow_roles": [
+          "branch_admin",
+          "admin",
+          "bm"
+        ],
+        "abac": [
+          "branch_id is derived from the verified session; user-supplied branch IDs cannot change it",
+          "All referenced groups, people, rooms, mentors, transfers and relation IDs must belong to that branch"
+        ],
+        "approval": false,
+        "sandbox": "read-only"
+      },
+      "errors": [
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ],
+      "swagger_errors": []
+    }
+  ]
+}
