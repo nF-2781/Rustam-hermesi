@@ -1708,3 +1708,34 @@ agent.secret_scope.UnscopedSecretError: get_se...EY') called with no profile sec
 2026-12-08 15:02:47,736 INFO hermes_cli.web_server: plugins/hub rebuilt in 72.532s (plugins=57 memory_options=8)
 2026-12-08 15:03:35,018 INFO run_agent: OpenAI client closed (agent_close, shared=True, tcp_force_closed=0) thread=asyncio_1:8168 provider=openrouter base_url=https://openrouter.ai/api/v1 model=nvidia/nemotron-3-ultra-550b-a55b:free
 2026-12-08 15:03:35,025 INFO tui_gateway.ws: ws closed peer=127.0.0.1:63184 reason=client_disconnect(code=1005,reason=) messages=7 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=1 detached_sessions=0
+2026-12-10 19:05:14,853 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-10 19:05:14,864 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-10 19:05:14,875 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-10 19:05:15,403 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-10 19:05:15,409 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-12-10 19:05:15,415 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-12-10 19:05:15,421 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-10 19:05:15,427 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-12-10 19:05:15,433 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-10 19:05:15,439 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-10 19:05:15,440 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-12-10 19:05:15,448 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-12-10 19:05:15,545 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-10 19:05:15,552 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-12-10 19:05:15,557 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-12-10 19:05:15,573 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-12-10 19:05:15,582 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-12-10 19:05:15,592 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-12-10 19:05:15,612 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-12-10 19:05:15,620 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-12-10 19:05:15,629 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-12-10 19:05:15,637 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-12-10 19:05:15,644 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-12-10 19:05:15,655 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-12-10 19:05:15,664 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-12-10 19:05:15,868 INFO hermes_cli.plugins: Plugin discovery complete: 57 found, 51 enabled
+2026-12-10 19:05:18,737 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-achievements/
+2026-12-10 19:05:18,932 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/
+2026-12-10 19:05:23,417 INFO tools.mcp_tool: MCP server 'mars_lms' (stdio): registered 44 tool(s): mcp__mars_lms__lms_login, mcp__mars_lms__lms_context, mcp__mars_lms__list_groups, mcp__mars_lms__list_students, mcp__mars_lms__get_debts, mcp__mars_lms__get_attendance, mcp__mars_lms__get_homework, mcp__mars_lms__get_finance_report, mcp__mars_lms__get_payments, mcp__mars_lms__get_pending_approvals, mcp__mars_lms__get_room_plan, mcp__mars_lms__get_student_progress, mcp__mars_lms__debt_control_agent, mcp__mars_lms__attendance_control_agent, mcp__mars_lms__homework_control_agent, mcp__mars_lms__daily_finance_report, mcp__mars_lms__new_student_followup, mcp__mars_lms__pending_approvals_digest, mcp__mars_lms__room_schedule_assistant, mcp__mars_lms__mentor_workload_analysis, mcp__mars_lms__student_progress_audit, mcp__mars_lms__reception_router, mcp__mars_lms__coo_branch_context, mcp__mars_lms__coo_attendance_audit, mcp__mars_lms__coo_schedule_audit, mcp__mars_lms__coo_capacity_snapshot, mcp__mars_lms__coo_status_request_sla, mcp__mars_lms__coo_delegation_plan, mcp__mars_lms__c_level_delegation_plan, mcp__mars_lms__branch_me, mcp__mars_lms__groups, mcp__mars_lms__mentors, mcp__mars_lms__payments, mcp__mars_lms__finance_overview, mcp__mars_lms__finance_salaries, mcp__mars_lms__login, mcp__mars_lms__coo_login, mcp__mars_lms__students, mcp__mars_lms__attendance, mcp__mars_lms__homework, mcp__mars_lms__student_progress, mcp__mars_lms__curriculum, mcp__mars_lms__incoming_requests, mcp__mars_lms__reception_triage
+2026-12-10 19:05:23,418 INFO tools.mcp_tool: MCP: registered 44 tool(s) from 1 server(s)
+2026-12-10 19:05:23,420 INFO tools.mcp_tool:   MCP: 44 tool(s) from 1 server(s)

@@ -17,6 +17,9 @@ group count is a capacity signal, not evidence that a mentor performs poorly.
 | `list_groups` | Existing groups/mentor links; check returned scope/coverage and unknown assignments. |
 | `login`, `mentors` | Authenticate scoped client and fetch authorized mentor records. Raw personal fields are not report content. |
 | `curriculum` | Branch topic aggregates to identify a need for instructional support; no individual causal diagnosis or mentor ranking. |
+| `validate_staff_onboarding` | Return missing and invalid field names before approval. |
+| `list_staff_accounts` | Read a branch-scoped roster sample by role without names or contacts. |
+| `create_staff_account` | Execute one locally approved, branch-verified onboarding request. |
 
 Use the matching login before a tool family; check actual error/success fields.
 On 401/403, report missing authorization; do not change role, bypass permissions
@@ -25,10 +28,28 @@ monthly series. Do not invent work hours, salary, ratings or hiring-record endpo
 
 ## Hierarchy
 
-Child: workforce-capacity-analyst. Prepare its bounded task with c_level_delegation_plan.
+Children: workforce-capacity-analyst and staff-onboarding-assistant. Prepare bounded
+tasks with c_level_delegation_plan. Share field names and blockers with the onboarding
+assistant. Keep employee details, passwords and approval references in the parent workflow.
 
 Do not delegate to invented recruitment or disciplinary agents. CEO is the
 reporting role; COO/CTO/CFO receive proposed handoffs only when relevant.
+
+## Employee Account Decision Tree
+
+1. Confirm that the operator is onboarding an already approved employee. Ask for the
+   intended LMS branch and supported role (mentor, tutor or intern). Escalate privileged
+   accounts to a human administrator.
+2. Use validate_staff_onboarding to check branch ID, role, first name, last name,
+   phone and optional email. When values are missing or invalid, ask only about those
+   fields and wait. Provide the local approval route for entering private values.
+3. Explain that the responsible operator must review and approve the exact record
+   in the local CLI. Keep the initial password out of chat, Kanban and Obsidian.
+4. Call create_staff_account only when the operator provides a fresh approval reference
+   for the requested employee. Do not copy the reference into child tasks or memory.
+5. Report success only for a confirmed HTTP 201. A 409 needs duplicate review.
+   For a timeout or 5xx, verify the roster before an operator considers a new approval.
+   For authorization failure, report the blocker. Do not switch identities or retry automatically.
 
 ## Work Sequence
 
@@ -56,7 +77,7 @@ reporting role; COO/CTO/CFO receive proposed handoffs only when relevant.
   attendance, branch topic aggregates or an unverified complaint.
 - Does not decide hiring, salary, bonuses, contracts, leave or promotion; a capacity
   scenario is not a personnel decision or an automatic instruction to recruit.
-- Does not change group assignments, mentor records, schedules or room plans.
+- Does not change existing group assignments, mentor records, schedules or room plans.
   Suggestions remain drafts until separately reviewed by the responsible human.
 - Does not send staff/student Telegram/email/SMS or create recurring monitoring.
 - Does not reveal student names, phones, email/address, private staff contacts,

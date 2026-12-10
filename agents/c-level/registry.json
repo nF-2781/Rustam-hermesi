@@ -137,6 +137,10 @@
       "owner": "Kamoliddin",
       "contact": null,
       "mission": "Mentor workload, staffing needs and education-quality evidence, with human review and no unsupported causal or personnel decisions.",
+      "skills": {
+        "hr-staff-onboarding": "07-hr/skills/hr-staff-onboarding/SKILL.md",
+        "hr-workforce-analysis": "07-hr/skills/hr-workforce-analysis/SKILL.md"
+      },
       "tools": [
         "lms_login",
         "lms_context",
@@ -146,10 +150,14 @@
         "login",
         "mentors",
         "curriculum",
+        "validate_staff_onboarding",
+        "list_staff_accounts",
+        "create_staff_account",
         "c_level_delegation_plan"
       ],
       "children": [
-        "workforce-capacity-analyst"
+        "workforce-capacity-analyst",
+        "staff-onboarding-assistant"
       ]
     }
   ],
@@ -261,7 +269,21 @@
         "list_groups"
       ],
       "standalone": true,
-      "mission": "Estimate teaching coverage and staffing capacity for a branch."
+      "mission": "Estimate teaching coverage and staffing capacity for a branch.",
+      "skills": {
+        "hr-workforce-analysis": "07-hr/skills/hr-workforce-analysis/SKILL.md"
+      }
+    },
+    {
+      "id": "staff-onboarding-assistant",
+      "parent": "mars-hr",
+      "folder": "07-hr/sub-agents/02-staff-onboarding-assistant",
+      "tools": ["validate_staff_onboarding"],
+      "standalone": true,
+      "mission": "Identify missing staff intake details and prepare a private approval handoff.",
+      "skills": {
+        "hr-staff-onboarding": "07-hr/skills/hr-staff-onboarding/SKILL.md"
+      }
     },
     {
       "id": "branch-audit-reviewer",

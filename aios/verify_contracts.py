@@ -19,11 +19,13 @@ with (root / "docs/aios/API-Inventory.csv").open(encoding="utf-8", newline="") a
     inventory = list(csv.DictReader(stream))
 keys = {(row["Method"], row["Path"]) for row in inventory}
 assert len(keys) == len(inventory) == 264
-assert len({row["Agent"] for row in matrix}) == len(entries) == 17
+assert {row["Agent"] for row in matrix} == {entry["id"] for entry in entries}
 assert {(row["Agent"], row["Tool"]) for row in matrix if row["Runtime"] == "profile"} == {
     (entry["id"], tool) for entry in entries for tool in entry["tools"]}
 assert {(row["Method"], row["Path"]) for row in matrix if row["Path"]} <= keys
-assert sum(bool(row["Mapped agents"]) for row in inventory) == 19
+assert {(row["Method"], row["Path"]) for row in inventory if row["Mapped agents"]} == {
+    (row["Method"], row["Path"]) for row in matrix if row["Path"]
+}
 assert all(row["Path"] != SLOT_ENDPOINT for row in matrix)
 
 

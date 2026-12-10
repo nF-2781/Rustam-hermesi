@@ -15,7 +15,9 @@ from hermes_cli.profiles import create_profile,get_profile_dir
 def catalog():
     data=json.loads((SOURCE/'registry.json').read_text(encoding='utf-8'))
     roles={r['id']:dict(r) for r in data['roles']}
-    roles['mars-ceo']['tools']=sorted({t for r in roles.values() for t in r['tools']}|{'c_level_delegation_plan'})
+    roles['mars-ceo']['tools']=sorted(
+        ({t for r in roles.values() for t in r['tools']}|{'c_level_delegation_plan'})
+        - {'create_staff_account', 'list_staff_accounts', 'validate_staff_onboarding'})
     for r in data['specialists']:
         if r.get('standalone'):roles[r['id']]=dict(r, children=[], mission=r.get('mission', 'MARS scoped leaf specialist'))
     return roles
@@ -29,6 +31,8 @@ def render_soul(role):
     path=SOURCE/role['folder'];agent=path/'agents.md'
     if not agent.exists():agent=path/'agent.md'
     runtime=(SOURCE/'runtime.md').read_text(encoding='utf-8')
+    if role['id']=='mars-hr':
+        runtime=runtime.replace('No backend writes,', 'The locally approved HR account creation workflow is the only write exception. No other backend writes,', 1)
     result=(path/'soul.md').read_text(encoding='utf-8')+'\n\n'+agent.read_text(encoding='utf-8')+'\n\n'+runtime
     if role['id']=='mars-ceo':
         result+='\n\n## Department Routing\n\n'+json.dumps([{k:r[k] for k in ['id','title','contact','owner']} for r in catalog().values() if r['id'] in role['children'] and 'title' in r],ensure_ascii=False)
@@ -41,10 +45,17 @@ def render_soul(role):
 
 def sync(role,*,check=False,overwrite=False):
     target=get_profile_dir(role['id']);soul,agent=render_soul(role)
+    hr_profile = role['id'] if role['id'] in {'mars-hr', 'staff-onboarding-assistant'} else None
+    skills = {name: SOURCE / source for name, source in role.get('skills', {}).items()}
     if check:
         cfg=yaml.safe_load((target/'config.yaml').read_text(encoding='utf-8')) if (target/'config.yaml').exists() else {}
         actual=(cfg or {}).get('mcp_servers',{}).get('mars_lms',{}).get('tools',{}).get('include')
         valid=(target/'SOUL.md').exists() and (target/'SOUL.md').read_text(encoding='utf-8')==soul and actual==role['tools']
+        if hr_profile:
+            valid = valid and cfg['mcp_servers']['mars_lms']['env'].get('MARS_HR_MCP_PROFILE') == hr_profile
+        for name, source in skills.items():
+            installed = target/'skills'/name/'SKILL.md'
+            valid = valid and installed.is_file() and installed.read_bytes() == source.read_bytes()
         return {'profile':role['id'],'installed':valid,'tools':len(role['tools'])}
     exists=target.exists()
     if exists and not overwrite:raise ValueError('Existing profile requires --sync: '+role['id'])
@@ -59,6 +70,8 @@ def sync(role,*,check=False,overwrite=False):
       'args':['${PYTHONPATH}/../mcp-servers/mars_lms/server.py'],
       'env':{'PYTHONIOENCODING':'utf-8','PYTHONUNBUFFERED':'1'},
       'tools':{'include':role['tools'],'prompts':False,'resources':False},'timeout':180,'connect_timeout':60}
+    if hr_profile:
+        servers['mars_lms']['env']['MARS_HR_MCP_PROFILE'] = hr_profile
     config['platform_toolsets']={'cli':(['delegation'] if role['children'] else [])+['mars_lms']}
     config['delegation']={'max_concurrent_children':3,'max_spawn_depth':2 if role['id']=='mars-ceo' else 1,'orchestrator_enabled':False}
     file.write_text(yaml.safe_dump(config,sort_keys=False,allow_unicode=True),encoding='utf-8')
@@ -70,8 +83,11 @@ def sync(role,*,check=False,overwrite=False):
     elif role['id']=='mars-coo':
         skill_name='mars-coo-operations'
     if skill_source.exists() and skill_name:
-        skill=target/'skills'/skill_name;skill.mkdir(parents=True,exist_ok=True)
-        (skill/'SKILL.md').write_bytes(skill_source.read_bytes())
+        skills[skill_name] = skill_source
+    for name, source in skills.items():
+        skill = target/'skills'/name
+        skill.mkdir(parents=True, exist_ok=True)
+        (skill/'SKILL.md').write_bytes(source.read_bytes())
     return {'profile':role['id'],'installed':True,'tools':len(role['tools']),'soul_chars':len(soul),'credentials_copied':False}
 
 def main():

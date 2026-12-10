@@ -44,7 +44,7 @@ GET,/api/branch/payments,Branch Admin,mapped-read,cashier-reporter mars-cfo mars
 GET,/api/branch/payments/{id},Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
 GET,/api/branch/payments/{id}/receipt,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
 GET,/api/branch/reports/groups,Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
-GET,/api/branch/staff-accounts,Branch Staff,unmapped-read,,OpenAPI; live operation not probed in this check
+GET,/api/branch/staff-accounts,Branch Staff,mapped-read,mars-hr,HTTP 200 (development GET probe)
 GET,/api/branch/status-requests,Branch Admin,mapped-read,enrollment-analyst mars-cmo mars-coo mars-cpo sla-request-monitor,HTTP 200 (development GET probe)
 GET,/api/branch/students,Branch Admin,mapped-read,enrollment-analyst mars-cfo mars-cmo mars-cpo,HTTP 200 (development GET probe)
 GET,/api/branch/students/{id},Branch Admin,unmapped-read,,OpenAPI; live operation not probed in this check
@@ -200,7 +200,7 @@ POST,/api/branch/noise-incidents,Branch Admin,unmapped-non-GET,,OpenAPI; live op
 POST,/api/branch/parents,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
 POST,/api/branch/payments,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
 POST,/api/branch/payments/{id}/void,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
-POST,/api/branch/staff-accounts,Branch Staff,unmapped-non-GET,,OpenAPI; live operation not probed in this check
+POST,/api/branch/staff-accounts,Branch Staff,mapped-approved-write,mars-hr,OpenAPI and fixture; live write not performed
 POST,/api/branch/students,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
 POST,/api/branch/students/{id}/freeze-current,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check
 POST,/api/branch/students/{id}/transfer,Branch Admin,unmapped-non-GET,,OpenAPI; live operation not probed in this check

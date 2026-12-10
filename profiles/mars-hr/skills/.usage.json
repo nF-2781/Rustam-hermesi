@@ -1,0 +1,17 @@
+{
+  "hr-staff-onboarding": {
+    "archived_at": null,
+    "created_at": "2026-12-10T14:22:47.749094+00:00",
+    "created_by": null,
+    "last_patched_at": null,
+    "last_reused_patch_generation": 0,
+    "last_used_at": "2026-12-10T14:24:05.534179+00:00",
+    "last_viewed_at": "2026-12-10T14:24:05.518647+00:00",
+    "patch_count": 0,
+    "patch_generation": 0,
+    "pinned": false,
+    "state": "active",
+    "use_count": 2,
+    "view_count": 2
+  }
+}

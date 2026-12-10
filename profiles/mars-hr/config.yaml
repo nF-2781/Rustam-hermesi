@@ -12,30 +12,37 @@ mcp_servers:
   mars_lms:
     command: ${PYTHONPATH}/../mcp-servers/mars_lms/.venv/Scripts/python.exe
     args:
-    - ${PYTHONPATH}/../mcp-servers/mars_lms/server.py
+      - ${PYTHONPATH}/../mcp-servers/mars_lms/server.py
     env:
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: '1'
+      MARS_HR_MCP_PROFILE: mars-hr
     tools:
       include:
-      - lms_login
-      - lms_context
-      - mentor_workload_analysis
-      - get_room_plan
-      - list_groups
-      - login
-      - mentors
-      - curriculum
-      - c_level_delegation_plan
+        - lms_login
+        - lms_context
+        - mentor_workload_analysis
+        - get_room_plan
+        - list_groups
+        - login
+        - mentors
+        - curriculum
+        - validate_staff_onboarding
+        - list_staff_accounts
+        - create_staff_account
+        - c_level_delegation_plan
       prompts: false
       resources: false
     timeout: 180
     connect_timeout: 60
 platform_toolsets:
   cli:
-  - delegation
-  - mars_lms
+    - delegation
+    - mars_lms
 delegation:
   max_concurrent_children: 3
   max_spawn_depth: 1
   orchestrator_enabled: false
+onboarding:
+  seen:
+    profile_build_offered: true

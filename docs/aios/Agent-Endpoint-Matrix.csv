@@ -83,6 +83,14 @@ mars-hr,profile,list_groups,GET,/api/branch/groups,HTTP 200 (development GET pro
 mars-hr,profile,login,POST,/api/auth/login,HTTP 200 (development login; required for probe)
 mars-hr,profile,mentors,GET,/api/branch/mentors,HTTP 200 (development GET probe)
 mars-hr,profile,curriculum,GET,/api/branch/curriculum-topic-analytics,HTTP 200 (development GET probe)
+mars-hr,profile,validate_staff_onboarding,,,Local field validation
+mars-hr,profile,list_staff_accounts,GET,/api/branch/staff-accounts,HTTP 200 (development GET probe)
+mars-hr,profile,list_staff_accounts,GET,/api/branch/me,HTTP 200 (development GET probe)
+mars-hr,profile,list_staff_accounts,POST,/api/auth/login,HTTP 200 (development login; required for probe)
+mars-hr,profile,create_staff_account,POST,/api/branch/staff-accounts,OpenAPI and fixture; live write not performed
+mars-hr,profile,create_staff_account,GET,/api/branch/me,HTTP 200 (development GET probe)
+mars-hr,profile,create_staff_account,POST,/api/auth/login,HTTP 200 (development login; required for probe)
+staff-onboarding-assistant,profile,validate_staff_onboarding,,,Local field validation
 mars-hr,profile,c_level_delegation_plan,,,Local action; no HTTP call
 mars-hr,guarded-kanban,pilot_mentor_capacity,GET,/api/branch/me,HTTP 200 (development GET probe)
 mars-hr,guarded-kanban,pilot_mentor_capacity,GET,/api/branch/workload-planning,HTTP 200 (development GET probe)

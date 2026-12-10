@@ -23,11 +23,15 @@ from mcp.server.fastmcp import FastMCP
 
 from profile_tools import register_profile_tools
 from lms_client import ENDPOINTS, LMSError, LMSClient, envelope
+from scoped_settings import profile_settings
 
 logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("mars_lms.server")
 
-CLIENT = LMSClient()
+_settings = profile_settings()
+CLIENT = LMSClient(base_url=_settings.get("MARS_API_URL"),
+                   phone=_settings.get("MARS_PHONE") or _settings.get("MARS_EMAIL"),
+                   password=_settings.get("MARS_PASSWORD"), role=_settings.get("MARS_ROLE"))
 
 mcp = FastMCP(
     "mars-lms",

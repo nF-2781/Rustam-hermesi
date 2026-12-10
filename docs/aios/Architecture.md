@@ -40,8 +40,8 @@ flowchart LR
 ## Acceptance Criteria
 
 - [API Inventory](API-Inventory.csv) содержит 264 операции развёрнутого Swagger.
-  [Agent Endpoint Matrix](Agent-Endpoint-Matrix.csv) связывает все 17 профилей
-  с 19 различными операциями и отдельно отмечает действия без HTTP.
+  [Agent Endpoint Matrix](Agent-Endpoint-Matrix.csv) связывает все 18 ролей
+  с 21 различной операцией и отдельно отмечает действия без HTTP.
 - Статус HTTP в таблице относится к конкретному endpoint и тестовому
   backend-аккаунту. Он не характеризует личность каждого агента. На 28 ноября
   2026 получен HTTP 200 от login и 14 различных GET. Остальные записи отмечены

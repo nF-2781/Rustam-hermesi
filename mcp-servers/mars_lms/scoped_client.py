@@ -78,3 +78,10 @@ class LMSClient:
             if not self.token:
                 return self.error(401, "Login required. Call login(phone, password, role) first.")
             return await self._request("GET", path, params=query)
+
+    async def create_staff_account(self, payload: dict[str, str]) -> dict[str, Any]:
+        """POST the narrow, locally approved HR payload."""
+        async with self._lock:
+            if not self.token:
+                return self.error(401, "Authorized LMS login required")
+            return await self._request("POST", "/api/branch/staff-accounts", json=payload)

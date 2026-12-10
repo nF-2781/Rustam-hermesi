@@ -28,7 +28,10 @@ class SyncTests(unittest.TestCase):
 
     def test_seven_roles_and_existing_specialists_have_bounded_runtime_prompts(self):
         roles=installer.catalog()
-        self.assertEqual(len(roles),14)
+        self.assertEqual(len(roles),15)
+        self.assertNotIn('create_staff_account',roles['mars-ceo']['tools'])
+        self.assertNotIn('create_staff_account',roles['staff-onboarding-assistant']['tools'])
+        self.assertIn('create_staff_account',roles['mars-hr']['tools'])
         expected={'mars-ceo':'Rustam','mars-coo':'Kamollidin','mars-cfo':'Islom',
                   'mars-cto':'Saidabzal','mars-cmo':'Muhammadrizo','mars-cpo':'Kamoliddin','mars-hr':'Kamoliddin'}
         actual={name:role['owner'] for name,role in roles.items() if 'owner' in role}

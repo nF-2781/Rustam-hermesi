@@ -189,3 +189,5 @@ agent.secret_scope.UnscopedSecretError: get_se...EY') called with no profile sec
 2026-12-08 15:01:18,874 INFO tui_gateway.ws: ws closed peer=127.0.0.1:53765 reason=client_disconnect(code=1005,reason=) messages=1 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=1 detached_sessions=0
 2026-12-08 15:02:47,736 INFO hermes_cli.web_server: plugins/hub rebuilt in 72.532s (plugins=57 memory_options=8)
 2026-12-08 15:03:35,025 INFO tui_gateway.ws: ws closed peer=127.0.0.1:63184 reason=client_disconnect(code=1005,reason=) messages=7 parse_errors=0 dispatch_crashes=0 send_failures=0 reaped_sessions=1 detached_sessions=0
+2026-12-10 19:05:18,737 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/hermes-achievements/
+2026-12-10 19:05:18,932 INFO hermes_cli.web_server: Mounted plugin API routes: /api/plugins/kanban/

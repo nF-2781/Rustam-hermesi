@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "manifest": {
+    "autonomous-ai-agents\\DESCRIPTION.md": [
+      1794249726708579200,
+      211
+    ],
+    "autonomous-ai-agents\\hermes-agent\\SKILL.md": [
+      1794249726711579200,
+      13183
+    ],
+    "hr-staff-onboarding\\SKILL.md": [
+      1796912066866086600,
+      997
+    ],
+    "hr-workforce-analysis\\SKILL.md": [
+      1796912066867347700,
+      700
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "hermes-agent",
+      "category": "autonomous-ai-agents",
+      "frontmatter_name": "hermes-agent",
+      "description": "Use, configure, theme, extend, and orchestrate Hermes Agent.",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "conditions": {
+        "fallback_for_toolsets": [],
+        "requires_toolsets": [],
+        "fallback_for_tools": [],
+        "requires_tools": [],
+        "session_platforms": []
+      }
+    },
+    {
+      "skill_name": "hr-staff-onboarding",
+      "category": "hr-staff-onboarding",
+      "frontmatter_name": "hr-staff-onboarding",
+      "description": "Collect missing MARS LMS staff intake fields and route an...",
+      "platforms": [],
+      "conditions": {
+        "fallback_for_toolsets": [],
+        "requires_toolsets": [],
+        "fallback_for_tools": [],
+        "requires_tools": [],
+        "session_platforms": []
+      }
+    },
+    {
+      "skill_name": "hr-workforce-analysis",
+      "category": "hr-workforce-analysis",
+      "frontmatter_name": "hr-workforce-analysis",
+      "description": "Assess mentor group workload, confirmed capacity and evid...",
+      "platforms": [],
+      "conditions": {
+        "fallback_for_toolsets": [],
+        "requires_toolsets": [],
+        "fallback_for_tools": [],
+        "requires_tools": [],
+        "session_platforms": []
+      }
+    }
+  ],
+  "category_descriptions": {
+    "autonomous-ai-agents": "Skills for spawning and orchestrating autonomous AI coding agents and multi-agent workflows — running independent agent processes, delegating tasks, and coordinating parallel workstreams."
+  }
+}

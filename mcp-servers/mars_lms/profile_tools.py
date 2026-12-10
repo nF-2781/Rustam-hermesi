@@ -21,6 +21,10 @@ def register_profile_tools(mcp):
     api = LMSClient(settings.get('MARS_API_URL') or DEFAULT_API_URL,
                     timeout=float(os.environ.get('MARS_API_TIMEOUT_SECONDS', '20')))
     register_coo_tools(mcp, api, result)
+    hr_profile = os.environ.get("MARS_HR_MCP_PROFILE")
+    if hr_profile in {"mars-hr", "staff-onboarding-assistant"}:
+        from hr_onboarding import register_hr_tools
+        register_hr_tools(mcp, settings, result, allow_account_access=hr_profile == "mars-hr")
     from hierarchy_tools import register_hierarchy_tools
     register_hierarchy_tools(mcp, result)
 
