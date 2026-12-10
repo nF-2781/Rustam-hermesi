@@ -6,9 +6,9 @@
     "operations": 264
   },
   "registry": {
-    "servers": 7,
-    "operations": 188,
-    "verified": 188,
+    "servers": 8,
+    "operations": 193,
+    "verified": 193,
     "missing": 0
   },
   "servers": [
@@ -41,6 +41,39 @@
         {
           "method": "POST",
           "path": "/api/auth/refresh",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "server": "mcp-mars-audit",
+      "ops": 5,
+      "verified": 5,
+      "missing": [],
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "verified": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/audit-logs",
+          "verified": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/staff-accounts",
+          "verified": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/students/{}",
+          "verified": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/branch/staff-accounts/{}/{}",
           "verified": true
         }
       ]
