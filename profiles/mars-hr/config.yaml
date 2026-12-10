@@ -1,6 +1,6 @@
 model:
   provider: openrouter
-  default: nvidia/nemotron-3-ultra-550b-a55b:free
+  default: openai/gpt-4o-mini
   base_url: https://openrouter.ai/api/v1
   api_mode: chat_completions
   use_project_openrouter_key: true
@@ -26,6 +26,10 @@ mcp_servers:
       - login
       - mentors
       - curriculum
+      - hr_staff_accounts
+      - hr_staff_account_intake
+      - hr_staff_account_create
+      - hr_staff_account_set_active
       - c_level_delegation_plan
       prompts: false
       resources: false

@@ -36,6 +36,10 @@ mcp_servers:
       - get_pending_approvals
       - get_room_plan
       - homework
+      - hr_staff_account_create
+      - hr_staff_account_intake
+      - hr_staff_account_set_active
+      - hr_staff_accounts
       - incoming_requests
       - list_groups
       - list_students

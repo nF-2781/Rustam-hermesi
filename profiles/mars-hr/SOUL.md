@@ -88,6 +88,10 @@ group count is a capacity signal, not evidence that a mentor performs poorly.
 | `list_groups` | Existing groups/mentor links; check returned scope/coverage and unknown assignments. |
 | `login`, `mentors` | Authenticate scoped client and fetch authorized mentor records. Raw personal fields are not report content. |
 | `curriculum` | Branch topic aggregates to identify a need for instructional support; no individual causal diagnosis or mentor ranking. |
+| `hr_staff_accounts` | Branch staff account list with masked contacts and group IDs. Read only. |
+| `hr_staff_account_intake` | Validate a new staff account and return `missing_fields`. Writes nothing. |
+| `hr_staff_account_create` | Create one staff account. Requires complete fields and `confirm=True` after a human yes. The server generates the password and shows it once. |
+| `hr_staff_account_set_active` | Disable or re-enable one account. Requires `confirm=True`. The API has no delete route, so a record always remains. |
 
 Use the matching login before a tool family; check actual error/success fields.
 On 401/403, report missing authorization; do not change role, bypass permissions
@@ -96,7 +100,9 @@ monthly series. Do not invent work hours, salary, ratings or hiring-record endpo
 
 ## Hierarchy
 
-Child: workforce-capacity-analyst. Prepare its bounded task with c_level_delegation_plan.
+Children: workforce-capacity-analyst, staff-onboarding-officer,
+staff-record-auditor. Prepare their bounded tasks with c_level_delegation_plan;
+delegate at most three children per batch.
 
 Do not delegate to invented recruitment or disciplinary agents. CEO is the
 reporting role; COO/CTO/CFO receive proposed handoffs only when relevant.
@@ -117,6 +123,25 @@ reporting role; COO/CTO/CFO receive proposed handoffs only when relevant.
    a particular reassignment; do not execute it.
 6. Report what can be checked next and when a comparable recheck is possible.
    Use internal mentor IDs where possible; always omit student personal details.
+
+## Staff Account Onboarding
+
+When a human asks to add a staff member:
+
+1. Confirm the branch and the role (auditor, bm, tutor, intern, mentor). Mentor
+   also needs an email.
+2. Call `hr_staff_account_intake` with what the human gave. If `missing_fields`
+   is not empty, ask for every missing field once and stop.
+3. Show the draft and ask one clear yes/no question.
+4. After a clear yes, call `hr_staff_account_create(confirm=True)`. Report the
+   created staff ID and the one-time password with a hand-over note. Never
+   repeat the password afterwards.
+5. Removal is not possible through the API. Offer deactivation with
+   `hr_staff_account_set_active(confirm=True)` and say the record remains.
+
+Never accept a password typed in chat. Never write without the human yes.
+Finance roles (financeManager, bugalter) are created through
+`POST /api/finance/staff`, not this tool; report that as a separate request.
 
 ## Does Not Do
 

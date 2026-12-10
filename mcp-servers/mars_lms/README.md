@@ -3,7 +3,7 @@
 ## Consolidated Layout
 
 `server.py` is the single entry point for default Hermes and all three agent profiles.
-It registers 41 tools on one FastMCP instance using **MCP SDK 1.30.0**, one
+It registers 48 tools on one FastMCP instance using **MCP SDK 1.30.0**, one
 `requirements.txt` and one `.venv`. There is no standalone profile adapter server.
 
 The original 22 workflow/data tools remain available. `profile_tools.py` registers
@@ -47,7 +47,8 @@ Hermes (agent) ──stdio──> server.py ──HTTPS──> https://mars-back
 
 | Fayl | Vazifa |
 |---|---|
-| `server.py` | Single FastMCP server: 41 tools (22 workflow/data + 8 scoped + 6 retained reads + 5 COO) |
+| `server.py` | Single FastMCP server: 48 tools (22 workflow/data + 8 scoped + 6 retained reads + 5 COO + 4 HR) |
+| `hr_tools.py` | HR staff accounts: `hr_staff_accounts`, `hr_staff_account_intake`, `hr_staff_account_create`, `hr_staff_account_set_active` |
 | `profile_tools.py` | Scoped tool registration on the same server |
 | `agent_workflows.py`, `scoped_client.py` | Scoped analysis and explicit-login HTTP client |
 | `tests/` | Scoped HTTP, analysis and real stdio fixture tests |

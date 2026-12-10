@@ -239,7 +239,7 @@ class ContractTests(unittest.IsolatedAsyncioTestCase):
         try:
             params=StdioServerParameters(command=sys.executable,args=[str(ROOT/'server.py')],env={'MARS_API_URL':f'http://127.0.0.1:{backend.server_port}'})
             async with connected_client(params) as client:
-                self.assertEqual(len((await client.list_tools()).tools),44)
+                self.assertEqual(len((await client.list_tools()).tools),48)
                 denied=await client.call_tool('coo_branch_context',{})
                 self.assertTrue(denied.isError);self.assertEqual(calls,[])
                 logged=await client.call_tool('coo_login',{'phone':'fixture','password':'fixture'})

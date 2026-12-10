@@ -7,6 +7,7 @@ from scoped_client import DEFAULT_API_URL, LMSClient
 from scoped_settings import profile_settings
 import agent_workflows as workflow
 from coo_tools import register_coo_tools
+from hr_tools import register_hr_tools
 
 
 def result(payload):
@@ -21,6 +22,7 @@ def register_profile_tools(mcp):
     api = LMSClient(settings.get('MARS_API_URL') or DEFAULT_API_URL,
                     timeout=float(os.environ.get('MARS_API_TIMEOUT_SECONDS', '20')))
     register_coo_tools(mcp, api, result)
+    register_hr_tools(mcp, api, result)
     from hierarchy_tools import register_hierarchy_tools
     register_hierarchy_tools(mcp, result)
 

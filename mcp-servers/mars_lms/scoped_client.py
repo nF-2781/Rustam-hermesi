@@ -78,3 +78,15 @@ class LMSClient:
             if not self.token:
                 return self.error(401, "Login required. Call login(phone, password, role) first.")
             return await self._request("GET", path, params=query)
+
+    async def post(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
+        async with self._lock:
+            if not self.token:
+                return self.error(401, "Login required. Call login(phone, password, role) first.")
+            return await self._request("POST", path, json=payload)
+
+    async def patch(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
+        async with self._lock:
+            if not self.token:
+                return self.error(401, "Login required. Call login(phone, password, role) first.")
+            return await self._request("PATCH", path, json=payload)
