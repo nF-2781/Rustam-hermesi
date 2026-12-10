@@ -43,3 +43,47 @@
 | 15 | Rustam | 10.12, 18:00 | `profiles/mars-*` uchun cron jadvali (health, nizo skani, retention) |
 
 Band 9 — bugun 18:00 gacha 5 engineer o'z WC MCP vazifasini yopadi (havolalar yuqorida).
+
+---
+
+## Team Lead uchun bo'lim — WC da 5 ish
+
+Bu bo'lim xodim uchun emas, **TL uchun**. TL o'z jamoasini WorkControl (WC) da shu 5 ish bilan boshqaradi.
+
+### 1. Task yaratish — muddat va engineer
+
+- WC da «Yangi vazifa»: nom, tavsif, muhimlik (LOW/NORMAL/HIGH).
+- **Muddat:** ish soatlari bilan yoziladi. Kod taskiga **10 ish soatidan ko'p** muddat qo'yib bo'lmaydi. Ish katta bo'lsa — bo'laklarga bo'ling, har bo'lakka alohida vazifa.
+- **Mas'ul:** bitta engineer. Ikki kishi kelsa — ikki vazifa oching.
+- Tavsifda «tayyor» sharti yoziladi: nima topshiriladi (fayl, havola, natija).
+- Vazifa yaratilgach engineer o'z ro'yxatida ko'radi. Ko'rmasa — TL izohda eslatadi.
+
+### 2. REVIEW navbati — accept yoki return
+
+- TL REVIEW navbatini **har kuni** tekshiradi. Vazifa REVIEW da 1 kundan oshib turmasin.
+- **Accept** — dalil bilan: nima tekshirildi, qayerga qaraldi (havola, commit, skrinshot).
+- **Return** — sabab bilan: nima yetishmayapti, aniq ro'yxat, yangi muddat.
+- Dalilsiz accept va sababsiz return yozilmaydi. Izohsiz yopilgan vazifa hisobga olinmaydi.
+
+### 3. Izoh yozish va «qayerda turibdi»
+
+- Har muhim qadam WC izohida yoziladi: nima qilindi, qaysi fayl, qanday sinov.
+- Engineer «qayerda turibdi?» deb so'rasa, javob **3 qator**:
+  1) nima qilindi, 2) nima qoldi, 3) qachon tugaydi.
+- TL har engineerning izohini ko'radi va javobsiz izoh qoldirmaydi.
+
+### 4. Jamoa kunlik kartasi va muddati o'tganlar
+
+- **Kun oxirida karta** — har a'zo bo'yicha: bugun bajarildi / REVIEW da / ochiq / natija.
+- **Muddati o'tganlar ro'yxati** — vazifa, mas'ul, necha kun o'tdi, yangi muddat.
+- Karta jamoaga yuboriladi. Muammo bo'lsa Rustamga alohida yoziladi.
+
+### 5. To'siq — BLOCKED va sabab
+
+- To'siq bo'lsa vazifa **BLOCKED** qilinadi va izohga sabab yoziladi: **kim yoki nima kutyapti**.
+- Sabab namunasi: «Kamoliddindan API kaliti kutyapman, 11.12 12:00 gacha».
+- TL to'siqni 1 kun ichida yechadi yoki yuqoriga chiqaradi. BLOCKED sababsiz qo'yilmaydi va jimgina qolmaydi.
+
+### TL uchun qisqa eslatma
+
+> Vazifa: muddat (kod uchun 10 soatdan ko'p emas) + bitta engineer. REVIEW: accept dalil bilan, return sabab bilan. Har qadam izohda, «qayerda turibdi» — 3 qator. Kun oxiri: karta + muddati o'tganlar. To'siq: BLOCKED + kim yoki nima kutyapti.
