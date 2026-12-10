@@ -137,6 +137,7 @@
       "owner": "Muhammadali (Chihuahua)",
       "contact": "Chihuahua",
       "mission": "Mentor workload, staffing needs and education-quality evidence, with human review and no unsupported causal or personnel decisions.",
+      "skill": "mars-hr-operations",
       "tools": [
         "lms_login",
         "lms_context",
@@ -146,10 +147,14 @@
         "login",
         "mentors",
         "curriculum",
+        "attendance",
+        "homework",
         "c_level_delegation_plan"
       ],
       "children": [
-        "workforce-capacity-analyst"
+        "workforce-capacity-analyst",
+        "employee-onboarding-assistant",
+        "mentor-quality-analyst"
       ]
     }
   ],
@@ -262,6 +267,33 @@
       ],
       "standalone": true,
       "mission": "Estimate teaching coverage and staffing capacity for a branch."
+    },
+    {
+      "id": "employee-onboarding-assistant",
+      "parent": "mars-hr",
+      "folder": "07-hr/sub-agents/02-employee-onboarding-assistant",
+      "tools": [
+        "lms_login",
+        "lms_context",
+        "mentors",
+        "list_groups"
+      ],
+      "standalone": true,
+      "mission": "Validate new-hire data, ask for missing fields and produce an approved draft without creating a record."
+    },
+    {
+      "id": "mentor-quality-analyst",
+      "parent": "mars-hr",
+      "folder": "07-hr/sub-agents/03-mentor-quality-analyst",
+      "tools": [
+        "login",
+        "attendance",
+        "homework",
+        "curriculum",
+        "list_groups"
+      ],
+      "standalone": true,
+      "mission": "Assess mentor-level confirmed attendance and homework evidence for a stated period."
     },
     {
       "id": "branch-audit-reviewer",

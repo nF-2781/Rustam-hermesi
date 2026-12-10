@@ -28,11 +28,13 @@ CEO — mars-ceo  · Rustam (@rustam106)
 │   ├── student-progress-auditor
 │   └── product-analytics-analyst
 ├── HR — mars-hr  · Muhammadali (Chihuahua)
-│   └── workforce-capacity-analyst
+│   ├── workforce-capacity-analyst
+│   ├── employee-onboarding-assistant
+│   └── mentor-quality-analyst
 └── branch-audit-reviewer (CEO ning mustaqil auditori)
 ```
 
-Mashina o'qiydigan to'liq ro'yxat (7 rol + 10 sub-agent, tool'lar, egalar):
+Mashina o'qiydigan to'liq ro'yxat (7 rol + 12 sub-agent, tool'lar, egalar):
 [`agents/c-level/registry.json`](c-level/registry.json).
 
 ## Papkalar
