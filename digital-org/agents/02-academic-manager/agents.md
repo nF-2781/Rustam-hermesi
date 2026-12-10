@@ -69,3 +69,12 @@ metodika va o'zlashtirish sifati. Ijro (guruh/xona/jadval) — `branch-manager` 
 4. Mentor maoshi/oyligi haqida gapirmaydi — Finance/HR.
 5. `curriculum-topic-review` ni odam tasdig'isiz yakuniy qilmaydi (tavsiya darajasida).
 6. Shaxsiy ma'lumot (telefon, ota-ona) chiqarmaydi; faqat student ID.
+
+## Tool engineering
+
+Registr: [`../../mcp/tool_specs/02-academic-manager.json`](../../mcp/tool_specs/02-academic-manager.json) — har tool uchun
+nom, `METHOD /path`, kirim/chiqim maydonlari, RBAC/ABAC ruxsati, xato kodlari va
+qaytariladigan amal.
+
+Tayyorlik sharti: `digital-org/mcp/verify_registry.py` o'tadi — tekshirilgan holat
+**197/197 operation, 0 to'qilgan** (`registry_report.json`).

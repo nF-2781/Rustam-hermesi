@@ -7,8 +7,8 @@
   },
   "registry": {
     "servers": 7,
-    "operations": 188,
-    "verified": 188,
+    "operations": 197,
+    "verified": 197,
     "missing": 0
   },
   "servers": [
@@ -47,8 +47,8 @@
     },
     {
       "server": "mcp-mars-branch",
-      "ops": 50,
-      "verified": 50,
+      "ops": 58,
+      "verified": 58,
       "missing": [],
       "entries": [
         {
@@ -83,7 +83,17 @@
         },
         {
           "method": "GET",
+          "path": "/api/branch/attendance-risks",
+          "verified": true
+        },
+        {
+          "method": "GET",
           "path": "/api/branch/audit-logs",
+          "verified": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/directions",
           "verified": true
         },
         {
@@ -163,6 +173,11 @@
         },
         {
           "method": "GET",
+          "path": "/api/branch/workload-planning",
+          "verified": true
+        },
+        {
+          "method": "GET",
           "path": "/api/workspace/me",
           "verified": true
         },
@@ -184,6 +199,16 @@
         {
           "method": "PATCH",
           "path": "/api/branch/admins/{}",
+          "verified": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/branch/curriculum-topic-review",
+          "verified": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/branch/feature-feedback/{}",
           "verified": true
         },
         {
@@ -233,7 +258,22 @@
         },
         {
           "method": "POST",
+          "path": "/api/branch/attendance-risks/{}/resolve",
+          "verified": true
+        },
+        {
+          "method": "POST",
           "path": "/api/branch/attendance/{}/resolve",
+          "verified": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/branch/directions",
+          "verified": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/branch/feature-feedback",
           "verified": true
         },
         {
@@ -478,8 +518,8 @@
     },
     {
       "server": "mcp-mars-mentor",
-      "ops": 43,
-      "verified": 43,
+      "ops": 44,
+      "verified": 44,
       "missing": [],
       "entries": [
         {
@@ -635,6 +675,11 @@
         {
           "method": "POST",
           "path": "/api/intern/attendance/check-out",
+          "verified": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/intern/space/quests/{}/claim",
           "verified": true
         },
         {

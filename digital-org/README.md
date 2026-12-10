@@ -40,7 +40,7 @@ digital-org/
 │   ├── README.md                 # 6 + 1 modulli MCP server rejasi va mavjud server bilan bog'lanish
 │   ├── servers.json              # mashina o'qiydigan registr: server → endpointlar → agentlar
 │   ├── verify_registry.py        # registrni jonli Swagger bilan solishtiradi
-│   └── registry_report.json      # oxirgi tekshiruv: 188/188 operation topildi
+│   └── registry_report.json      # oxirgi tekshiruv: 197/197 operation topildi
 ├── skills/
 │   └── README.md                 # 7 skill katalogi (trigger, qadam, tool, to'xtash sharti)
 ├── security/
@@ -106,7 +106,8 @@ python -c "import json;[json.load(open(f,encoding='utf-8')) for f in ['digital-o
 | `security_sandbox.py` + `audit_log.py` + 23 test | ✅ ishlaydi (pytest) |
 | State — `task_store.py` (SQLite holat mashinasi) | ✅ 15 test |
 | RBAC/ABAC matritsasi, A2A sxemasi | ✅ yozilgan |
-| API registr ↔ Swagger | ✅ **188/188 operation**, 0 to'qilgan |
+| API registr ↔ Swagger | ✅ **197/197 operation**, 0 to'qilgan |
+| Tool engineering (3 agent) | ✅ 31 tool: nom, endpoint, maydon, RBAC/ABAC, xato — `mcp/tool_specs/` |
 | Yakuniy topshiriq hujjati | ✅ `docs/yb-3110/5-aios-topshiriq.md` |
 | `mcp-mars-finance` | ✅ kod: 13 tool, 19 test, guardrail 428/403 bilan |
 | `mcp-obsidian-rag` | ✅ kod: 4 tool + BM25/hashed-vector indeksator, 16 test |

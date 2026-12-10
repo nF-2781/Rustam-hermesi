@@ -17,6 +17,19 @@ buzadi: har agent o'ziga kerak bo'lmagan tool'ni ko'radi. Shuning uchun API guru
 Mashina o'qiydigan registr: [`servers.json`](servers.json) — har server uchun `endpoints`,
 `agents`, `write_ops`, `guardrails`.
 
+Tool darajasidagi registr: [`tool_specs/`](tool_specs/) — 3 agent uchun 31 tool:
+
+| Agent | Fayl | Tool |
+|---|---|---|
+| `academic-manager` | `tool_specs/02-academic-manager.json` | 10 |
+| `mentor-assistant` | `tool_specs/06-mentor-assistant.json` | 11 |
+| `tutor-intern` | `tool_specs/07-tutor-intern.json` | 10 |
+
+Har tool yozuvi: nom, `server`, `METHOD /path`, kirim maydonlari (joy + tur + majburiylik),
+chiqim maydonlari (sxema tekshirilgan-yo'qligi bilan), RBAC rollari, ABAC sharti, inson
+tasdig'i kerakmi, xato kodlari va har kod uchun amal. Har endpoint `servers.json` da ham
+bor — shu sabab `verify_registry.py` ularni Swagger bilan solishtiradi.
+
 ## Bugungi holat bilan bog'lanish (halol)
 
 2026-11-27 holatiga **uchta** server ishlaydi:

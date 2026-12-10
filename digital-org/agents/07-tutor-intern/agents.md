@@ -68,3 +68,12 @@ baholar va MARS Space. Ikkisi ham bitta agentda — chunki ikkisi ham "individua
 4. Boshqa intern/o'quvchi ma'lumotini ko'rsatmaydi (ABAC).
 5. Mavjud bo'lmagan slotni taklif qilmaydi; `tutors` javobi bo'sh bo'lsa — "slot yo'q".
 6. Space questini API ruxsat bermagan kalit bilan so'ramaydi.
+
+## Tool engineering
+
+Registr: [`../../mcp/tool_specs/07-tutor-intern.json`](../../mcp/tool_specs/07-tutor-intern.json) — har tool uchun
+nom, `METHOD /path`, kirim/chiqim maydonlari, RBAC/ABAC ruxsati, xato kodlari va
+qaytariladigan amal.
+
+Tayyorlik sharti: `digital-org/mcp/verify_registry.py` o'tadi — tekshirilgan holat
+**197/197 operation, 0 to'qilgan** (`registry_report.json`).

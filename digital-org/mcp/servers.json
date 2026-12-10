@@ -1,20 +1,65 @@
 {
   "schema_version": 1,
   "note": "Maqsadli arxitektura. 2026-11-27 holatiga ishlaydigan serverlar: mcp-servers/mars_lms (28 tool), mcp-servers/mars_finance (13 tool), mcp-servers/obsidian_rag (4 tool). Qolgan 5 domen — keyingi bosqich.",
-  "implemented": ["mcp-servers/mars_lms", "mcp-servers/mars_finance", "mcp-servers/obsidian_rag"],
+  "implemented": [
+    "mcp-servers/mars_lms",
+    "mcp-servers/mars_finance",
+    "mcp-servers/obsidian_rag"
+  ],
+  "tool_specs": {
+    "note": "Tool engineering: har tool uchun nom, endpoint, kirim/chiqim maydoni, RBAC/ABAC, xato holati. Har endpoint `verify_registry.py` bilan Swagger'da tekshiriladi.",
+    "agents": {
+      "02-academic-manager": {
+        "path": "tool_specs/02-academic-manager.json",
+        "server": "mcp-mars-analytics/mcp-mars-branch",
+        "tools": 10
+      },
+      "06-mentor-assistant": {
+        "path": "tool_specs/06-mentor-assistant.json",
+        "server": "mcp-mars-mentor",
+        "tools": 11
+      },
+      "07-tutor-intern": {
+        "path": "tool_specs/07-tutor-intern.json",
+        "server": "mcp-mars-mentor",
+        "tools": 10
+      }
+    },
+    "total_tools": 31
+  },
   "shared_rules": {
-    "envelope": ["error", "status_code", "message", "endpoint", "details"],
+    "envelope": [
+      "error",
+      "status_code",
+      "message",
+      "endpoint",
+      "details"
+    ],
     "token": "memory_only",
     "guardrail": "digital-org/security/security_sandbox.py",
     "rbac": "digital-org/security/rbac_matrix.json",
-    "auth_flow": ["POST /api/auth/login", "POST /api/auth/refresh", "GET /api/auth/me"]
+    "auth_flow": [
+      "POST /api/auth/login",
+      "POST /api/auth/refresh",
+      "GET /api/auth/me"
+    ]
   },
   "servers": [
     {
       "name": "mcp-mars-auth",
       "domain": "identity",
       "path": "mcp-servers/mars_auth/server.py",
-      "agents": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent"],
+      "agents": [
+        "orchestrator",
+        "ceo-strategist",
+        "academic-manager",
+        "branch-manager",
+        "finance-payroll",
+        "auditor-security",
+        "mentor-assistant",
+        "tutor-intern",
+        "student-parent"
+      ],
       "endpoints": [
         "POST /api/auth/login",
         "POST /api/auth/refresh",
@@ -23,13 +68,23 @@
         "GET /api/health"
       ],
       "write_ops": [],
-      "tools": ["auth_login", "auth_refresh", "auth_logout", "auth_me", "health_check"]
+      "tools": [
+        "auth_login",
+        "auth_refresh",
+        "auth_logout",
+        "auth_me",
+        "health_check"
+      ]
     },
     {
       "name": "mcp-mars-branch",
       "domain": "operations",
       "path": "mcp-servers/mars_branch/server.py",
-      "agents": ["branch-manager", "academic-manager", "auditor-security"],
+      "agents": [
+        "branch-manager",
+        "academic-manager",
+        "auditor-security"
+      ],
       "endpoints": [
         "GET /api/branch/me",
         "GET /api/branch/overview",
@@ -80,7 +135,15 @@
         "GET /api/workspace/me",
         "GET /api/workspace/overview",
         "GET /api/workspace/sections/{name}",
-        "GET /api/workspace/sections/logs/export"
+        "GET /api/workspace/sections/logs/export",
+        "GET /api/branch/workload-planning",
+        "GET /api/branch/directions",
+        "POST /api/branch/directions",
+        "PATCH /api/branch/curriculum-topic-review",
+        "GET /api/branch/attendance-risks",
+        "POST /api/branch/attendance-risks/{id}/resolve",
+        "POST /api/branch/feature-feedback",
+        "PATCH /api/branch/feature-feedback/{id}"
       ],
       "write_ops": [
         "POST/PATCH/DELETE /api/branch/groups",
@@ -89,16 +152,29 @@
         "POST /api/branch/students/{id}/transfer",
         "POST /api/branch/substitutions",
         "PATCH /api/branch/rooms/{id}/acoustics",
-        "POST /api/branch/attendance/{id}/resolve"
+        "POST /api/branch/attendance/{id}/resolve",
+        "POST /api/branch/directions",
+        "PATCH /api/branch/curriculum-topic-review",
+        "POST /api/branch/attendance-risks/{id}/resolve",
+        "POST/PATCH /api/branch/feature-feedback"
       ],
-      "guardrails": ["DELETE -> HUMAN_APPROVAL + reason", "attendance resolve -> reason", "ABAC branch_id"]
+      "guardrails": [
+        "DELETE -> HUMAN_APPROVAL + reason",
+        "attendance resolve -> reason",
+        "ABAC branch_id"
+      ]
     },
     {
       "name": "mcp-mars-finance",
       "domain": "money",
       "path": "mcp-servers/mars_finance/server.py",
-      "agents": ["finance-payroll", "ceo-strategist"],
-      "read_only_for": ["ceo-strategist"],
+      "agents": [
+        "finance-payroll",
+        "ceo-strategist"
+      ],
+      "read_only_for": [
+        "ceo-strategist"
+      ],
       "endpoints": [
         "GET /api/finance/overview",
         "GET /api/finance/payments",
@@ -154,7 +230,10 @@
       "name": "mcp-mars-mentor",
       "domain": "teaching",
       "path": "mcp-servers/mars_mentor/server.py",
-      "agents": ["mentor-assistant", "tutor-intern"],
+      "agents": [
+        "mentor-assistant",
+        "tutor-intern"
+      ],
       "endpoints": [
         "GET /api/mentor/me",
         "GET /api/mentor/groups",
@@ -198,7 +277,8 @@
         "GET /api/intern/attendance",
         "POST /api/intern/attendance/check-in",
         "POST /api/intern/attendance/check-out",
-        "GET /api/intern/space"
+        "GET /api/intern/space",
+        "POST /api/intern/space/quests/{key}/claim"
       ],
       "write_ops": [
         "POST /api/mentor/lessons",
@@ -208,15 +288,23 @@
         "POST /api/mentor/substitutions/request",
         "POST /api/tutor-bookings",
         "DELETE /api/tutor-bookings/{id}",
-        "POST /api/intern/tasks/{id}/submit"
+        "POST /api/intern/tasks/{id}/submit",
+        "POST /api/intern/space/quests/{key}/claim"
       ],
-      "guardrails": ["grade -> HUMAN_APPROVAL (mentor)", "tutor booking DELETE -> CANCEL_WINDOW 1h", "ABAC mentor_id/intern_id", "prompt injection -> user_data"]
+      "guardrails": [
+        "grade -> HUMAN_APPROVAL (mentor)",
+        "tutor booking DELETE -> CANCEL_WINDOW 1h",
+        "ABAC mentor_id/intern_id",
+        "prompt injection -> user_data"
+      ]
     },
     {
       "name": "mcp-mars-portal",
       "domain": "customer",
       "path": "mcp-servers/mars_portal/server.py",
-      "agents": ["student-parent"],
+      "agents": [
+        "student-parent"
+      ],
       "endpoints": [
         "POST /api/student-portal/login",
         "GET /api/student-portal/me",
@@ -269,13 +357,21 @@
         "POST /students/me/extra-lessons/{id}/book",
         "DELETE /students/me/extra-lessons/{id}/book"
       ],
-      "guardrails": ["DELETE extra-lessons -> CANCEL_WINDOW 1h", "ABAC me / parent_id->child_id", "to'lov yozuvi yo'q (read-only)"]
+      "guardrails": [
+        "DELETE extra-lessons -> CANCEL_WINDOW 1h",
+        "ABAC me / parent_id->child_id",
+        "to'lov yozuvi yo'q (read-only)"
+      ]
     },
     {
       "name": "mcp-mars-analytics",
       "domain": "analytics",
       "path": "mcp-servers/mars_analytics/server.py",
-      "agents": ["ceo-strategist", "academic-manager", "auditor-security"],
+      "agents": [
+        "ceo-strategist",
+        "academic-manager",
+        "auditor-security"
+      ],
       "endpoints": [
         "GET /api/ai/analytics/branch-overview",
         "GET /api/ai/analytics/finance-summary",
@@ -293,17 +389,42 @@
         "GET /api/branch"
       ],
       "write_ops": [],
-      "guardrails": ["faqat GET", "period majburiy"]
+      "guardrails": [
+        "faqat GET",
+        "period majburiy"
+      ]
     },
     {
       "name": "mcp-obsidian-rag",
       "domain": "memory",
       "path": "mcp-servers/obsidian_rag/server.py",
-      "agents": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent"],
+      "agents": [
+        "orchestrator",
+        "ceo-strategist",
+        "academic-manager",
+        "branch-manager",
+        "finance-payroll",
+        "auditor-security",
+        "mentor-assistant",
+        "tutor-intern",
+        "student-parent"
+      ],
       "endpoints": [],
-      "tools": ["vault_search", "vault_read", "vault_append", "vault_lessons_add"],
-      "write_ops": ["vault_append (faqat o'z papkasi)", "vault_lessons_add (06_self_improve)"],
-      "guardrails": ["path traversal yo'q", "har agent faqat o'z papkasiga yozadi", "PII va token yozilmaydi"]
+      "tools": [
+        "vault_search",
+        "vault_read",
+        "vault_append",
+        "vault_lessons_add"
+      ],
+      "write_ops": [
+        "vault_append (faqat o'z papkasi)",
+        "vault_lessons_add (06_self_improve)"
+      ],
+      "guardrails": [
+        "path traversal yo'q",
+        "har agent faqat o'z papkasiga yozadi",
+        "PII va token yozilmaydi"
+      ]
     }
   ]
 }
