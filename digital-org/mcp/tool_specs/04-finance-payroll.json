@@ -1,0 +1,135 @@
+{
+  "name": "finance-payroll",
+  "version": "1.0.0",
+  "description": "Moliya va maosh integratsiyasi: oylik maosh fondi, jarima, bonus va avans yozuvlari. Manba: MARS LMS backend /api/finance/salaries.",
+  "category": "finance",
+  "owner": "mars-cfo",
+  "responsible": "Islom Muhsimov (@vxrnox)",
+  "server": "mars-mcp-server/server_fastmcp.py",
+  "tools": [
+    {
+      "name": "payroll_month_summary",
+      "description": "Oylik maosh fondi svodkasi: earnings, penalties, net_fund, paid, pending. Rejected yozuvlar fondga qo'shilmaydi.",
+      "parameters": {
+        "month": {
+          "type": "string",
+          "description": "Hisobot oyi (YYYY-MM)",
+          "required": true
+        },
+        "branch": {
+          "type": "string",
+          "description": "Filial nomi bo'yicha filtr (ixtiyoriy)",
+          "required": false
+        }
+      },
+      "returns": {
+        "earnings": "number",
+        "penalties": "number",
+        "net_fund": "number",
+        "paid": "number",
+        "pending": "number",
+        "records": "number"
+      },
+      "endpoint": "GET /api/finance/salaries"
+    },
+    {
+      "name": "payroll_check",
+      "description": "Maosh yozuvlaridagi xatolarni topadi: takror yozuv, filialsiz yozuv, pending, sababsiz jarima, noto'g'ri type yoki amount.",
+      "parameters": {
+        "month": {
+          "type": "string",
+          "description": "Tekshiriladigan oy (YYYY-MM)",
+          "required": true
+        },
+        "branch": {
+          "type": "string",
+          "description": "Filial nomi bo'yicha filtr (ixtiyoriy)",
+          "required": false
+        }
+      },
+      "returns": {
+        "issues": "array",
+        "checked": "number",
+        "status": "string"
+      },
+      "endpoint": "GET /api/finance/salaries"
+    },
+    {
+      "name": "payroll_set_status",
+      "description": "Maosh yozuvining holatini o'zgartiradi. Faqat approval_token bilan (HITL).",
+      "parameters": {
+        "salary_id": {
+          "type": "string",
+          "description": "Salaries yozuvi ID",
+          "required": true
+        },
+        "status": {
+          "type": "string",
+          "description": "paid | pending | rejected",
+          "required": true
+        },
+        "approval_token": {
+          "type": "string",
+          "description": "MARS_APPROVAL_TOKEN (HITL tasdiq)",
+          "required": true
+        }
+      },
+      "returns": {
+        "success": "boolean",
+        "salary": "object"
+      },
+      "endpoint": "PATCH /api/finance/salaries/{id}/status"
+    },
+    {
+      "name": "salary_create",
+      "description": "Yangi maosh yozuvi: salary, bonus, penalty yoki advance. amount butun son va 0 dan katta.",
+      "parameters": {
+        "employeeName": {
+          "type": "string",
+          "description": "Xodim ismi",
+          "required": true
+        },
+        "role": {
+          "type": "string",
+          "description": "intern | mentor | admin | bugalter | manager | other",
+          "required": true
+        },
+        "salary_type": {
+          "type": "string",
+          "description": "salary | bonus | penalty | advance",
+          "required": true
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Summa (butun, > 0)",
+          "required": true
+        },
+        "month": {
+          "type": "string",
+          "description": "Oy (YYYY-MM)",
+          "required": true
+        },
+        "status": {
+          "type": "string",
+          "description": "paid | pending | rejected",
+          "required": false
+        }
+      },
+      "returns": {
+        "success": "boolean",
+        "salary": "object"
+      },
+      "endpoint": "POST /api/finance/salaries"
+    }
+  ],
+  "dependencies": ["hr-staff", "finance-core"],
+  "access_control": {
+    "read": ["mars-cfo", "mars-hr", "mars-ceo"],
+    "write": ["mars-cfo", "mars-hr"],
+    "admin": ["mars-ceo"]
+  },
+  "jwt_required": true,
+  "base_url": "https://mars-backend-six.vercel.app",
+  "created_at": "2026-12-11",
+  "last_updated": "2026-12-11"
+}
