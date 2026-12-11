@@ -107,6 +107,41 @@ o'rinbosar va asosiy mentor ikkalasi ham to'lov olmaydi.
 
 ---
 
+## Graph sozlamasi (band 14)
+
+Yo'llar kodda emas, bitta faylda: [`graph.json`](graph.json).
+
+| Bo'lim | Nima bor |
+|---|---|
+| `nodes` | 10 tugun: agent nomi, `level` (0–3), `reports_to` |
+| `routes` | 47 yo'l: `event_type` + `from` + `to` (+ `priority`, `approval`) |
+| `chains` | 4 biznes zanjir qadamlar bilan |
+| `limits` | `max_hops` (6), `ttl_minutes` (15) |
+
+`*` — istalgan agent (`RISK_ALERT`, `BLOCKED`, `APPROVAL_REQUEST` kabi).
+Yo'l yo'q bo'lsa xabar rad etiladi va sabab qaytadi.
+
+```bash
+python digital-org/a2a/graph.py            # sozlama hisobi
+python digital-org/a2a/tests/test_graph.py # 11 test
+```
+
+`graph.py` — `GraphOrchestrator`: `route()`, `validate()`, `envelope()`, `dispatch()`.
+`dispatch()` konvertni tekshiradi va `state/task_store.py` ga yozadi.
+
+## Kanban orqali agent→agent (band 16)
+
+`kanban_bridge.py` — A2A konvertni **haqiqiy Kanban vazifasiga** aylantiradi:
+qabul qiluvchi agent `assignee` bo'ladi, `created_by` — yuboruvchi.
+
+```bash
+python digital-org/a2a/kanban_bridge.py group-launch
+```
+
+Sinov natijasi (10.12): `group-launch` zanjiri 5 qadam, 5 Kanban vazifasi
+(`t_9ab0eaf4`, `t_2815f859`, `t_de63627d`, `t_5899b0d3`, `t_2c112f85`)
+— hammasi `done`, `task_store` da ham 5 yozuv `done`.
+
 ## Xato va eskalatsiya
 
 | Holat | Kim | Nima qiladi |
