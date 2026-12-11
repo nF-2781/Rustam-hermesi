@@ -176,6 +176,15 @@ def test_same_branch_write_allowed():
     assert d.allowed is True
 
 
+def test_cmo_read_only_blocks_write():
+    write = sb.check("cmo", "POST", "/api/branch/students", {"name": "A"}, now=NOW)
+    assert write.allowed is False
+    assert write.rule == "READ_ONLY_AGENT"
+
+    read = sb.check("cmo", "GET", "/api/branch/waitlist", {"status": "waiting"}, now=NOW)
+    assert read.allowed is True
+
+
 def test_enforce_raises_with_decision():
     with pytest.raises(sb.GuardrailDenied) as exc:
         sb.enforce("finance-payroll", "POST", "/api/finance/salaries", {"amount": 1}, now=NOW)

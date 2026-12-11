@@ -1,20 +1,20 @@
 # Digital Organization (AI OS) — MARS LMS v2.0.0 ustidagi AaaS qatlami
 
 Bu papka — **7 kishilik C-level jamoa** (`agents/`, `mars-ceo` … `mars-hr`) ustiga
-quriladigan **9 ta funksional AI agent** qatlami: ularning yo'riqnomalari, MCP serverlari,
+quriladigan **10 ta funksional AI agent** qatlami: ularning yo'riqnomalari, MCP serverlari,
 skillari, xotirasi, xavfsizlik devorlari va agentlararo (A2A) aloqasi.
 
 | Nuqta | Nima bor |
 |---|---|
 | **A (bugun)** | MARS LMS SaaS — 130+ REST endpoint, JWT auth; Hermes AI OS — 7 profil, `mcp-servers/mars_lms` (28 tool), `skills/` |
-| **B (maqsad)** | AaaS: 9 ixtisoslashgan agent, Identity → RBAC → ABAC, Obsidian + DB (RAG) xotira, A2A iyerarxiya, Self-Improvement sikli |
+| **B (maqsad)** | AaaS: 10 ixtisoslashgan agent, Identity → RBAC → ABAC, Obsidian + DB (RAG) xotira, A2A iyerarxiya, Self-Improvement sikli |
 
 ## Ikki qatlamni aralashtirmaslik kerak
 
 | Qatlam | Papka | Nima | Profil |
 |---|---|---|---|
 | **Odamlar** (1-topshiriq) | `agents/` | 7 a'zo — 7 C-level agent | `mars-ceo`, `mars-coo`, `mars-cfo`, `mars-cto`, `mars-cmo`, `mars-cpo`, `mars-hr` |
-| **Funksiya** (2-topshiriq) | `digital-org/agents/` | 9 ish jarayoni agenti | `mars-ai-orchestrator` … `mars-ai-student` |
+| **Funksiya** (2-topshiriq) | `digital-org/agents/` | 10 ish jarayoni agenti | `mars-ai-orchestrator` … `mars-ai-cmo` |
 
 Ikkisi bir-birini almashtirmaydi: C-level agentlar **strategik egasi** (kim javobgar),
 `digital-org` agentlari esa **jarayon ijrochisi** (qaysi ish qanday bajariladi).
@@ -25,8 +25,9 @@ Profil nomlari shu sabab `mars-ai-` prefiksi bilan ajratilgan.
 ```text
 digital-org/
 ├── README.md                     # shu fayl — indeks va holat
-├── install.sh                    # 9 profilni Hermes'ga o'rnatadi (--check bilan tekshirish)
-├── agents/                       # 1 ta Orchestrator + 8 ta ixtisoslashgan agent
+├── install.sh                    # 10 profilni Hermes'ga o'rnatadi (--check bilan tekshirish)
+├── agents/                       # 1 ta Orchestrator + 9 ta ixtisoslashgan agent
+│   ├── registry.agents.json      #   mashina o'qiydigan agent registri (10 yozuv)
 │   ├── 00-orchestrator/          #   soul.md + agents.md + workflow.md
 │   ├── 01-ceo-strategist/
 │   ├── 02-academic-manager/
@@ -35,7 +36,8 @@ digital-org/
 │   ├── 05-auditor-security/
 │   ├── 06-mentor-assistant/
 │   ├── 07-tutor-intern/
-│   └── 08-student-parent/
+│   ├── 08-student-parent/
+│   └── 09-cmo/                   #   marketing: lidlar, talab, voronka, churn
 ├── mcp/
 │   ├── README.md                 # 6 + 1 modulli MCP server rejasi va mavjud server bilan bog'lanish
 │   ├── servers.json              # mashina o'qiydigan registr: server → endpointlar → agentlar
@@ -102,7 +104,7 @@ python -c "import json;[json.load(open(f,encoding='utf-8')) for f in ['digital-o
 
 | Bo'lak | Holat |
 |---|---|
-| Agent yo'riqnomalari (9 × 3 fayl) | ✅ yozilgan |
+| Agent yo'riqnomalari (10 × 3 fayl) + `agents/registry.agents.json` | ✅ yozilgan |
 | `security_sandbox.py` + `audit_log.py` + 23 test | ✅ ishlaydi (pytest) |
 | State — `task_store.py` (SQLite holat mashinasi) | ✅ 15 test |
 | RBAC/ABAC matritsasi, A2A sxemasi | ✅ yozilgan |
@@ -112,7 +114,7 @@ python -c "import json;[json.load(open(f,encoding='utf-8')) for f in ['digital-o
 | `mcp-obsidian-rag` | ✅ kod: 4 tool + BM25/hashed-vector indeksator, 16 test |
 | Qolgan 5 MCP domen (`auth`, `branch`, `mentor`, `portal`, `analytics`) | 📋 registr (`mcp/servers.json`) — keyingi bosqich |
 | Obsidian vault | ✅ skelet + `pii: none` sharti + qurilgan indeks (3 hujjat, 6 chunk) |
-| Profillar | ✅ 9/9 o'rnatildi (`bash digital-org/install.sh --check`) |
+| Profillar | 9/10 o'rnatilgan; `09-cmo` qo'shildi — `bash digital-org/install.sh` bilan o'rnatiladi |
 
 Ya'ni: arxitektura, qoidalar, **birinchi domen serveri** va **xotira qatlami** tayyor.
 Migratsiya davom etadi: keyingi server — `mcp-mars-branch` (eng katta endpoint guruhi).

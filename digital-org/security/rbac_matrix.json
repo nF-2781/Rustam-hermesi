@@ -85,6 +85,16 @@
       "write": ["POST /api/tutor-bookings", "PATCH /api/tutor-bookings/{id}/status", "POST /api/intern/tasks/{id}/submit", "POST /api/intern/attendance/check-in", "POST /api/intern/attendance/check-out", "POST /api/intern/space/quests/{key}/claim"],
       "deny": ["DELETE /api/tutor-bookings/{id} (darsga < 1 soat)", "/api/finance/*", "/api/branch/groups"]
     },
+    "cmo": {
+      "level": 1,
+      "branch_scoped": true,
+      "read_only": true,
+      "abac": ["branch_id", "period"],
+      "read": ["/api/branch/waitlist", "/api/branch/students", "/api/branch/demand-stats", "/api/branch/groups", "/api/branch/directions", "/api/branch/overview", "/api/branch/payments", "/api/branch/expenses", "/api/branch/inactive-students", "/api/branch/attendance-risks", "/api/ai/analytics/*"],
+      "write": [],
+      "deny": ["har qanday POST/PATCH/DELETE", "/api/finance/* (yozish)", "/api/branch/payments (yozish)", "begona branch_id", "rasmiy bayonot (CEO tasdig'i kerak)"],
+      "notes": "Marketing byudjeti, kanal atributsiyasi, CAC, LTV va NPS manbasi API'da yo'q — hisoblanmaydi"
+    },
     "student-parent": {
       "level": 3,
       "branch_scoped": false,
@@ -96,12 +106,12 @@
     }
   },
   "mcp_servers": {
-    "mcp-mars-auth": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent"],
-    "mcp-mars-branch": ["branch-manager", "academic-manager", "auditor-security"],
+    "mcp-mars-auth": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent", "cmo"],
+    "mcp-mars-branch": ["branch-manager", "academic-manager", "auditor-security", "cmo (faqat GET)"],
     "mcp-mars-finance": ["finance-payroll", "ceo-strategist (read-only)"],
     "mcp-mars-mentor": ["mentor-assistant", "tutor-intern"],
     "mcp-mars-portal": ["student-parent"],
-    "mcp-mars-analytics": ["ceo-strategist", "academic-manager", "auditor-security"],
-    "mcp-obsidian-rag": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent"]
+    "mcp-mars-analytics": ["ceo-strategist", "academic-manager", "auditor-security", "cmo"],
+    "mcp-obsidian-rag": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent", "cmo"]
   }
 }

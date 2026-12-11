@@ -14,7 +14,7 @@
       "name": "mcp-mars-auth",
       "domain": "identity",
       "path": "mcp-servers/mars_auth/server.py",
-      "agents": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent"],
+      "agents": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent", "cmo"],
       "endpoints": [
         "POST /api/auth/login",
         "POST /api/auth/refresh",
@@ -29,7 +29,7 @@
       "name": "mcp-mars-branch",
       "domain": "operations",
       "path": "mcp-servers/mars_branch/server.py",
-      "agents": ["branch-manager", "academic-manager", "auditor-security"],
+      "agents": ["branch-manager", "academic-manager", "auditor-security", "cmo"],
       "endpoints": [
         "GET /api/branch/me",
         "GET /api/branch/overview",
@@ -275,7 +275,7 @@
       "name": "mcp-mars-analytics",
       "domain": "analytics",
       "path": "mcp-servers/mars_analytics/server.py",
-      "agents": ["ceo-strategist", "academic-manager", "auditor-security"],
+      "agents": ["ceo-strategist", "academic-manager", "auditor-security", "cmo"],
       "endpoints": [
         "GET /api/ai/analytics/branch-overview",
         "GET /api/ai/analytics/finance-summary",
@@ -299,7 +299,7 @@
       "name": "mcp-obsidian-rag",
       "domain": "memory",
       "path": "mcp-servers/obsidian_rag/server.py",
-      "agents": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent"],
+      "agents": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent", "cmo"],
       "endpoints": [],
       "tools": ["vault_search", "vault_read", "vault_append", "vault_lessons_add"],
       "write_ops": ["vault_append (faqat o'z papkasi)", "vault_lessons_add (06_self_improve)"],

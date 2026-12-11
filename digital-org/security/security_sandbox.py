@@ -12,6 +12,7 @@ Qamralgan qoidalar
 4. `REASON_REQUIRED`   — pul yozuvini o'zgartirishda `reason` bo'sh bo'lmaydi.
 5. `HUMAN_APPROVAL`    — oylik, `paid`, katta xarajat, `DELETE`/`void` — inson tasdig'i.
 6. `CANCEL_WINDOW`     — darsga 1 soatdan kam qolganda bronni bekor qilib bo'lmaydi.
+7. `READ_ONLY_AGENT`   — marketing agenti (CMO) faqat GET bilan ishlaydi: yozuv bloklanadi.
 
 Ishlatish::
 
@@ -40,6 +41,7 @@ from typing import Any, Mapping, Optional
 
 MONEY_APPROVAL_LIMIT = 1_000_000  # UZS — bundan yuqori xarajat inson tasdig'i bilan
 CANCEL_WINDOW = timedelta(hours=1)  # darsga qolgan minimal vaqt
+READ_ONLY_AGENTS = ("cmo",)  # marketing agenti — LMS'ga hech qachon yozmaydi (faqat GET)
 
 SECRET_KEYS = ("password", "token", "access_token", "refresh_token", "secret", "api_key")
 TEXT_KEYS = ("content", "text", "feedback", "comment", "answer", "message",
@@ -208,6 +210,15 @@ def check(
             allowed=False,
             rule="LEGACY_ENDPOINT",
             reason="eski /api/payments yozuvi bloklangan; /api/finance/payments yoki /api/branch/payments ishlatiladi",
+            sanitized_args=cleaned,
+        )
+
+    # 2.1) Faqat o'qish agentlari (marketing: CMO)
+    if method != "GET" and agent in READ_ONLY_AGENTS:
+        return Decision(
+            allowed=False,
+            rule="READ_ONLY_AGENT",
+            reason=f"{agent} faqat GET bilan ishlaydi — {method} {path} bloklandi",
             sanitized_args=cleaned,
         )
 

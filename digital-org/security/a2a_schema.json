@@ -18,11 +18,11 @@
     },
     "from_agent": {
       "type": "string",
-      "enum": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent", "human"]
+      "enum": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent", "cmo", "human"]
     },
     "to_agent": {
       "type": "string",
-      "enum": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent", "human"]
+      "enum": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent", "cmo", "human"]
     },
     "event_type": {
       "type": "string",

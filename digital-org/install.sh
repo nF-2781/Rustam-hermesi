@@ -2,7 +2,7 @@
 # Digital Organization agentlarini Hermes profiliga aylantiradi.
 #   soul.md + agents.md + workflow.md  ->  profiles/mars-ai-<slug>/SOUL.md
 #
-#   bash digital-org/install.sh            # 9 profilni yaratadi/yangilaydi
+#   bash digital-org/install.sh            # 10 profilni yaratadi/yangilaydi
 #   bash digital-org/install.sh --check    # faqat holatni ko'rsatadi
 #
 # Diqqat: bu `agents/install.sh` (7 kishilik jamoa, mars-<rol>) dan mustaqil.
@@ -23,7 +23,7 @@ HERMES=("$PY" -m hermes_cli.main)
 
 DIRS=(00-orchestrator 01-ceo-strategist 02-academic-manager 03-branch-manager \
       04-finance-payroll 05-auditor-security 06-mentor-assistant 07-tutor-intern \
-      08-student-parent)
+      08-student-parent 09-cmo)
 declare -A SLUG=(
   [00-orchestrator]=orchestrator
   [01-ceo-strategist]=ceo
@@ -34,6 +34,7 @@ declare -A SLUG=(
   [06-mentor-assistant]=mentor
   [07-tutor-intern]=tutor
   [08-student-parent]=student
+  [09-cmo]=cmo
 )
 declare -A DESC=(
   [00-orchestrator]="AI OS markazi: so'rovni yo'naltiradi, kontekst yig'adi, A2A zanjirni kuzatadi."
@@ -45,6 +46,7 @@ declare -A DESC=(
   [06-mentor-assistant]="Mentor yordamchisi: dars, davomat, uy vazifasi, kod tekshiruvi."
   [07-tutor-intern]="Tutor bronlari va intern dasturi (topshiriq, davomat, Space)."
   [08-student-parent]="O'quvchi portali va ota-ona kabineti, xabarnomalar."
+  [09-cmo]="Marketing: lidlar oqimi, talab, voronka va churn signallari (faqat GET)."
 )
 
 profile_dir() {

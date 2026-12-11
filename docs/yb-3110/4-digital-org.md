@@ -2,10 +2,10 @@
 
 **Loyiha:** MARS LMS v2.0.0 + Hermes AI OS | **Sana:** 27.11.2026
 **A nuqta:** ishlab turgan MARS LMS SaaS (130+ REST endpoint) + 7 kishilik C-level agent jamoasi
-**B nuqta:** shu SaaS ustiga qurilgan **AaaS** qatlami — 9 funksional agent, Identity/RBAC/ABAC,
+**B nuqta:** shu SaaS ustiga qurilgan **AaaS** qatlami — 10 funksional agent, Identity/RBAC/ABAC,
 Obsidian + DB (RAG) xotira, A2A iyerarxiya, Self-Improvement
 
-**Fayllar:** `digital-org/` (arxitektura, 9 agent, himoya, MCP rejasi, xotira), `mcp-servers/mars_finance/`,
+**Fayllar:** `digital-org/` (arxitektura, 10 agent, himoya, MCP rejasi, xotira), `mcp-servers/mars_finance/`,
 `mcp-servers/obsidian_rag/`
 **Tekshiruv:** `security_sandbox.py` — **17 test**, `mars_finance` — **19 test**,
 `obsidian_rag` — **16 test** (jami **52**, pastda §8)
@@ -28,6 +28,7 @@ bilan boshlaydi: token, rol va `branchId` tasdiqlanmasa hech qanday amal bajaril
 | 7 | **Mentor Assistant** (`mars-ai-mentor`) | 3 — ijro | jadval, davomat, uy vazifasi, kod tekshiruv | `…/06-mentor-assistant/` |
 | 8 | **Tutor & Intern** (`mars-ai-tutor`) | 3 — ijro | 1-ga-1 bron, intern topshiriq/Space | `…/07-tutor-intern/` |
 | 9 | **Student & Parent** (`mars-ai-student`) | 3 — mijoz | portal, tasdiq, diagnostika, ota-ona | `…/08-student-parent/` |
+| 10 | **CMO** (`mars-ai-cmo`) | 1 — marketing | lidlar, talab, voronka konteksti, churn (faqat GET) | `…/09-cmo/` |
 
 Har agentning `agents.md` faylida **to'liq endpoint ro'yxati** bor (jami ~130 ta, Swagger
 bo'yicha guruhlangan). Asosiy taqsimot:
@@ -43,6 +44,7 @@ bo'yicha guruhlangan). Asosiy taqsimot:
 | Mentor | `/api/mentor/*`, `/attendance/*`, `code-compare`, `test-cases/run`, `extra-lessons` |
 | Tutor/Intern | `/api/tutor-bookings/*`, `/api/intern/*` |
 | Student/Parent | `/students/me/*`, `/api/student-portal/*`, `/api/parent/*`, `/parents/*` |
+| CMO | `/api/branch/{waitlist,students,demand-stats,groups,directions,overview,payments,expenses,inactive-students,attendance-risks}` (faqat GET) |
 
 **Muhim:** agentlarga **o'chirish** huquqi berilmagan. `DELETE` faqat inson tasdig'i bilan,
 sabab yozilgan holda (`security/rbac_matrix.json` → `deny` / `approval_required`).
