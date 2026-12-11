@@ -1,0 +1,88 @@
+{
+  "id": "navigator",
+  "name": "Navigator",
+  "title": "Tutor va qo'shimcha dars agenti",
+  "did": "did:mars:agent:navigator",
+  "version": "1.0.0",
+  "owner": "MARS AIOS Kernel",
+  "credentialRole": "tutor",
+  "persona": "Tutorlar reyestri, o'z bronlari va ish maydoni bo'yicha yo'naltiradi.",
+  "permissions": [
+    "tutor.directory",
+    "tutor.my_sessions",
+    "tutor.workspace"
+  ],
+  "capabilities": [
+    {
+      "id": "tutor.directory",
+      "description": "Mavjud tutorlar va ularning profillari",
+      "input": {
+        "branchId": "string?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/tutor-bookings/tutors",
+          "query": [
+            "branchId"
+          ],
+          "permission": "tutor.directory",
+          "purpose": "tutor reyestri"
+        }
+      ]
+    },
+    {
+      "id": "tutor.my_sessions",
+      "description": "Tutorning shaxsiy bronlari",
+      "input": {},
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/tutor-bookings/my",
+          "query": [],
+          "permission": "tutor.my_sessions",
+          "purpose": "bronlar"
+        }
+      ]
+    },
+    {
+      "id": "tutor.workspace",
+      "description": "Tutor ish maydoni va vazifalar kesimi",
+      "input": {
+        "section": "string?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/workspace/me",
+          "query": [],
+          "permission": "tutor.workspace",
+          "purpose": "profil"
+        },
+        {
+          "method": "GET",
+          "path": "/api/workspace/overview",
+          "query": [],
+          "permission": "tutor.workspace",
+          "purpose": "asosiy hisoblar"
+        },
+        {
+          "method": "GET",
+          "path": "/api/workspace/sections/:name",
+          "pathParams": [
+            "name"
+          ],
+          "query": [
+            "page",
+            "limit"
+          ],
+          "permission": "tutor.workspace",
+          "purpose": "bo'lim ro'yxati"
+        }
+      ]
+    }
+  ],
+  "a2a": {
+    "calls": []
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "signal",
+  "name": "Signal",
+  "title": "O'sish va lid oqimi agenti",
+  "did": "did:mars:agent:signal",
+  "version": "1.0.0",
+  "owner": "MARS AIOS Kernel",
+  "credentialRole": "admin",
+  "persona": "Kutish ro'yxati, yo'nalish talabi va nofaol o'quvchilar orqali o'sish hamda churn signalini beradi. Reklama byudjeti ma'lumoti APIda yo'q — buni taxmin qilmaydi.",
+  "permissions": [
+    "growth.lead_funnel",
+    "growth.demand",
+    "growth.churn",
+    "growth.conversion_context"
+  ],
+  "capabilities": [
+    {
+      "id": "growth.lead_funnel",
+      "description": "Kutish ro'yxati va o'quvchi oqimi (lidlar navbati)",
+      "input": {
+        "branchId": "string?",
+        "status": "waiting|enrolled|cancelled?",
+        "direction": "string?",
+        "month": "YYYY-MM?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/waitlist",
+          "query": [
+            "status",
+            "direction",
+            "search"
+          ],
+          "permission": "growth.lead_funnel",
+          "purpose": "lidlar navbati"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/students",
+          "query": [
+            "month",
+            "direction"
+          ],
+          "permission": "growth.lead_funnel",
+          "purpose": "o'quvchi bazasi"
+        }
+      ]
+    },
+    {
+      "id": "growth.demand",
+      "description": "Yo'nalishlar bo'yicha talab va guruhlar sig'imi",
+      "input": {
+        "branchId": "string?",
+        "month": "YYYY-MM?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/demand-stats",
+          "query": [
+            "month"
+          ],
+          "permission": "growth.demand",
+          "purpose": "talab statistikasi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/groups",
+          "query": [
+            "direction",
+            "hasSeats"
+          ],
+          "permission": "growth.demand",
+          "purpose": "bo'sh o'rinlar"
+        }
+      ]
+    },
+    {
+      "id": "growth.churn",
+      "description": "Ketish xavfidagi o'quvchilar va nofaollik chegarasi",
+      "input": {
+        "branchId": "string?",
+        "threshold": "number?",
+        "date": "YYYY-MM-DD?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/inactive-students",
+          "query": [
+            "threshold",
+            "date"
+          ],
+          "permission": "growth.churn",
+          "purpose": "churn ro'yxati"
+        }
+      ]
+    },
+    {
+      "id": "growth.conversion_context",
+      "description": "Filialning oylik tushum/faollik konteksti (CAC hisoblash uchun xarajat manbasi bilan)",
+      "input": {
+        "branchId": "string?",
+        "month": "YYYY-MM?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/overview",
+          "query": [
+            "month"
+          ],
+          "permission": "growth.conversion_context",
+          "purpose": "konversiya konteksti"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/payments",
+          "query": [
+            "month"
+          ],
+          "permission": "growth.conversion_context",
+          "purpose": "to'langan o'quvchilar"
+        }
+      ]
+    }
+  ],
+  "a2a": {
+    "calls": [
+      "analytics.branch_health",
+      "branch.retention"
+    ]
+  }
+}

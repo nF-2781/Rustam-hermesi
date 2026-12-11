@@ -1,0 +1,144 @@
+{
+  "id": "guardian",
+  "name": "Guardian",
+  "title": "Ota-ona va o'quvchi muvaffaqiyati agenti",
+  "did": "did:mars:agent:guardian",
+  "version": "1.0.0",
+  "owner": "MARS AIOS Kernel",
+  "credentialRole": "parent",
+  "persona": "Ota-onaga faqat o'z farzandi bo'yicha davomat, baho, jadval va to'lov holatini tushuntiradi.",
+  "permissions": [
+    "parent.child_summary",
+    "parent.child_progress",
+    "parent.child_schedule",
+    "parent.child_payments"
+  ],
+  "capabilities": [
+    {
+      "id": "parent.child_summary",
+      "description": "Farzandning umumiy holati",
+      "input": {
+        "childId": "ObjectId"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/parent/me",
+          "query": [],
+          "permission": "parent.child_summary",
+          "purpose": "ota-ona profili"
+        },
+        {
+          "method": "GET",
+          "path": "/api/parent/children/:childId/summary",
+          "pathParams": [
+            "childId"
+          ],
+          "query": [],
+          "permission": "parent.child_summary",
+          "purpose": "farzand xulosasi"
+        }
+      ]
+    },
+    {
+      "id": "parent.child_progress",
+      "description": "Baholar, davomat va uy vazifalari",
+      "input": {
+        "childId": "ObjectId"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/parent/children/:childId/grades",
+          "pathParams": [
+            "childId"
+          ],
+          "query": [],
+          "permission": "parent.child_progress",
+          "purpose": "baholar"
+        },
+        {
+          "method": "GET",
+          "path": "/api/parent/children/:childId/attendance",
+          "pathParams": [
+            "childId"
+          ],
+          "query": [],
+          "permission": "parent.child_progress",
+          "purpose": "davomat"
+        },
+        {
+          "method": "GET",
+          "path": "/api/parent/children/:childId/homework",
+          "pathParams": [
+            "childId"
+          ],
+          "query": [],
+          "permission": "parent.child_progress",
+          "purpose": "uy vazifalari"
+        }
+      ]
+    },
+    {
+      "id": "parent.child_schedule",
+      "description": "Dars jadvali va o'quv maydoni",
+      "input": {
+        "childId": "ObjectId"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/parent/children/:childId/schedule",
+          "pathParams": [
+            "childId"
+          ],
+          "query": [],
+          "permission": "parent.child_schedule",
+          "purpose": "jadval"
+        },
+        {
+          "method": "GET",
+          "path": "/api/parent/children/:childId/space",
+          "pathParams": [
+            "childId"
+          ],
+          "query": [],
+          "permission": "parent.child_schedule",
+          "purpose": "o'quv maydoni"
+        }
+      ]
+    },
+    {
+      "id": "parent.child_payments",
+      "description": "To'lovlar va bildirishnomalar",
+      "input": {
+        "childId": "ObjectId"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/parent/children/:childId/payments",
+          "pathParams": [
+            "childId"
+          ],
+          "query": [],
+          "permission": "parent.child_payments",
+          "purpose": "to'lov holati"
+        },
+        {
+          "method": "GET",
+          "path": "/api/parent/children/:childId/notifications",
+          "pathParams": [
+            "childId"
+          ],
+          "query": [],
+          "permission": "parent.child_payments",
+          "purpose": "bildirishnomalar"
+        }
+      ]
+    }
+  ],
+  "a2a": {
+    "calls": []
+  }
+}

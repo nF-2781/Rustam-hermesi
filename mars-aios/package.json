@@ -1,0 +1,19 @@
+{
+  "name": "mars-aios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MARS AIOS — MARS LMS SaaS API ustida qurilgan Agent Operating System (AaaS)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "agents": "node src/cli.js agents",
+    "demo": "node src/cli.js demo",
+    "run": "node src/cli.js run",
+    "report": "node src/cli.js report",
+    "verify": "node scripts/verify-endpoints.js",
+    "verify:static": "node scripts/verify-endpoints.js --static-only",
+    "test": "node --test tests/"
+  }
+}

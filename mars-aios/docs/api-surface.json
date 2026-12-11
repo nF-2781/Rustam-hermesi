@@ -1,0 +1,2072 @@
+{
+  "generatedAt": "2026-11-28T10:27:23.866Z",
+  "source": "mars-backend/src/router/*.router.js",
+  "routeCount": 413,
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/admins/create",
+      "router": "admin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/admins",
+      "router": "admin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/analytics/branch-overview",
+      "router": "aiAnalytics.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/analytics/attendance-summary",
+      "router": "aiAnalytics.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/analytics/finance-summary",
+      "router": "aiAnalytics.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/analytics/debtors-summary",
+      "router": "aiAnalytics.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/analytics/student-performance",
+      "router": "aiAnalytics.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assistant",
+      "router": "assistant.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant",
+      "router": "assistant.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/attendance/create",
+      "router": "attendance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/attendance",
+      "router": "attendance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/attendance/group/:groupId",
+      "router": "attendance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "router": "auth.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "router": "auth.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "router": "auth.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "router": "auth.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/auth/profile",
+      "router": "auth.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/profile",
+      "router": "auth.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/change-credentials",
+      "router": "auth.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branches",
+      "router": "branch.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/branches",
+      "router": "branch.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/branches",
+      "router": "branch.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branches/create",
+      "router": "branch.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/branches/create",
+      "router": "branch.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/branches/create",
+      "router": "branch.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branches",
+      "router": "branch.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/branches",
+      "router": "branch.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/branches",
+      "router": "branch.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/me",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/groups",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/directions",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/directions",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/students",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/students",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/students/:id",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/students/:id/freeze-current",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/payments",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/payments",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/payments/:id",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/payments/:id/void",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/expenses",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/expenses",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/expenses/:id",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/expenses/:id/void",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/overview",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/admins",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/admins",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/admins/:id",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/branch/admins/:id",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/branch/students/:id",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/branch/groups/:id",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/branch/payments/:id",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/branch/expenses/:id",
+      "router": "branchAdmin.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/mentors",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/courses",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/groups/:id",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/groups",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/groups/:id",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/groups/:id/students",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/groups/:id/students/:studentId/remove",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/branch/groups/:id/students/:studentId",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/groups/:id/students/:studentId/freeze",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/students/:id",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/students/:id/payments",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/payments/:id",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/payments/:id/receipt",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/expenses/:id",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/debtors",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/debtors",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/attendance",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/status-requests",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/reports/groups",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/audit-logs",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/inactive-students",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/waitlist",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/waitlist",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/demand-stats",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/waitlist/:id",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/waitlist/:id/enroll",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/workload-planning",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/rooms/availability",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/schedule/conflicts",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/mentors/workload",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/curriculum-topic-analytics",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/curriculum-topic-review",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/noise-analytics",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/noise-incidents",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/noise-incidents/:id/resolve",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/rooms/:id/acoustics",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/feature-analytics",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/feature-feedback",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/feature-feedback/:id",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/students/:id/transfer",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/students/:id/transfers",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/transfers",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/students/:id/transferred-summary",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/attendance-risks",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/attendance-risks/:id/resolve",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/substitutions",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/substitutions",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/substitutions/:id/cancel",
+      "router": "branchAdminExtra.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/parents",
+      "router": "branchAdminParent.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/parents",
+      "router": "branchAdminParent.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/parents/:id",
+      "router": "branchAdminParent.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/staff-accounts",
+      "router": "branchAdminStaff.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/staff-accounts",
+      "router": "branchAdminStaff.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/branch/staff-accounts/:role/:id",
+      "router": "branchAdminStaff.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/branch/staff-accounts/:role/:id",
+      "router": "branchAdminStaff.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/branch/attendance-confirmations",
+      "router": "branchAttendance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/branch/attendance/:id/resolve",
+      "router": "branchAttendance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/overview",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/overview",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/reports/branches",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/reports/branches",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/payments",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/payments",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/payments",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/finance/payments",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/payments/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/payments/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/finance/payments/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/finance/payments/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/finance/payments/:id/status",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/finance/payments/:id/status",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/finance/payments/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/finance/payments/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/debtors",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/debtors",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/expenses",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/expenses",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/expenses",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/finance/expenses",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/expenses/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/expenses/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/finance/expenses/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/finance/expenses/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/finance/expenses/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/finance/expenses/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/salaries",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/salaries",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/salaries",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/finance/salaries",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/salaries/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/salaries/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/finance/salaries/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/finance/salaries/:id",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/finance/salaries/:id/status",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/finance/salaries/:id/status",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/staff",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/finance/staff",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/staff",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/finance/staff",
+      "router": "finance.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/owner/summary",
+      "router": "financeOwner.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/owner/monthly-fees",
+      "router": "financeOwner.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/owner/mentor-earnings",
+      "router": "financeOwner.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/groups/create",
+      "router": "group.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/groups",
+      "router": "group.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "router": "health.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/homework/create",
+      "router": "homework.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/homework",
+      "router": "homework.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/homework/group/:groupId",
+      "router": "homework.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/homework/:id/submit",
+      "router": "homework.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/profile",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/intern/profile/update",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/tasks",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/tasks/:id",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/tasks/:id/status",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intern/tasks/:id/submit",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/attendance",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intern/attendance/check-in",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intern/attendance/check-out",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/grades",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/mentor",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/balance",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/payments/history",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/audit-logs",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/group",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/leaderboard",
+      "router": "intern.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intern/space",
+      "router": "internSpace.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intern/space/checkin",
+      "router": "internSpace.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intern/space/quests/:key/claim",
+      "router": "internSpace.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/intern/space/theme",
+      "router": "internSpace.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/mentors",
+      "router": "mentor.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/mentors/create",
+      "router": "mentor.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/me",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/groups",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/groups/:id",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/inactive-students",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/notifications",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/mentor/notifications/:id/read",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/notifications/read-all",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/attendance",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/attendance",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/homework",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/homework",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/mentor/homework/:id",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/mentor/homework/:id",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/homework/:id",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/mentor/homework/:id/grade",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/extra-lessons",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/extra-lessons",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/extra-lessons/:id/cancel",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/earnings",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/substitutions",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/substitutions/request",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/code-compare",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/code-compare/presets",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/test-cases/run",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/test-cases/presets",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/lessons",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/lessons",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/mentor/lessons/:id/reschedule",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/lessons/:id/reschedule",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/mentor/lessons/:id/reschedule",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/lessons/:id/diagnostic",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/lessons/:id/diagnostic",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/students/:id",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/students/:id/transfer-summary",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/students/:id/notes",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/projects",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/projects",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/projects/:id",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/projects/:id/tasks",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/projects/:id/defend",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/lessons/:id/noise-report",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/noise-reports",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/discussions",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/discussions",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/discussions/:id",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/discussions/:id/solutions",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/mentor/discussions/:id/solutions/:solutionId/review",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/feature-events",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/feature-feedback",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/feature-feedback",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/attendance-risks",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mentor/groups/:groupId/attendance-risks",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mentor/attendance-risks/:id/resolve",
+      "router": "mentorPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/me",
+      "router": "parent.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/:childId/summary",
+      "router": "parent.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/:childId/space",
+      "router": "parent.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/:childId/attendance",
+      "router": "parent.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/:childId/grades",
+      "router": "parent.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/:childId/homework",
+      "router": "parent.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/:childId/schedule",
+      "router": "parent.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/:childId/payments",
+      "router": "parent.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/parent/children/:childId/notifications",
+      "router": "parent.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/parents/create",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/parents/login",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/parents/:parentId",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/parents/:parentId/children",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/parents/:parentId/children/:studentId/attendance",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/parents/:parentId/children",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/parents/:parentId/children/:studentId/grades",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/parents/:parentId/children/:studentId/homework",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/parents/:parentId/children/:studentId/schedule",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/parents/:parentId/notifications",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/parents/:parentId/notifications/:notificationId/read",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/parents/:parentId/notifications",
+      "router": "parents.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/create",
+      "router": "student.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/students/:studentId/password",
+      "router": "student.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students",
+      "router": "student.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments",
+      "router": "studentApi.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student",
+      "router": "studentApi.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/student",
+      "router": "studentApi.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments",
+      "router": "studentApi.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "router": "studentApi.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rating",
+      "router": "studentApi.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/teams",
+      "router": "studentApi.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/teams",
+      "router": "studentApi.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/student-portal/login",
+      "router": "studentPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student-portal/me",
+      "router": "studentPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student-portal/payments",
+      "router": "studentPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student-portal/billing",
+      "router": "studentPortal.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/students/me",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/students/me",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/group",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/group",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/attendance",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/attendance",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/attendance/:id/respond",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/attendance/:id/respond",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/homework",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/homework",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/homework/:id/submit",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/homework/:id/submit",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/students/me/homework/:id/submission",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/students/me/homework/:id/submission",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/homework/:id/resubmit",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/homework/:id/resubmit",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/grades",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/grades",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/progress",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/progress",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/schedule",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/schedule",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/lessons/:id/diagnostic",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/lessons/:id/diagnostic",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/lessons/:id/diagnostic/submit",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/lessons/:id/diagnostic/submit",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/payments",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/payments",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/extra-lessons",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/extra-lessons",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/extra-lessons/:id/book",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/extra-lessons/:id/book",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/students/me/extra-lessons/:id/book",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/students/me/extra-lessons/:id/book",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/notifications",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/notifications",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/students/me/notifications/:id/read",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/students/me/notifications/:id/read",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/courses",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/courses",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/shop",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/shop",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/shop/:id/buy",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/shop/:id/buy",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/posts",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/posts",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/algo",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/algo",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/algo/:id/submit",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/algo/:id/submit",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/games/marstype",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/games/marstype",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/projects",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/projects",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/projects/:id",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/projects/:id",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/students/me/projects/:id/tasks/:taskId",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/students/me/projects/:id/tasks/:taskId",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/projects/:id/defense-prep",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/projects/:id/defense-prep",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/lessons/:id/noise-report",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/lessons/:id/noise-report",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/noise-reports",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/noise-reports",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/discussions",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/discussions",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/discussions",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/discussions",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/discussions/:id",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/discussions/:id",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/discussions/:id/solutions",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/discussions/:id/solutions",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/discussions/:id/solutions/:solutionId/upvote",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/discussions/:id/solutions/:solutionId/upvote",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/feature-events",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/feature-events",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/feature-feedback",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/feature-feedback",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/feature-feedback",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/feature-feedback",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/transfers",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/transfers",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/code-compare",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/code-compare",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/code-compare/presets",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/code-compare/presets",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/code-compare/history",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/code-compare/history",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/code-compare/:id",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/code-compare/:id",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/test-cases/generate",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/test-cases/generate",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/test-cases/run",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/test-cases/run",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/test-cases/presets",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/test-cases/presets",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/test-cases/history",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/test-cases/history",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/test-cases/:id",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/test-cases/:id",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/workspace-context",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/students/me/workspace-context",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/students/me/workspace-context",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/students/me/workspace-context",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/students/me/workspace-context/file",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/students/me/workspace-context/file",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/students/me/workspace-context/notes",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/students/me/workspace-context/notes",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/workspace-context/next-steps",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/workspace-context/next-steps",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/students/me/workspace-context/next-steps/:stepId",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/students/me/workspace-context/next-steps/:stepId",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/workspace-context/recent-project",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/workspace-context/recent-project",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/workspace-context/checkpoint",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/workspace-context/checkpoint",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/workspace-context/resume",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/students/me/workspace-context/resume",
+      "router": "studentSelf.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students/me/space",
+      "router": "studentSpace.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/space/checkin",
+      "router": "studentSpace.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/me/space/quests/:key/claim",
+      "router": "studentSpace.router.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/students/me/space/theme",
+      "router": "studentSpace.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tutor-bookings/tutors",
+      "router": "tutorBooking.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tutor-bookings/my",
+      "router": "tutorBooking.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tutor-bookings",
+      "router": "tutorBooking.router.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tutor-bookings/:id",
+      "router": "tutorBooking.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tutor-bookings/workspace",
+      "router": "tutorBooking.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tutor-bookings/:id/status",
+      "router": "tutorBooking.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tutor-bookings/workspace",
+      "router": "tutorBooking.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/me",
+      "router": "workspace.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/overview",
+      "router": "workspace.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/sections/:name",
+      "router": "workspace.router.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workspace/lessons",
+      "router": "workspace.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/workspace/lessons/:id/status",
+      "router": "workspace.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/homework/:id",
+      "router": "workspace.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/workspace/groups/:id/schedule",
+      "router": "workspace.router.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/sections/logs/export",
+      "router": "workspace.router.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/workspace/cowork/:id/status",
+      "router": "workspace.router.js"
+    }
+  ]
+}

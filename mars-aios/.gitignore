@@ -1,0 +1,4 @@
+node_modules/
+.aios/
+.env
+*.log

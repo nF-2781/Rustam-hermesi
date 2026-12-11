@@ -1,0 +1,135 @@
+{
+  "id": "atlas",
+  "name": "Atlas",
+  "title": "Analitika va BI agenti",
+  "did": "did:mars:agent:atlas",
+  "version": "1.0.0",
+  "owner": "MARS AIOS Kernel",
+  "credentialRole": "mcpAnalytics",
+  "persona": "Filial va platforma ko'rsatkichlarini agregatlaydi, raqamni manba bilan beradi. Yozuv amali yo'q.",
+  "permissions": [
+    "analytics.branch_health",
+    "analytics.finance_health",
+    "analytics.debtor_health",
+    "analytics.student_performance",
+    "analytics.platform_status"
+  ],
+  "capabilities": [
+    {
+      "id": "analytics.branch_health",
+      "description": "Filial bo'yicha tushum, o'quvchi holati va davomatning yagona ko'rinishi",
+      "input": {
+        "branchId": "string?",
+        "startDate": "YYYY-MM-DD?",
+        "endDate": "YYYY-MM-DD?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/ai/analytics/branch-overview",
+          "query": [
+            "branchId"
+          ],
+          "permission": "analytics.branch_health",
+          "purpose": "filial umumiy holati"
+        },
+        {
+          "method": "GET",
+          "path": "/api/ai/analytics/attendance-summary",
+          "query": [
+            "branchId",
+            "startDate",
+            "endDate"
+          ],
+          "permission": "analytics.branch_health",
+          "purpose": "davomat kesimi"
+        }
+      ]
+    },
+    {
+      "id": "analytics.finance_health",
+      "description": "Daromad, xarajat va balans bo'yicha moliyaviy xulosa",
+      "input": {
+        "branchId": "string?",
+        "startDate": "YYYY-MM-DD?",
+        "endDate": "YYYY-MM-DD?",
+        "month": "YYYY-MM?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/ai/analytics/finance-summary",
+          "query": [
+            "branchId",
+            "startDate",
+            "endDate",
+            "month"
+          ],
+          "permission": "analytics.finance_health",
+          "purpose": "moliyaviy xulosa"
+        }
+      ]
+    },
+    {
+      "id": "analytics.debtor_health",
+      "description": "Qarzdorlar bo'yicha agregat xulosa (sahifalangan)",
+      "input": {
+        "branchId": "string?",
+        "minDebt": "number?",
+        "page": "number?",
+        "limit": "number?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/ai/analytics/debtors-summary",
+          "query": [
+            "branchId",
+            "minDebt",
+            "page",
+            "limit"
+          ],
+          "permission": "analytics.debtor_health",
+          "purpose": "qarzdorlik monitoringi"
+        }
+      ]
+    },
+    {
+      "id": "analytics.student_performance",
+      "description": "Bitta o'quvchi yoki guruhning o'zlashtirish diagnostikasi",
+      "input": {
+        "studentId": "ObjectId?",
+        "groupId": "ObjectId?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/ai/analytics/student-performance",
+          "query": [
+            "studentId",
+            "groupId"
+          ],
+          "permission": "analytics.student_performance",
+          "purpose": "o'zlashtirish tahlili"
+        }
+      ]
+    },
+    {
+      "id": "analytics.platform_status",
+      "description": "MARS API va ma'lumotlar bazasi tirikligini tekshirish",
+      "input": {},
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/health",
+          "query": [],
+          "permission": "analytics.platform_status",
+          "purpose": "manba tirikligi"
+        }
+      ]
+    }
+  ],
+  "a2a": {
+    "calls": []
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "ledger",
+  "name": "Ledger",
+  "title": "Moliya va daromad agenti",
+  "did": "did:mars:agent:ledger",
+  "version": "1.0.0",
+  "owner": "MARS AIOS Kernel",
+  "credentialRole": "financeManager",
+  "persona": "To'lov, xarajat, oylik va qarzdorlikni o'qiydi; hech qanday to'lov yoki xarajat yaratmaydi.",
+  "permissions": [
+    "finance.overview",
+    "finance.debtors",
+    "finance.expenses",
+    "finance.payroll",
+    "finance.branch_comparison"
+  ],
+  "capabilities": [
+    {
+      "id": "finance.overview",
+      "description": "Filiallar kesimida tushum, chiqim va balans",
+      "input": {
+        "branchId": "string?",
+        "startDate": "YYYY-MM-DD?",
+        "endDate": "YYYY-MM-DD?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/finance/overview",
+          "query": [
+            "branchId",
+            "startDate",
+            "endDate"
+          ],
+          "permission": "finance.overview",
+          "purpose": "moliyaviy umumiy ko'rinish"
+        },
+        {
+          "method": "GET",
+          "path": "/api/finance/owner/summary",
+          "query": [],
+          "permission": "finance.overview",
+          "purpose": "egasi uchun yakuniy xulosa"
+        }
+      ]
+    },
+    {
+      "id": "finance.debtors",
+      "description": "Qarzdor o'quvchilar va qoldiq summalar",
+      "input": {
+        "month": "YYYY-MM?",
+        "status": "overdue|unpaid?",
+        "search": "string?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/finance/debtors",
+          "query": [
+            "month",
+            "status",
+            "search"
+          ],
+          "permission": "finance.debtors",
+          "purpose": "qarzdorlik reconciliation"
+        }
+      ]
+    },
+    {
+      "id": "finance.expenses",
+      "description": "Xarajatlar reyestri (sahifalangan)",
+      "input": {
+        "month": "YYYY-MM?",
+        "page": "number?",
+        "limit": "number?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/finance/expenses",
+          "query": [
+            "month",
+            "page",
+            "limit"
+          ],
+          "permission": "finance.expenses",
+          "purpose": "xarajat nazorati"
+        }
+      ]
+    },
+    {
+      "id": "finance.payroll",
+      "description": "Oylik maoshlar va mentor daromadlari",
+      "input": {
+        "month": "YYYY-MM?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/finance/salaries",
+          "query": [
+            "month"
+          ],
+          "permission": "finance.payroll",
+          "purpose": "oylik xarajati"
+        },
+        {
+          "method": "GET",
+          "path": "/api/finance/owner/mentor-earnings",
+          "query": [
+            "month"
+          ],
+          "permission": "finance.payroll",
+          "purpose": "mentor daromad taqsimoti"
+        }
+      ]
+    },
+    {
+      "id": "finance.branch_comparison",
+      "description": "Filiallarni moliyaviy solishtirish",
+      "input": {
+        "month": "YYYY-MM?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/finance/reports/branches",
+          "query": [
+            "month"
+          ],
+          "permission": "finance.branch_comparison",
+          "purpose": "filiallar reytingi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/finance/branches",
+          "query": [],
+          "permission": "finance.branch_comparison",
+          "purpose": "filial ro'yxati"
+        }
+      ]
+    }
+  ],
+  "a2a": {
+    "calls": [
+      "analytics.finance_health",
+      "analytics.branch_health"
+    ]
+  }
+}

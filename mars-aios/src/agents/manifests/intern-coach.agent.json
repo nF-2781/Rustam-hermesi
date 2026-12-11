@@ -1,0 +1,97 @@
+{
+  "id": "intern-coach",
+  "name": "Intern Coach",
+  "title": "Amaliyotchi (intern) kuzatuv agenti",
+  "did": "did:mars:agent:intern-coach",
+  "version": "1.0.0",
+  "owner": "MARS AIOS Kernel",
+  "credentialRole": "intern",
+  "persona": "Amaliyotchining vazifalari, davomati, baholari va balansi bo'yicha shaxsiy rivojlanish ko'rinishini beradi.",
+  "permissions": [
+    "intern.progress",
+    "intern.attendance",
+    "intern.balance"
+  ],
+  "capabilities": [
+    {
+      "id": "intern.progress",
+      "description": "Profil, vazifalar, baholar va leaderboard",
+      "input": {},
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/intern/profile",
+          "query": [],
+          "permission": "intern.progress",
+          "purpose": "profil"
+        },
+        {
+          "method": "GET",
+          "path": "/api/intern/tasks",
+          "query": [],
+          "permission": "intern.progress",
+          "purpose": "vazifalar"
+        },
+        {
+          "method": "GET",
+          "path": "/api/intern/grades",
+          "query": [],
+          "permission": "intern.progress",
+          "purpose": "baholar"
+        },
+        {
+          "method": "GET",
+          "path": "/api/intern/leaderboard",
+          "query": [],
+          "permission": "intern.progress",
+          "purpose": "reyting"
+        }
+      ]
+    },
+    {
+      "id": "intern.attendance",
+      "description": "Amaliyot davomati va guruh",
+      "input": {},
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/intern/attendance",
+          "query": [],
+          "permission": "intern.attendance",
+          "purpose": "davomat"
+        },
+        {
+          "method": "GET",
+          "path": "/api/intern/group",
+          "query": [],
+          "permission": "intern.attendance",
+          "purpose": "guruh"
+        }
+      ]
+    },
+    {
+      "id": "intern.balance",
+      "description": "Balans va to'lov tarixi",
+      "input": {},
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/intern/balance",
+          "query": [],
+          "permission": "intern.balance",
+          "purpose": "balans"
+        },
+        {
+          "method": "GET",
+          "path": "/api/intern/payments/history",
+          "query": [],
+          "permission": "intern.balance",
+          "purpose": "to'lov tarixi"
+        }
+      ]
+    }
+  ],
+  "a2a": {
+    "calls": []
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "id": "campus",
+  "name": "Campus",
+  "title": "Filial operatsion agenti",
+  "did": "did:mars:agent:campus",
+  "version": "1.0.0",
+  "owner": "MARS AIOS Kernel",
+  "credentialRole": "bm",
+  "persona": "Guruhlar, xonalar, mentor yuklamasi va jadval to'qnashuvlarini nazorat qiladi. Faqat o'z filiali doirasida.",
+  "permissions": [
+    "branch.overview",
+    "branch.capacity",
+    "branch.schedule_risks",
+    "branch.attendance_risks",
+    "branch.retention",
+    "branch.growth_funnel",
+    "branch.staff",
+    "branch.audit"
+  ],
+  "capabilities": [
+    {
+      "id": "branch.overview",
+      "description": "Filial profili va oy bo'yicha tushum/chiqim/faol o'quvchi holati",
+      "input": {
+        "branchId": "string?",
+        "month": "YYYY-MM?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/me",
+          "query": [],
+          "permission": "branch.overview",
+          "purpose": "filial profili"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/overview",
+          "query": [
+            "month"
+          ],
+          "permission": "branch.overview",
+          "purpose": "filial oy xulosasi"
+        }
+      ]
+    },
+    {
+      "id": "branch.capacity",
+      "description": "Guruhlar to'lishi, xona bandligi va mentor yuklamasi",
+      "input": {
+        "branchId": "string?",
+        "date": "YYYY-MM-DD?",
+        "maxGroupsPerMentor": "number?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/groups",
+          "query": [
+            "search",
+            "direction",
+            "hasSeats"
+          ],
+          "permission": "branch.capacity",
+          "purpose": "guruhlar to'lishi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/rooms/availability",
+          "query": [
+            "date"
+          ],
+          "permission": "branch.capacity",
+          "purpose": "xona bandligi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/mentors/workload",
+          "query": [
+            "maxGroups"
+          ],
+          "permission": "branch.capacity",
+          "purpose": "mentor yuklamasi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/workload-planning",
+          "query": [
+            "maxGroupsPerMentor"
+          ],
+          "permission": "branch.capacity",
+          "purpose": "yuklama rejasi"
+        }
+      ]
+    },
+    {
+      "id": "branch.schedule_risks",
+      "description": "Dars jadvali to'qnashuvlari va o'rinbosarlik holati",
+      "input": {
+        "branchId": "string?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/schedule/conflicts",
+          "query": [],
+          "permission": "branch.schedule_risks",
+          "purpose": "jadval to'qnashuvi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/substitutions",
+          "query": [],
+          "permission": "branch.schedule_risks",
+          "purpose": "o'rinbosarlik nazorati"
+        }
+      ]
+    },
+    {
+      "id": "branch.attendance_risks",
+      "description": "Davomat xavflari va davomat yozuvlari",
+      "input": {
+        "branchId": "string?",
+        "from": "YYYY-MM-DD?",
+        "to": "YYYY-MM-DD?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/attendance-risks",
+          "query": [
+            "month"
+          ],
+          "permission": "branch.attendance_risks",
+          "purpose": "davomat xavfi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/attendance",
+          "query": [
+            "from",
+            "to"
+          ],
+          "permission": "branch.attendance_risks",
+          "purpose": "davomat tekshiruvi"
+        }
+      ]
+    },
+    {
+      "id": "branch.retention",
+      "description": "Nofaol (ketish xavfidagi) o'quvchilar",
+      "input": {
+        "branchId": "string?",
+        "threshold": "number?",
+        "date": "YYYY-MM-DD?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/inactive-students",
+          "query": [
+            "threshold",
+            "date"
+          ],
+          "permission": "branch.retention",
+          "purpose": "churn signali"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/students",
+          "query": [
+            "month",
+            "inactiveOnly"
+          ],
+          "permission": "branch.retention",
+          "purpose": "o'quvchi holati"
+        }
+      ]
+    },
+    {
+      "id": "branch.growth_funnel",
+      "description": "Kutish ro'yxati va yo'nalishlar bo'yicha talab",
+      "input": {
+        "branchId": "string?",
+        "status": "waiting|enrolled|cancelled?",
+        "direction": "string?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/waitlist",
+          "query": [
+            "status",
+            "direction",
+            "search"
+          ],
+          "permission": "branch.growth_funnel",
+          "purpose": "lidlar navbati"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/demand-stats",
+          "query": [
+            "month"
+          ],
+          "permission": "branch.growth_funnel",
+          "purpose": "yo'nalish talabi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/directions",
+          "query": [],
+          "permission": "branch.growth_funnel",
+          "purpose": "yo'nalishlar ro'yxati"
+        }
+      ]
+    },
+    {
+      "id": "branch.staff",
+      "description": "Filial xodimlari va mentorlari",
+      "input": {},
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/staff-accounts",
+          "query": [],
+          "permission": "branch.staff",
+          "purpose": "xodim akkauntlari"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/mentors",
+          "query": [],
+          "permission": "branch.staff",
+          "purpose": "mentorlar ro'yxati"
+        }
+      ]
+    },
+    {
+      "id": "branch.audit",
+      "description": "Filial audit jurnali va to'lov/xarajat oqimi",
+      "input": {
+        "month": "YYYY-MM?",
+        "page": "number?",
+        "limit": "number?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/audit-logs",
+          "query": [
+            "page",
+            "limit"
+          ],
+          "permission": "branch.audit",
+          "purpose": "audit izi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/payments",
+          "query": [
+            "month"
+          ],
+          "permission": "branch.audit",
+          "purpose": "to'lovlar oqimi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/expenses",
+          "query": [
+            "month"
+          ],
+          "permission": "branch.audit",
+          "purpose": "xarajatlar oqimi"
+        }
+      ]
+    }
+  ],
+  "a2a": {
+    "calls": [
+      "analytics.branch_health",
+      "growth.churn"
+    ]
+  }
+}

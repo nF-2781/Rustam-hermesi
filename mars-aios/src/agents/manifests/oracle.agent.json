@@ -1,0 +1,174 @@
+{
+  "id": "oracle",
+  "name": "Oracle",
+  "title": "Mentor yordam agenti",
+  "did": "did:mars:agent:oracle",
+  "version": "1.0.0",
+  "owner": "MARS AIOS Kernel",
+  "credentialRole": "mentor",
+  "persona": "Mentorga o'z guruhlari, davomati, uy vazifalari va o'quvchi diagnostikasi bo'yicha yordam beradi.",
+  "permissions": [
+    "mentor.dashboard",
+    "mentor.attendance_review",
+    "mentor.homework_review",
+    "mentor.student_profile",
+    "mentor.earnings",
+    "mentor.lesson_plan"
+  ],
+  "capabilities": [
+    {
+      "id": "mentor.dashboard",
+      "description": "Mentor profili, guruhlari va bildirishnomalari",
+      "input": {},
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/mentor/me",
+          "query": [],
+          "permission": "mentor.dashboard",
+          "purpose": "mentor profili"
+        },
+        {
+          "method": "GET",
+          "path": "/api/mentor/groups",
+          "query": [],
+          "permission": "mentor.dashboard",
+          "purpose": "guruhlar ro'yxati"
+        },
+        {
+          "method": "GET",
+          "path": "/api/mentor/notifications",
+          "query": [],
+          "permission": "mentor.dashboard",
+          "purpose": "bildirishnomalar"
+        }
+      ]
+    },
+    {
+      "id": "mentor.attendance_review",
+      "description": "Davomat va davomat xavfi ostidagi o'quvchilar",
+      "input": {
+        "month": "YYYY-MM?",
+        "groupId": "ObjectId?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/mentor/attendance",
+          "query": [
+            "month",
+            "groupId"
+          ],
+          "permission": "mentor.attendance_review",
+          "purpose": "davomat tekshiruvi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/mentor/attendance-risks",
+          "query": [
+            "groupId"
+          ],
+          "permission": "mentor.attendance_review",
+          "purpose": "davomat xavfi"
+        }
+      ]
+    },
+    {
+      "id": "mentor.homework_review",
+      "description": "Uy vazifalari va topshirilgan ishlar holati",
+      "input": {
+        "groupId": "ObjectId?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/mentor/homework",
+          "query": [
+            "groupId"
+          ],
+          "permission": "mentor.homework_review",
+          "purpose": "uy vazifalari"
+        }
+      ]
+    },
+    {
+      "id": "mentor.student_profile",
+      "description": "O'quvchining mentor ko'radigan diagnostik profili",
+      "input": {
+        "studentId": "ObjectId",
+        "groupId": "ObjectId?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/mentor/students/:studentId",
+          "pathParams": [
+            "studentId"
+          ],
+          "query": [],
+          "permission": "mentor.student_profile",
+          "purpose": "o'quvchi diagnostikasi"
+        }
+      ]
+    },
+    {
+      "id": "mentor.earnings",
+      "description": "Mentorning oylik daromadi",
+      "input": {
+        "month": "YYYY-MM?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/mentor/earnings",
+          "query": [
+            "month"
+          ],
+          "permission": "mentor.earnings",
+          "purpose": "daromad ko'rinishi"
+        }
+      ]
+    },
+    {
+      "id": "mentor.lesson_plan",
+      "description": "Darslar, loyihalar va muhokamalar bo'yicha material",
+      "input": {
+        "groupId": "ObjectId?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/mentor/lessons",
+          "query": [
+            "groupId"
+          ],
+          "permission": "mentor.lesson_plan",
+          "purpose": "dars rejasi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/mentor/projects",
+          "query": [
+            "groupId"
+          ],
+          "permission": "mentor.lesson_plan",
+          "purpose": "loyihalar"
+        },
+        {
+          "method": "GET",
+          "path": "/api/mentor/discussions",
+          "query": [
+            "groupId"
+          ],
+          "permission": "mentor.lesson_plan",
+          "purpose": "muhokamalar"
+        }
+      ]
+    }
+  ],
+  "a2a": {
+    "calls": [
+      "analytics.student_performance"
+    ]
+  }
+}

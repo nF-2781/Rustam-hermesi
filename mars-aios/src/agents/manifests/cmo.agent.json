@@ -1,0 +1,158 @@
+{
+  "id": "cmo",
+  "name": "CMO",
+  "title": "Marketing va lid oqimi agenti",
+  "did": "did:mars:agent:cmo",
+  "version": "1.0.0",
+  "owner": "MARS AIOS Kernel",
+  "credentialRole": "bm",
+  "persona": "Filialning kuzatiladigan marketing signallarini — kutish ro'yxati, yo'nalish talabi, voronka va nofaollik — birlashtiradi. Reklama byudjeti, kanal atributsiyasi, CAC, LTV va NPS ma'lumoti API'da yo'q: ularni hisoblamaydi va taxmin qilmaydi. Har bir raqam yonida endpoint, davr va qamrov beriladi; lidlar bo'yicha faqat agregat ko'rsatkichlar ishlatiladi, ism va telefon hisobotga chiqmaydi.",
+  "permissions": [
+    "growth.lead_funnel",
+    "growth.demand",
+    "growth.conversion_context",
+    "growth.churn",
+    "branch.attendance_risks"
+  ],
+  "capabilities": [
+    {
+      "id": "cmo.lead_intake",
+      "description": "Kutish ro'yxati (lidlar) va ro'yxatga olingan o'quvchi bazasining oylik oqimi",
+      "input": {
+        "branchId": "string?",
+        "month": "YYYY-MM?",
+        "direction": "string?",
+        "status": "waiting|enrolled|cancelled?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/waitlist",
+          "query": [
+            "status",
+            "direction"
+          ],
+          "permission": "growth.lead_funnel",
+          "purpose": "lidlar navbati holati kesimida"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/students",
+          "query": [
+            "month",
+            "direction"
+          ],
+          "permission": "growth.lead_funnel",
+          "purpose": "ro'yxatga olingan o'quvchi bazasi"
+        }
+      ]
+    },
+    {
+      "id": "cmo.demand_fit",
+      "description": "Yo'nalishlar bo'yicha talab, guruhlar sig'imi va mavjud yo'nalishlar ro'yxati (kontent rejasi uchun)",
+      "input": {
+        "branchId": "string?",
+        "direction": "string?",
+        "hasSeats": "boolean?",
+        "threshold": "number?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/demand-stats",
+          "query": [
+            "threshold"
+          ],
+          "permission": "growth.demand",
+          "purpose": "yo'nalish bo'yicha talab statistikasi"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/groups",
+          "query": [
+            "direction",
+            "hasSeats"
+          ],
+          "permission": "growth.demand",
+          "purpose": "guruhlar to'lishi va bo'sh o'rinlar"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/directions",
+          "query": [],
+          "permission": "growth.demand",
+          "purpose": "mavjud yo'nalishlar ro'yxati"
+        }
+      ]
+    },
+    {
+      "id": "cmo.funnel_revenue",
+      "description": "Voronka konteksti: oylik tushum, faol o'quvchilar va to'langan to'lovlar (reklama xarajati manbasi APIda yo'q, shuning uchun CAC hisoblanmaydi)",
+      "input": {
+        "branchId": "string?",
+        "month": "YYYY-MM?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/overview",
+          "query": [
+            "month"
+          ],
+          "permission": "growth.conversion_context",
+          "purpose": "oylik tushum va faollik konteksti"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/payments",
+          "query": [
+            "month"
+          ],
+          "permission": "growth.conversion_context",
+          "purpose": "to'langan to'lovlar oqimi"
+        }
+      ]
+    },
+    {
+      "id": "cmo.audience_risk",
+      "description": "Norozi bo'lish va ketish xavfi signallari: nofaol o'quvchilar hamda davomat xavfi (NPS so'rovnomasi manbasi bu agentda yo'q)",
+      "input": {
+        "branchId": "string?",
+        "threshold": "number?",
+        "date": "YYYY-MM-DD?",
+        "page": "number?",
+        "limit": "number?",
+        "status": "string?"
+      },
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/branch/inactive-students",
+          "query": [
+            "threshold",
+            "date"
+          ],
+          "permission": "growth.churn",
+          "purpose": "nofaollik chegarasidan oshgan o'quvchilar"
+        },
+        {
+          "method": "GET",
+          "path": "/api/branch/attendance-risks",
+          "query": [
+            "page",
+            "limit",
+            "status"
+          ],
+          "permission": "branch.attendance_risks",
+          "purpose": "davomat xavfi ro'yxati"
+        }
+      ]
+    }
+  ],
+  "a2a": {
+    "calls": [
+      "analytics.branch_health",
+      "branch.capacity"
+    ]
+  }
+}
