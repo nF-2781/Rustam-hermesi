@@ -1,0 +1,19 @@
+backend: http://127.0.0.1:7000
+
+[1] login(role=financeManager)
+Muvaffaqiyatli kirildi! Token xotiraga saqlandi. Foydalanuvchi: {"avatar": "", "salary": 0, "workTimeStart": "09:00", "workTimeEnd": "18:00", "_id": "6b1c107bdcad40da878a2bec", "firstname": "Smoke", "lastname": "Cfo", "phone": "998 99 *** ** 77", "isActive": true, "gender": "male", "age": 20, "createdAt": "2026-12-11T15:02:19.229Z", "updatedAt": "2026-12-11T15:02:19.229Z"}
+
+[2] auth_me() -> GET /api/auth/me
+{"success": true, "role": "financeManager", "user": {"avatar": "", "salary": 0, "workTimeStart": "09:00", "workTimeEnd": "18:00", "_id": "6b1c107bdcad40da878a2bec", "firstname": "Smoke", "lastname": "Cfo", "phone": "998 99 *** ** 77", "isActive": true, "gender": "male", "age": 20, "createdAt": "2026-12-11T15:02:19.229Z", "updatedAt": "2026-12-11T15:02:19.229Z"}}
+
+[3] salary_create(salary, 6 000 000, paid) -> POST /api/finance/salaries
+Rad etildi: MARS_APPROVAL_TOKEN o'rnatilmagan. Yozuv amallari bloklangan (HITL).
+
+[4] salary_create(penalty, 200 000, pending) -> POST /api/finance/salaries
+Rad etildi: MARS_APPROVAL_TOKEN o'rnatilmagan. Yozuv amallari bloklangan (HITL).
+
+[5] payroll_month_summary('2026-12') -> GET /api/finance/salaries
+{"month": "2026-12", "branch": "barchasi", "records": 2, "by_type": {"salary": {"count": 1, "total": 6000000}, "bonus": {"count": 0, "total": 0}, "penalty": {"count": 1, "total": 200000}, "advance": {"count": 0, "total": 0}}, "by_status": {"paid": {"count": 1, "total": 6000000}, "pending": {"count": 1, "total": 200000}, "rejected": {"count": 0, "total": 0}}, "by_role": {"mentor": {"count": 2, "total": 6200000}}, "fund": {"earnings": 6000000, "penalties": 200000, "net_fund": 5800000, "paid": 6000000, "pending": 200000, "left_to_pay": 200000}, "currency": "UZS", "note": "rejected holatidagi yozuvlar fondga qo'shilmaydi."}
+
+[6] payroll_check('2026-12') -> GET /api/finance/salaries
+{"month": "2026-12", "branch": "barchasi", "checked": 2, "clean": false, "issues": [{"id": "6b1c11081e39ff962c09538a", "employee": "Smoke Mentor", "type": "penalty", "status": "pending", "amount": 200000, "month": "2026-12", "problems": ["Filial ko'rsatilmagan.", "To'lov hali tasdiqlanmagan (pending)."]}, {"id": "6b1c11081e39ff962c095388", "employee": "Smoke Mentor", "type": "salary", "status": "paid", "amount": 6000000, "month": "2026-12", "problems": ["Filial ko'rsatilmagan."]}], "note": "Har bir yozuvni tuzatish yoki holatini payroll_set_status bilan o'zgartirish kerak."}
