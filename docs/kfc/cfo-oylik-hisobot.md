@@ -1,50 +1,51 @@
 # CFO Oylik Moliya Hisoboti
 
 **Hisobot davri:** 2026-yil dekabr  
-**Ma'lumot olingan sana-vaqt:** 2026-12-11, 14:25 UTC  
+**Ma'lumot olingan sana-vaqt:** 2026-12-11, 14:25 UTC (endpointlar 2026-12-11 da qayta tekshirildi)  
 **Mas'ul:** Islom Muhsimov (CFO)  
-**Hisobot versiyasi:** v1.0
+**Hisobot versiyasi:** v1.1
 
 ---
 
 ## 5 ta asosiy ko'rsatkich
 
-1. **Jami tushum:** Ma'lumot topilmadi (autentifikatsiya talab qilinadi)
-2. **Qarzdorlar soni:** Ma'lumot topilmadi (autentifikatsiya talab qilinadi)
-3. **Jami qarz summasi:** Ma'lumot topilmadi (autentifikatsiya talab qilinadi)
-4. **Faol o'quvchilar:** Ma'lumot topilmadi (autentifikatsiya talab qilinadi)
-5. **O'qituvchilar oylik fondi:** Ma'lumot topilmadi (autentifikatsiya talab qilinadi)
+1. **Jami tushum:** Ma'lumot topilmadi — manba `GET /api/finance/payments`, javob `401 Unauthorized` (JWT token kerak).
+2. **Qarzdorlar soni:** Ma'lumot topilmadi — manba `GET /api/finance/debtors`, javob `401 Unauthorized` (JWT token kerak).
+3. **Jami qarz summasi:** Ma'lumot topilmadi — manba `GET /api/finance/debtors`, javob `401 Unauthorized` (JWT token kerak).
+4. **Faol o'quvchilar:** Ma'lumot topilmadi — manba `GET /api/finance/overview`, javob `401 Unauthorized` (JWT token kerak).
+5. **O'qituvchilar oylik fondi:** Ma'lumot topilmadi — manba `GET /api/finance/salaries`, javob `401 Unauthorized` (JWT token kerak).
 
 ---
 
 ## Batafsil jadval
 
-| Ko'rsatkich | Qiymat | Manba endpoint | Izoh |
-|-------------|--------|----------------|------|
-| Jami tushum | — | `GET /api/payments` | 401 Unauthorized — token talab qilinadi |
-| To'lovlar soni | — | `GET /api/payments` | 401 Unauthorized — token talab qilinadi |
-| Qarzdorlar soni | — | `GET /api/debts` | 404 Not Found — endpoint mavjud emas yoki path noto'g'ri |
-| Jami qarz summasi | — | `GET /api/debts` | 404 Not Found — endpoint mavjud emas yoki path noto'g'ri |
-| Faol o'quvchilar | — | `GET /api/students` | 404 Not Found — endpoint mavjud emas yoki path noto'g'ri |
-| Nofaol o'quvchilar | — | `GET /api/students` | 404 Not Found — endpoint mavjud emas yoki path noto'g'ri |
-| Mentorlar soni | — | `GET /api/mentors` | 404 Not Found — endpoint mavjud emas yoki path noto'g'ri |
-| Oylik maosh fondi | — | `GET /api/mentors` | 404 Not Found — endpoint mavjud emas yoki path noto'g'ri |
+| Ko'rsatkich | Qiymat | Manba endpoint | HTTP | Izoh |
+|-------------|--------|----------------|------|------|
+| Jami tushum | — | `GET /api/finance/payments` | 401 | JWT token kerak |
+| To'lovlar soni | — | `GET /api/finance/payments` | 401 | JWT token kerak |
+| Qarzdorlar soni | — | `GET /api/finance/debtors` | 401 | JWT token kerak |
+| Jami qarz summasi | — | `GET /api/finance/debtors` | 401 | JWT token kerak |
+| Faol o'quvchilar | — | `GET /api/finance/overview` | 401 | JWT token kerak |
+| Nofaol o'quvchilar | — | `GET /api/finance/overview` | 401 | JWT token kerak |
+| Mentorlar soni | — | `GET /api/finance/salaries` | 401 | JWT token kerak |
+| Oylik maosh fondi | — | `GET /api/finance/salaries` | 401 | JWT token kerak |
+| Filiallar kesimi | — | `GET /api/finance/reports/branches` | 401 | JWT token kerak |
 
 ---
 
 ## Xulosa
 
 ### 1. API himoya holati
-Production backend (`https://mars-backend-six.vercel.app`) barcha moliyaviy endpointlar uchun JWT autentifikatsiya talab qiladi. Bu xavfsizlik nuqtai nazaridan to'g'ri yondashuv, lekin hisobot olish uchun tegishli token kerak.
+Production backend (`https://mars-backend-six.vercel.app`) barcha moliyaviy endpointlar uchun JWT autentifikatsiya talab qiladi. `/api/health` javobi `200`, moliya yo'llari javobi `401`. Bu xavfsizlik uchun to'g'ri, lekin hisobot uchun `financeManager` yoki `bugalter` roli tokeni kerak.
 
 ### 2. Endpoint strukturasi
-Sinangan endpointlar (`/api/payments`, `/api/debts`, `/api/students`, `/api/mentors`) 404 yoki 401 xatolarini qaytardi. API dokumentatsiyasida (`/api-docs/`) Swagger UI mavjud, lekin aniq endpoint ro'yxatini olish uchun ham autentifikatsiya kerak.
+Avvalgi versiyada ko'rsatilgan yo'llar (`/api/payments`, `/api/debts`, `/api/students`, `/api/mentors`) noto'g'ri edi va `404` qaytargan. Backend kodiga ko'ra to'g'ri yo'llar `/api/finance/*` prefiksida: `payments`, `debtors`, `salaries`, `overview`, `reports/branches`. Bu yo'llar mavjud va faqat token talab qiladi.
 
 ### 3. Keyingi qadamlar
-Real moliyaviy ma'lumotlarni olish uchun quyidagilar zarur:
-- **Backend komandasi (Mirobod, Jamol, SaidAbzal, Muffassa)** dan to'g'ri endpoint pathlari va API dokumentatsiyasi
-- CFO (Islom) yoki DevOps (Rustam) dan production JWT token
-- FastMCP server (`mars-mcp-server`) orqali `lms_login` va moliya toollaridan foydalanish
+Real raqamlarni olish uchun:
+- `POST /api/auth/finance-login` orqali `financeManager` yoki `bugalter` akkaunti bilan JWT token olish (productionda akkaunt kerak).
+- Token bilan yuqoridagi 5 endpointni chaqirish va jadvalni to'ldirish.
+- Raqamlar olingach, hisobotni v1.2 ga yangilash.
 
 ---
 
