@@ -28,13 +28,17 @@ CEO — mars-ceo  · Rustam (@rustam106)
 │   ├── student-progress-auditor
 │   └── product-analytics-analyst
 ├── HR — mars-hr  · Muhammadali (Chihuahua)
-│   ├── workforce-capacity-analyst
-│   ├── employee-onboarding-assistant
-│   └── mentor-quality-analyst
+│   ├── ai-recruiter
+│   ├── hr-specialist-employee-management
+│   ├── hr-specialist-performance-management
+│   ├── learning-development
+│   ├── hr-administrator
+│   ├── employee-relations
+│   └── compensation-benefits
 └── branch-audit-reviewer (CEO ning mustaqil auditori)
 ```
 
-Mashina o'qiydigan to'liq ro'yxat (7 rol + 12 sub-agent, tool'lar, egalar):
+Mashina o'qiydigan to'liq ro'yxat (7 rol + 16 sub-agent, tool'lar, egalar):
 [`agents/c-level/registry.json`](c-level/registry.json).
 
 ## Papkalar
@@ -62,7 +66,7 @@ maxfiylik, delegatsiya chegaralari). Har bir `agents.md` shu faylga tayanadi.
 | `04-cto/` | CTO | ✅ mazmun qabul (namuna — Rustam) + Saidabzal charteri |
 | `05-cmo/` | CMO | skelet — Muhammadrizo o'zi yozadi/tasdiqlaydi |
 | `06-cpo/` | CPO | skelet — Miraziz o'zi yozadi/tasdiqlaydi (Muhammadsolih chiqarilmoqda) |
-| `07-hr/` | HR | skelet — Muhammadali o'zi yozadi/tasdiqlaydi |
+| `07-hr/` | HR | to'ldirildi 12.12 — HR Manager + 7 sub-agent + `company/` bilim bazasi, egasi tasdig'i kutilmoqda |
 
 ## O'rnatish va ishga tushirish
 
