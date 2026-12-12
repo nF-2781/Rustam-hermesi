@@ -1,55 +1,57 @@
 # CFO Oylik Moliya Hisoboti
 
-**Hisobot davri:** 2026-yil dekabr  
-**Ma'lumot olingan sana-vaqt:** 2026-12-11, 14:25 UTC (endpointlar 2026-12-11 da qayta tekshirildi)  
+**Hisobot davri:** 2026-12 (API so'rovida shu davr ko'rsatilgan)  
+**Ma'lumot olingan sana:** 2026-12-12  
 **Mas'ul:** Islom Muhsimov (CFO)  
-**Hisobot versiyasi:** v1.1
+**Hisobot versiyasi:** v1.2  
+**Ma'lumot manbai:** `https://mars-backend-six.vercel.app` (mars-backend-six), login roli: `admin`
 
 ---
 
 ## 5 ta asosiy ko'rsatkich
 
-1. **Jami tushum:** Ma'lumot topilmadi — manba `GET /api/finance/payments`, javob `401 Unauthorized` (JWT token kerak).
-2. **Qarzdorlar soni:** Ma'lumot topilmadi — manba `GET /api/finance/debtors`, javob `401 Unauthorized` (JWT token kerak).
-3. **Jami qarz summasi:** Ma'lumot topilmadi — manba `GET /api/finance/debtors`, javob `401 Unauthorized` (JWT token kerak).
-4. **Faol o'quvchilar:** Ma'lumot topilmadi — manba `GET /api/finance/overview`, javob `401 Unauthorized` (JWT token kerak).
-5. **O'qituvchilar oylik fondi:** Ma'lumot topilmadi — manba `GET /api/finance/salaries`, javob `401 Unauthorized` (JWT token kerak).
+1. **Jami tushum:** 5 753 106 UZS (to'lovlar: 6) — manba `GET /api/finance/overview?period=2026-12` → `overview.totalIncome`.
+2. **Jami xarajat:** 49 101 150 UZS — manba `GET /api/finance/overview?period=2026-12` → `overview.totalExpense`.
+3. **Sof natija:** -43 348 044 UZS — manba `GET /api/finance/overview?period=2026-12` → `overview.netProfit`.
+4. **Qarzdorlar:** 9 ta, jami 9 000 000 UZS — manba `GET /api/finance/debtors?limit=1` → `totalDebtors, totalDebtSum`.
+5. **O'qituvchilar oylik fondi (to'langan):** 44 001 250 UZS, 14 yozuv — manba `GET /api/finance/salaries?limit=1&status=paid` → `totalAmount, total`.
 
 ---
 
-## Batafsil jadval
+## Jadval: filial kesimi
 
-| Ko'rsatkich | Qiymat | Manba endpoint | HTTP | Izoh |
-|-------------|--------|----------------|------|------|
-| Jami tushum | — | `GET /api/finance/payments` | 401 | JWT token kerak |
-| To'lovlar soni | — | `GET /api/finance/payments` | 401 | JWT token kerak |
-| Qarzdorlar soni | — | `GET /api/finance/debtors` | 401 | JWT token kerak |
-| Jami qarz summasi | — | `GET /api/finance/debtors` | 401 | JWT token kerak |
-| Faol o'quvchilar | — | `GET /api/finance/overview` | 401 | JWT token kerak |
-| Nofaol o'quvchilar | — | `GET /api/finance/overview` | 401 | JWT token kerak |
-| Mentorlar soni | — | `GET /api/finance/salaries` | 401 | JWT token kerak |
-| Oylik maosh fondi | — | `GET /api/finance/salaries` | 401 | JWT token kerak |
-| Filiallar kesimi | — | `GET /api/finance/reports/branches` | 401 | JWT token kerak |
+| Filial | Tushum | Xarajat | Foyda |
+|---|---|---|---|
+| Test Branch | 5 753 106 UZS | 5 100 000 UZS | 653 106 UZS |
+| Yunusobod | 0 UZS | 0 UZS | 0 UZS |
+| Chilonzor | 0 UZS | 0 UZS | 0 UZS |
+| yunisobod | 0 UZS | 0 UZS | 0 UZS |
+
+Manba: `GET /api/finance/reports/branches?period=2026-12` → `branches[].income, expense, profit`.
 
 ---
 
 ## Xulosa
 
-### 1. API himoya holati
-Production backend (`https://mars-backend-six.vercel.app`) barcha moliyaviy endpointlar uchun JWT autentifikatsiya talab qiladi. `/api/health` javobi `200`, moliya yo'llari javobi `401`. Bu xavfsizlik uchun to'g'ri, lekin hisobot uchun `financeManager` yoki `bugalter` roli tokeni kerak.
+### 1. Tushum va xarajat
+Tushum 5 753 106 UZS (6 to'lov), xarajat 49 101 150 UZS. Sof natija -43 348 044 UZS. Xarajat tushumdan katta.
+Manba trendi: 2026-10: tushum 3 550 000 UZS, xarajat 49 101 150 UZS; 2026-11: tushum 2 203 106 UZS, xarajat 0 UZS.
+Manba: `GET /api/finance/overview?period=2026-12`.
 
-### 2. Endpoint strukturasi
-Avvalgi versiyada ko'rsatilgan yo'llar (`/api/payments`, `/api/debts`, `/api/students`, `/api/mentors`) noto'g'ri edi va `404` qaytargan. Backend kodiga ko'ra to'g'ri yo'llar `/api/finance/*` prefiksida: `payments`, `debtors`, `salaries`, `overview`, `reports/branches`. Bu yo'llar mavjud va faqat token talab qiladi.
+### 2. Qarzdorlik
+Qarzdorlar soni 9, jami qarz 9 000 000 UZS. Manba: `GET /api/finance/debtors?limit=1`.
 
-### 3. Keyingi qadamlar
-Real raqamlarni olish uchun:
-- `POST /api/auth/finance-login` orqali `financeManager` yoki `bugalter` akkaunti bilan JWT token olish (productionda akkaunt kerak).
-- Token bilan yuqoridagi 5 endpointni chaqirish va jadvalni to'ldirish.
-- Raqamlar olingach, hisobotni v1.2 ga yangilash.
+### 3. Oylik fond
+O'qituvchilar oylik fondi (to'langan) 44 001 250 UZS, 14 yozuv. Manba: `GET /api/finance/salaries?limit=1&status=paid`.
+Eng katta tushum: Test Branch — 5 753 106 UZS, foyda 653 106 UZS.
 
 ---
 
-**Eslatma:** Bu hisobot faqat API infratuzilma holatini ko'rsatadi. Hech qanday taxminiy yoki to'qib chiqarilgan raqam ishlatilmagan — faqat real HTTP so'rovlarning natijalari aks ettirilgan.
+## Diqqat (ochiq eslatmalar)
 
-**Tayyorlagan:** mars-cfo agent (Claude Code)  
+- Raqamlar `Test Branch` va sinov yozuvlarini o'z ichiga oladi. Bu real o'quvchi/o'qituvchi ma'lumoti emas.
+- `period=2026-12` so'rovi yuborildi. Lekin javobdagi `monthlyTrend` da 2026-12 nol, summalar oldingi oylarga to'g'ri keladi. Demak davr filtri javobga ta'sir qilmagan bo'lishi mumkin. Summalar API qaytargan umumiy qiymat sifatida yozildi.
+- Raqam faqat API javobidan olinadi. Javob 200 bo'lmasa yoki maydon yo'q bo'lsa, shu yerda "Ma'lumot topilmadi" deb yoziladi. Taxminiy raqam ishlatilmaydi.
+
+**Tayyorlagan:** mars-cfo agent  
 **Rahbariyat uchun:** CEO Rustam (mars-ceo)
