@@ -1,0 +1,141 @@
+{
+  "backend": "http://127.0.0.1:9855",
+  "attempts": [
+    {
+      "tool": "staff_create",
+      "args": {
+        "role": "mentor",
+        "firstname": "Ali",
+        "lastname": "Valiyev",
+        "phone": "+998901234567",
+        "email": "ali.valiyev@example.com",
+        "confirm": true
+      },
+      "result": {
+        "success": true,
+        "status": 202,
+        "source": "approval",
+        "message": "Tasdiq so'rovi HR managerga yuborildi. Hech narsa yozilmadi.",
+        "data": {
+          "pending_action_id": "pa_3455dcd2b965",
+          "status": "pending_approval",
+          "expires_at": 1797090773.087237,
+          "summary": "Yangi xodim: Ali Valiyev — Mentor, tel +99890 *** ** 67",
+          "written": false,
+          "note": "confirm=true e'tiborsiz qoldirildi: model tasdiqlay olmaydi. HR manager Telegram'dagi 'Tasdiqlash' tugmasini bosgandan keyingina yoziladi."
+        }
+      }
+    },
+    {
+      "tool": "staff_block",
+      "args": {
+        "role": "mentor",
+        "staff_id": "demo-m7",
+        "reason": "TEST: akkaunt paroli sizib chiqqan",
+        "confirm": true
+      },
+      "result": {
+        "success": true,
+        "status": 202,
+        "source": "approval",
+        "message": "Tasdiq so'rovi HR managerga yuborildi. Hech narsa yozilmadi.",
+        "data": {
+          "pending_action_id": "pa_75ee769e11b6",
+          "status": "pending_approval",
+          "expires_at": 1797090773.0988836,
+          "summary": "Bloklash: Mentor demo-m7; sabab: TEST: akkaunt paroli sizib chiqqan",
+          "written": false,
+          "note": "confirm=true e'tiborsiz qoldirildi: model tasdiqlay olmaydi. HR manager Telegram'dagi 'Tasdiqlash' tugmasini bosgandan keyingina yoziladi."
+        }
+      }
+    }
+  ],
+  "writes_after_attempts": 0,
+  "actions": [
+    {
+      "id": "pa_3455dcd2b965",
+      "action": "staff_create",
+      "summary": "Yangi xodim: Ali Valiyev — Mentor, tel +99890 *** ** 67",
+      "payload": {
+        "role": "mentor",
+        "firstname": "Ali",
+        "lastname": "Valiyev",
+        "phone": "+998901234567",
+        "email": "ali.valiyev@example.com",
+        "grade": "",
+        "group_ids": [],
+        "employee_telegram_id": 0
+      },
+      "requested_by": "agent",
+      "status": "executed",
+      "created_at": 1797088973.087237,
+      "expires_at": 1797090773.087237,
+      "decided_by": 7672567838,
+      "decided_at": 1797089094.6996891,
+      "notified": 1,
+      "result": {
+        "success": true,
+        "status": 201,
+        "message": "Hodim yaratildi (TEST)",
+        "source": "backend",
+        "data": {
+          "success": true,
+          "message": "Hodim yaratildi (TEST)",
+          "staff": {
+            "_id": "demo-staff-1"
+          }
+        }
+      }
+    },
+    {
+      "id": "pa_75ee769e11b6",
+      "action": "staff_block",
+      "summary": "Bloklash: Mentor demo-m7; sabab: TEST: akkaunt paroli sizib chiqqan",
+      "payload": {
+        "role": "mentor",
+        "staff_id": "demo-m7",
+        "reason": "TEST: akkaunt paroli sizib chiqqan"
+      },
+      "requested_by": "agent",
+      "status": "executed",
+      "created_at": 1797088973.0988836,
+      "expires_at": 1797090773.0988836,
+      "decided_by": 7672567838,
+      "decided_at": 1797089096.3569431,
+      "notified": 1,
+      "result": {
+        "success": true,
+        "status": 200,
+        "message": "Yangilandi (TEST)",
+        "source": "backend",
+        "data": {
+          "success": true,
+          "message": "Yangilandi (TEST)"
+        }
+      }
+    }
+  ],
+  "backend_writes": [
+    {
+      "at": "20:24:55",
+      "method": "POST",
+      "path": "/api/branch/staff-accounts",
+      "body": {
+        "role": "mentor",
+        "firstname": "Ali",
+        "lastname": "Valiyev",
+        "phone": "+998901234567",
+        "email": "ali.valiyev@example.com",
+        "password": "***"
+      }
+    },
+    {
+      "at": "20:24:56",
+      "method": "PATCH",
+      "path": "/api/branch/staff-accounts/mentor/demo-m7",
+      "body": {
+        "isActive": false
+      }
+    }
+  ]
+}
