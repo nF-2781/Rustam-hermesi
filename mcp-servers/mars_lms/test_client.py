@@ -76,7 +76,8 @@ async def main() -> int:
             print(f"tools: {len(names)}")
             check(EXPECTED_AGENTS.issubset(names), "10 ta workflow-agent tool ro'yxatga olindi")
             check({"lms_login", "lms_context", "get_debts", "list_groups"} <= names, "yordamchi tool'lar mavjud")
-            check(len(names) == 44, "barcha 44 ta birlashtirilgan tool mavjud")
+            check(len(names) == 48, "barcha 48 ta birlashtirilgan tool mavjud (44 + 4 HR tasdiq)")
+            check({"staff_create", "staff_offboard", "staff_block", "pending_action_status"} <= names, "HR tasdiq tool'lari")
 
             if not live:
                 return 1 if failures else 0

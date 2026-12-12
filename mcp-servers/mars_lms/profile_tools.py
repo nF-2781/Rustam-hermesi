@@ -7,6 +7,7 @@ from scoped_client import DEFAULT_API_URL, LMSClient
 from scoped_settings import profile_settings
 import agent_workflows as workflow
 from coo_tools import register_coo_tools
+from approval_tools import register_approval_tools
 
 
 def result(payload):
@@ -23,6 +24,8 @@ def register_profile_tools(mcp):
     register_coo_tools(mcp, api, result)
     from hierarchy_tools import register_hierarchy_tools
     register_hierarchy_tools(mcp, result)
+    # HR-S: write tools only create pending actions; a human approves in Telegram.
+    register_approval_tools(mcp, result)
 
     @mcp.tool()
     async def branch_me():

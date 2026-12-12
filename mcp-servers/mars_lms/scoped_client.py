@@ -78,3 +78,16 @@ class LMSClient:
             if not self.token:
                 return self.error(401, "Login required. Call login(phone, password, role) first.")
             return await self._request("GET", path, params=query)
+
+    async def _write(self, method: str, path: str, body: dict[str, Any] | None) -> dict[str, Any]:
+        # Writes are called only by approval.execute_approved(), after a human approval.
+        async with self._lock:
+            if not self.token:
+                return self.error(401, "Login required. Call login(phone, password, role) first.")
+            return await self._request(method, path, json=body or {})
+
+    async def post(self, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
+        return await self._write("POST", path, body)
+
+    async def patch(self, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
+        return await self._write("PATCH", path, body)
