@@ -16,6 +16,10 @@ mcp_servers:
     env:
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: '1'
+      MARS_API_URL: http://127.0.0.1:7000
+      MARS_PHONE: '998950000001'
+      MARS_PASSWORD: 'Test12345'
+      MARS_ROLE: admin
     tools:
       include:
       - lms_login
@@ -24,6 +28,11 @@ mcp_servers:
       - get_room_plan
       - list_groups
       - login
+      - staff_list
+      - staff_detail
+      - staff_validate
+      - staff_create
+      - positions_list
       - mentors
       - curriculum
       - c_level_delegation_plan
