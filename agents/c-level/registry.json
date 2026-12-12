@@ -149,7 +149,14 @@
         "curriculum",
         "attendance",
         "homework",
-        "c_level_delegation_plan"
+        "c_level_delegation_plan",
+        "hr_vacancy_request",
+        "hr_vacancy_validate",
+        "hr_vacancy_approve",
+        "hr_vacancy_get",
+        "hr_vacancy_list",
+        "hr_vacancy_report",
+        "hr_recruitment_run"
       ],
       "children": [
         "ai-recruiter",
@@ -265,7 +272,11 @@
       "tools": [
         "lms_login",
         "lms_context",
-        "list_groups"
+        "list_groups",
+        "hr_vacancy_get",
+        "hr_vacancy_list",
+        "hr_recruiter_announcements",
+        "hr_telegram_publish"
       ],
       "standalone": true,
       "mission": "Prepare vacancies and announcements, screen candidates with approved criteria and hand a candidate card to the HR Manager; no hiring decision."

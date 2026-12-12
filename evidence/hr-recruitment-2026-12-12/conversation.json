@@ -1,0 +1,214 @@
+{
+  "generated_at": "2026-12-12T15:10:29+00:00",
+  "test_mode": true,
+  "request": "Chilonzorga 2 ta mentor kerak.",
+  "requester": {
+    "agent_id": "branch-manager-chilonzor",
+    "role": "branch_manager",
+    "branch_id": "B-TEST-CHILONZOR"
+  },
+  "real_telegram": {
+    "configured": false,
+    "missing": [
+      "MARS_TG_BOT_TOKEN",
+      "MARS_TG_TEST_CHAT_ID"
+    ],
+    "transport": "http",
+    "code": "CONFIG_MISSING",
+    "message": "Telegram konfiguratsiyasi yo'q: MARS_TG_BOT_TOKEN, MARS_TG_TEST_CHAT_ID",
+    "published": false,
+    "publication": null
+  },
+  "mock_telegram": {
+    "code": "PUBLISHED",
+    "published": true,
+    "publication": {
+      "publication_id": "PUB-VAC-TEST-20261212-0001-1",
+      "vacancy_id": "VAC-TEST-20261212-0001",
+      "chat_id": "-1001234567890",
+      "chat_title": "MARS HR TEST group (mock)",
+      "message_id": 901,
+      "published_at": "2026-12-12T15:10:29+00:00",
+      "status": "PUBLISHED",
+      "transport": "mock",
+      "real_publication": false,
+      "dedupe_key": "VAC-TEST-20261212-0001|-1001234567890|1",
+      "languages": [
+        "uz",
+        "ru"
+      ],
+      "version": 1,
+      "characters": 839
+    },
+    "duplicate_attempt": "DUPLICATE_PUBLICATION"
+  },
+  "vacancy": {
+    "vacancy_id": "VAC-TEST-20261212-0001",
+    "position": {
+      "role_id": "mentor",
+      "title": "Mentor",
+      "title_ru": "Ментор",
+      "department": "oquv",
+      "synthetic": false
+    },
+    "branch": {
+      "branch_id": "B-TEST-CHILONZOR",
+      "name": "Chilonzor",
+      "name_ru": "Чилонзор",
+      "status": "test",
+      "synthetic": true
+    },
+    "required_count": 2,
+    "requirements": [
+      {
+        "uz": "O'zbek tilini erkin bilish",
+        "ru": "Свободное владение узбекским языком"
+      },
+      {
+        "uz": "O'quv markazida kamida 1 yil ish tajribasi",
+        "ru": "Опыт работы в учебном центре не менее 1 года"
+      },
+      {
+        "uz": "Dars jadvaliga moslashuvchanlik",
+        "ru": "Гибкость по учебному графику"
+      }
+    ],
+    "salary_range": null,
+    "employment_type": "full_time",
+    "experience_requirements": null,
+    "experience_source": null,
+    "conditions": [],
+    "contact": null,
+    "status": "PUBLISHED",
+    "created_date": "2026-12-12",
+    "requested_by": "branch-manager-chilonzor",
+    "requested_by_branch": "B-TEST-CHILONZOR",
+    "created_by": "mars-hr",
+    "test_mode": true,
+    "approved_by": "mars-hr",
+    "approved_at": "2026-12-12",
+    "announcements": {
+      "uz": {
+        "language": "uz",
+        "text": "📢 VAKANSIYA — Mentor\nFilial: Chilonzor (test filiali)\nKerakli xodimlar soni: 2\n\nTalablar:\n• O'zbek tilini erkin bilish\n• O'quv markazida kamida 1 yil ish tajribasi\n• Dars jadvaliga moslashuvchanlik\n\nIsh turi: To'liq kun\n\nAriza yuborish tartibi:\n• Ariza HR bo'limi orqali qabul qilinadi. Aloqa ma'lumoti tasdiqlangach qo'shiladi.\n\nTEST REJIMI — faqat sinov ma'lumoti. Bu e'lon haqiqiy vakansiya emas."
+      },
+      "ru": {
+        "language": "ru",
+        "text": "📢 ВАКАНСИЯ — Ментор\nФилиал: Чилонзор (тестовый филиал)\nТребуется сотрудников: 2\n\nТребования:\n• Свободное владение узбекским языком\n• Опыт работы в учебном центре не менее 1 года\n• Гибкость по учебному графику\n\nТип занятости: полная занятость\n\nПорядок подачи заявки:\n• Заявки принимает отдел кадров. Контакт будет добавлен после подтверждения.\n\nТЕСТОВЫЙ РЕЖИМ — только тестовые данные. Это объявление не является реальной вакансией."
+      },
+      "fact_check": {
+        "consistent": true,
+        "count": 2,
+        "salary_included": false,
+        "contact_included": false,
+        "checks": [
+          "count",
+          "position",
+          "branch",
+          "salary",
+          "no_phone",
+          "no_discrimination"
+        ]
+      },
+      "version": 1,
+      "prepared_by": "ai-recruiter",
+      "prepared_at": "2026-12-12"
+    },
+    "publications": [
+      {
+        "publication_id": "PUB-VAC-TEST-20261212-0001-1",
+        "vacancy_id": "VAC-TEST-20261212-0001",
+        "chat_id": "-1001234567890",
+        "chat_title": "MARS HR TEST group (mock)",
+        "message_id": 901,
+        "published_at": "2026-12-12T15:10:29+00:00",
+        "status": "PUBLISHED",
+        "transport": "mock",
+        "real_publication": false,
+        "dedupe_key": "VAC-TEST-20261212-0001|-1001234567890|1",
+        "languages": [
+          "uz",
+          "ru"
+        ],
+        "version": 1,
+        "characters": 839
+      }
+    ],
+    "history": [
+      {
+        "status": "DRAFT",
+        "actor": "mars-hr",
+        "at": "2026-12-12",
+        "note": "So'rov: Chilonzorga 2 ta mentor kerak."
+      },
+      {
+        "status": "PENDING_APPROVAL",
+        "actor": "mars-hr",
+        "at": "2026-12-12",
+        "note": "Validatsiya o'tdi"
+      },
+      {
+        "status": "APPROVED",
+        "actor": "mars-hr",
+        "at": "2026-12-12",
+        "note": "HR Manager tasdig'i"
+      },
+      {
+        "status": "ANNOUNCEMENT_READY",
+        "actor": "ai-recruiter",
+        "at": "2026-12-12",
+        "note": "uz + ru e'lon tayyor"
+      },
+      {
+        "status": "PUBLISHED",
+        "actor": "ai-recruiter",
+        "at": "2026-12-12",
+        "note": "message_id=901 (mock)"
+      }
+    ]
+  },
+  "dialogue": [
+    {
+      "role": "branch_manager",
+      "name": "Chilonzor filial manageri",
+      "at": "2026-12-12T15:10:28+00:00",
+      "text": "Chilonzorga 2 ta mentor kerak."
+    },
+    {
+      "role": "hr_manager",
+      "name": "HR Manager (mars-hr)",
+      "at": "2026-12-12T15:10:28+00:00",
+      "text": "So'rovni tushundim: Mentor, Chilonzor filiali, 2 xodim. Talablar berilmagan — ularni o'zim to'qimayman.\nAniqlashtirish kerak: Talablar ro'yxati bo'sh bo'lmasligi kerak."
+    },
+    {
+      "role": "branch_manager",
+      "name": "Chilonzor filial manageri",
+      "at": "2026-12-12T15:10:28+00:00",
+      "text": "Talablar: o'zbek tilini erkin bilish; o'quv markazida kamida 1 yil tajriba; dars jadvaliga moslashuvchanlik. Ish turi: to'liq kun. Maosh ko'rsatilmaydi."
+    },
+    {
+      "role": "hr_manager",
+      "name": "HR Manager (mars-hr)",
+      "at": "2026-12-12T15:10:29+00:00",
+      "text": "Vakansiya kartasi yaratildi.\nVacancy ID: VAC-TEST-20261212-0001\nPosition: Mentor\nBranch: Chilonzor (B-TEST-CHILONZOR, test fixture)\nRequired count: 2\nSalary range: Not specified\nStatus: APPROVED → AI-Recruiter ga topshirildi."
+    },
+    {
+      "role": "ai_recruiter",
+      "name": "AI-Recruiter",
+      "at": "2026-12-12T15:10:29+00:00",
+      "text": "Vakansiya asosida e'lon tayyorlandi.\nO'zbekcha: 15 qator\nRuscha: 15 qator\nFaktlar mosligi: True ['count', 'position', 'branch', 'salary', 'no_phone', 'no_discrimination']\nMaosh e'longa kiritildimi: False"
+    },
+    {
+      "role": "ai_recruiter",
+      "name": "AI-Recruiter",
+      "at": "2026-12-12T15:10:29+00:00",
+      "text": "TEST Telegram guruhiga yuborish BLOKLANDI.\nSabab: CONFIG_MISSING — Telegram konfiguratsiyasi yo'q: MARS_TG_BOT_TOKEN, MARS_TG_TEST_CHAT_ID\nGuruh ID yoki bot tokeni to'qilmadi. Sozlama kutilmoqda."
+    },
+    {
+      "role": "hr_manager",
+      "name": "HR Manager (mars-hr)",
+      "at": "2026-12-12T15:10:29+00:00",
+      "text": "Yakuniy holat: ANNOUNCEMENT_READY (e'lon tayyor, publication bloklangan). Haqiqiy Telegram yuborilishi egasi TEST guruhini tasdiqlagach bajariladi."
+    }
+  ]
+}

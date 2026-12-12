@@ -1,0 +1,33 @@
+test_branch_manager_cannot_request_other_branch (test_recruitment.GuardTests.test_branch_manager_cannot_request_other_branch) ... ok
+test_experience_requires_a_source (test_recruitment.GuardTests.test_experience_requires_a_source) ... ok
+test_missing_request_fields_ask_for_clarification (test_recruitment.GuardTests.test_missing_request_fields_ask_for_clarification) ... ok
+test_requester_role_is_checked (test_recruitment.GuardTests.test_requester_role_is_checked) ... ok
+test_run_stops_without_telegram_config (test_recruitment.GuardTests.test_run_stops_without_telegram_config) ... ok
+test_salary_range_is_validated (test_recruitment.GuardTests.test_salary_range_is_validated) ... ok
+test_01_manager_request_creates_draft (test_recruitment.VacancyTests.test_01_manager_request_creates_draft) ... ok
+test_02_hr_manager_accepts_request (test_recruitment.VacancyTests.test_02_hr_manager_accepts_request) ... ok
+test_03_vacancy_card_has_all_required_fields (test_recruitment.VacancyTests.test_03_vacancy_card_has_all_required_fields) ... ok
+test_04_invalid_position_is_rejected (test_recruitment.VacancyTests.test_04_invalid_position_is_rejected) ... ok
+test_05_missing_branch_is_rejected (test_recruitment.VacancyTests.test_05_missing_branch_is_rejected) ... ok
+test_06_invalid_headcount_is_rejected (test_recruitment.VacancyTests.test_06_invalid_headcount_is_rejected) ... ok
+test_07_no_salary_means_no_salary_in_announcement (test_recruitment.VacancyTests.test_07_no_salary_means_no_salary_in_announcement) ... ok
+test_08_uzbek_announcement_sections (test_recruitment.VacancyTests.test_08_uzbek_announcement_sections) ... ok
+test_09_russian_announcement_sections (test_recruitment.VacancyTests.test_09_russian_announcement_sections) ... ok
+test_10_language_facts_must_match (test_recruitment.VacancyTests.test_10_language_facts_must_match) ... ok
+test_11_unapproved_vacancy_is_not_published (test_recruitment.VacancyTests.test_11_unapproved_vacancy_is_not_published) ... ok
+test_12_production_group_is_blocked (test_recruitment.VacancyTests.test_12_production_group_is_blocked) ... ok
+test_13_test_group_publication_records_metadata (test_recruitment.VacancyTests.test_13_test_group_publication_records_metadata) ... ok
+test_14_telegram_errors_are_mapped (test_recruitment.VacancyTests.test_14_telegram_errors_are_mapped) ... ok
+test_15_duplicate_publication_is_blocked (test_recruitment.VacancyTests.test_15_duplicate_publication_is_blocked) ... ok
+test_16_hr_manager_receives_final_report (test_recruitment.VacancyTests.test_16_hr_manager_receives_final_report) ... ok
+test_tools_list_and_full_chain_without_telegram_config (test_stdio_server.StdioTests.test_tools_list_and_full_chain_without_telegram_config) ... 2026-12-12 20:10:44,439 INFO mars_hr.server MARS HR MCP server ishga tushdi (stdio, test_mode=True)
+2026-12-12 20:10:44,557 INFO mcp.server.lowlevel.server Processing request of type ListToolsRequest
+2026-12-12 20:10:44,583 INFO mcp.server.lowlevel.server Processing request of type CallToolRequest
+2026-12-12 20:10:45,375 INFO mcp.server.lowlevel.server Processing request of type CallToolRequest
+2026-12-12 20:10:45,403 INFO mcp.server.lowlevel.server Processing request of type CallToolRequest
+ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 5.918s
+
+OK

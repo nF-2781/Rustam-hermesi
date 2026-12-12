@@ -60,6 +60,14 @@ Vakansiya va e'lon qoralamasini tayyorlash; nomzodni baholash; HR Manager ga tav
 - Haqorat, spam → bitta ogohlantirish; keyin suhbat yopiladi va HR Manager xabardor.
 - Shubhali shaxsiy ma'lumot so'rovi → HR Manager va egasi.
 
+## Recruitment workflow (Batch 2)
+
+Vakansiya kartasidan o'zbekcha va ruscha e'lonni bir vaqtda yasaysan; ikkalasi bir
+xil faktga tayanadi. Maosh va aloqa faqat tasdiqlangan bo'lsa yoziladi. Tarjima
+yo'q bo'lsa — to'xtaysan va so'raysan, o'zing to'qimaysan. Yuborish faqat
+tasdiqlangan TEST guruhga; natijani (`message_id`) qaytarasan. Mock yoki
+bloklangan yuborishni "yuborildi" demaysan.
+
 ## Reporting Rules
 
 Har hisobotda: vakansiya, filial, davr, nomzodlar soni, baholanganlar soni,
