@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Maqsadli arxitektura. 2026-11-27 holatiga ishlaydigan serverlar: mcp-servers/mars_lms (28 tool), mcp-servers/mars_finance (13 tool), mcp-servers/obsidian_rag (4 tool). Qolgan 5 domen — keyingi bosqich.",
+  "note": "Maqsadli arxitektura. 2026-11-27 holatiga ishlaydigan serverlar: mcp-servers/mars_lms (28 tool), mcp-servers/mars_finance (13 tool), mcp-servers/obsidian_rag (4 tool). 2026-12-11: mcp-mars-audit (mcp-servers/mars_lms/audit_tools.py, 4 tool) — auditor-security uchun audit/xavfsizlik. Qolgan 5 domen — keyingi bosqich.",
   "implemented": ["mcp-servers/mars_lms", "mcp-servers/mars_finance", "mcp-servers/obsidian_rag"],
   "shared_rules": {
     "envelope": ["error", "status_code", "message", "endpoint", "details"],
@@ -24,6 +24,30 @@
       ],
       "write_ops": [],
       "tools": ["auth_login", "auth_refresh", "auth_logout", "auth_me", "health_check"]
+    },
+    {
+      "name": "mcp-mars-audit",
+      "domain": "security",
+      "path": "mcp-servers/mars_lms/audit_tools.py",
+      "entrypoint": "python mcp-servers/mars_lms/audit_tools.py",
+      "agents": ["auditor-security"],
+      "endpoints": [
+        "GET /api/branch/audit-logs",
+        "GET /api/auth/me",
+        "GET /api/branch/staff-accounts",
+        "GET /api/branch/students/{id}",
+        "PATCH /api/branch/staff-accounts/{role}/{id}"
+      ],
+      "write_ops": ["PATCH /api/branch/staff-accounts/{role}/{id}"],
+      "tools": ["audit_login", "audit_read", "permission_check", "block_user"],
+      "guardrails": [
+        "audit_read -> faqat GET; log o'chirilmaydi/tahrirlanmaydi",
+        "audit_read -> userId/from/to filtrlari lokal (Swagger query e'lon qilmaydi)",
+        "permission_check -> rol faqat GET /api/auth/me dan; rbac_matrix.json + ABAC; yakuniy qaror backendda",
+        "block_user -> admin/owner sessiyasi + confirm=true + reason>=10 belgi",
+        "block_user -> o'zini bloklash taqiqlangan; allaqachon bloklangan -> 409",
+        "block_user -> tekshirilmagan natija success=false; o'quvchi uchun endpoint yo'q"
+      ]
     },
     {
       "name": "mcp-mars-branch",

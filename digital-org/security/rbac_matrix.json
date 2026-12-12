@@ -96,6 +96,7 @@
     }
   },
   "mcp_servers": {
+    "mcp-mars-audit": ["auditor-security"],
     "mcp-mars-auth": ["orchestrator", "ceo-strategist", "academic-manager", "branch-manager", "finance-payroll", "auditor-security", "mentor-assistant", "tutor-intern", "student-parent"],
     "mcp-mars-branch": ["branch-manager", "academic-manager", "auditor-security"],
     "mcp-mars-finance": ["finance-payroll", "ceo-strategist (read-only)"],
