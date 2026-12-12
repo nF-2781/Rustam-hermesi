@@ -21,6 +21,9 @@ group count is a capacity signal, not evidence that a mentor performs poorly.
 | `hr_staff_account_intake` | Validate a new staff account and return `missing_fields`. Writes nothing. |
 | `hr_staff_account_create` | Create one staff account. Requires complete fields and `confirm=True` after a human yes. The server generates the password and shows it once. |
 | `hr_staff_account_set_active` | Disable or re-enable one account. Requires `confirm=True`. The API has no delete route, so a record always remains. |
+| `hr_offboard_plan` | Draft the dismissal checklist from an application (ariza) or a manager decision. Writes nothing, calls no endpoint, returns `missing_fields`. |
+| `hr_offboard_execute` | Run the checklist. `apply=False` is a dry run with no network call. `apply=True` needs `confirm=True`, works on a TEST backend only, deactivates the account, detaches groups and records the reason. Never deletes the record. |
+| `hr_offboard_log` | Read the TEST ledger of dismissed staff, reasons and hand-over owners. |
 
 Use the matching login before a tool family; check actual error/success fields.
 On 401/403, report missing authorization; do not change role, bypass permissions
@@ -71,6 +74,22 @@ When a human asks to add a staff member:
 Never accept a password typed in chat. Never write without the human yes.
 Finance roles (financeManager, bugalter) are created through
 `POST /api/finance/staff`, not this tool; report that as a separate request.
+
+## Offboarding (ishdan bo'shatish)
+
+Only with an application (ariza) or a manager decision (rahbar_qarori). The agent
+never starts a dismissal by itself.
+
+1. Collect: role, staff ID, document, reason, hand-over owner, optional last working day.
+2. Call `hr_offboard_plan`. If `missing_fields` is not empty, ask once and stop.
+3. Show the six-step checklist: document, account disable, group detach, hand-over,
+   final settlement to C&B, 'resigned' mark. Say that the record stays in the base.
+4. Ask one clear yes/no question. Then call `hr_offboard_execute(confirm=True, apply=True)`.
+   Use `apply=False` first when the user wants to see the requests only.
+5. Report done steps, the reason written, and the two human steps (hand-over, C&B).
+
+The final settlement is manual. The tool writes no money. A production base URL is
+refused: report that a TEST backend is needed, and do not retry with other settings.
 
 ## Does Not Do
 

@@ -22,7 +22,7 @@ class LoginCompatibilityTests(unittest.IsolatedAsyncioTestCase):
             self.assertIs(login,alias)
             await alias(role='explicit-role')
             api.login.assert_awaited_once_with('fixture','fixture','explicit-role')
-        self.assertEqual(len(await server.list_tools()),26)  # +4 HR staff-account tools
+        self.assertEqual(len(await server.list_tools()),29)  # +4 HR staff-account, +3 HR offboarding tools
 
 class HierarchyTests(unittest.TestCase):
     def test_direct_department_context_contains_real_identity_and_contract(self):

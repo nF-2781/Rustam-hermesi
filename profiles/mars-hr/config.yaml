@@ -30,6 +30,9 @@ mcp_servers:
       - hr_staff_account_intake
       - hr_staff_account_create
       - hr_staff_account_set_active
+      - hr_offboard_plan
+      - hr_offboard_execute
+      - hr_offboard_log
       - c_level_delegation_plan
       prompts: false
       resources: false
