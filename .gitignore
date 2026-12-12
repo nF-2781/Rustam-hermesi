@@ -17,6 +17,9 @@
 /cache/uv/
 /hermes-agent/hermes_cli/web_dist/
 
+# HR approval layer runtime state (pending actions, audit log)
+/mcp-servers/mars_lms/state/
+
 # OS metadata
 Thumbs.db
 .DS_Store

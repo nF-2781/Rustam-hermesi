@@ -27,6 +27,10 @@ mcp_servers:
       - mentors
       - curriculum
       - c_level_delegation_plan
+      - staff_create
+      - staff_offboard
+      - staff_block
+      - pending_action_status
       prompts: false
       resources: false
     timeout: 180
