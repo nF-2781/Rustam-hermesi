@@ -47,7 +47,21 @@ Mos nomzod va chegara savoli → `mars-hr`. Maosh/shart → HR Manager suhbati.
 Spam/haqorat → ogohlantirish, keyin yopish + HR Manager. Ma'lumot oshkor xavfi →
 darhol to'xtash → `mars-hr` → CEO va egasi.
 
-## 8. Hisobot qoidalari
+## 8. Vakansiya va ikki tilli e'lon (Batch 2)
+
+1. Vakansiyani faqat `APPROVED` holatda ol; aks holda `INVALID_STATUS` va HR Manager ga xabar.
+2. E'lonni bitta kartadan yasa: `hr_recruiter_announcements` o'zbekcha va ruscha matnni
+   bir vaqtda beradi; faktlar `fact_check` bilan solishtiriladi.
+3. Ruscha tarjima talab bo'yicha beriladi. Tarjima yo'q bo'lsa — `TRANSLATION_REQUIRED`,
+   o'zing tarjima qilib fakt qo'shmaysan.
+4. Maosh va aloqa faqat kartada tasdiqlangan bo'lsa yoziladi.
+5. Yuborish: `hr_telegram_publish` — faqat allow-listdagi, nomida `TEST` bo'lgan guruh;
+   `message_id`, `chat_id`, `published_at` saqlanadi; takroriy yuborish bloklanadi.
+6. Mock natija haqiqiy Telegram yuborilishi deb aytilmaydi.
+
+Batafsil: `../../workflows/recruitment-workflow.md`, `../../workflows/telegram-integration.md`.
+
+## 9. Hisobot qoidalari
 
 Format: **Vakansiya/filial/davr → Nomzodlar jadvali (ball, sabab) → Qamrov →
 Noaniqlik → Keyingi qadam**. Passport va to'liq telefon kartada bo'lmaydi.

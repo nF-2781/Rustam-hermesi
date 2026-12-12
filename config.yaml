@@ -30,6 +30,20 @@ mcp_servers:
     tools:
       resources: false
       prompts: false
+  mars_hr:
+    command: ${MARS_MCP_PYTHON}
+    args:
+      - ${PYTHONPATH}/../mcp-servers/mars_hr/server.py
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: '1'
+      MARS_HR_TEST_MODE: '1'
+    enabled: true
+    timeout: 180
+    connect_timeout: 60
+    tools:
+      resources: false
+      prompts: false
   # digital-org/mcp/servers.json bo'yicha ajratilgan domen serverlari.
   # Yoqish uchun enabled: true qiling (mars_lms bilan bir xil venv ishlatiladi).
   mars_finance:

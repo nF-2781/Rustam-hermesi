@@ -67,6 +67,7 @@ maxfiylik, delegatsiya chegaralari). Har bir `agents.md` shu faylga tayanadi.
 | `05-cmo/` | CMO | skelet — Muhammadrizo o'zi yozadi/tasdiqlaydi |
 | `06-cpo/` | CPO | skelet — Miraziz o'zi yozadi/tasdiqlaydi (Muhammadsolih chiqarilmoqda) |
 | `07-hr/` | HR | to'ldirildi 12.12 — HR Manager + 7 sub-agent + `company/` bilim bazasi, egasi tasdig'i kutilmoqda |
+| `07-hr/workflows/` | HR | Batch 2 — vakansiya kartasi, uz/ru e'lon, `mcp-servers/mars_hr` (Telegram TEST bloklangan: `PENDING_CONFIGURATION.md`) |
 
 ## O'rnatish va ishga tushirish
 

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>MARS HR — test suhbati</title>
+<style>
+ body{margin:0;background:#eef1f6;font-family:'Segoe UI',Arial,sans-serif;color:#14213d}
+ header{background:#0d1b3e;color:#fff;padding:56px 26px 18px}
+ header h1{margin:0;font-size:19px} header p{margin:6px 0 0;font-size:13px;color:#b9c6e6}
+ .box{max-width:920px;margin:0 auto;padding:18px 22px 34px}
+ .note{background:#fff3cd;border:1px solid #e0c369;border-radius:8px;padding:10px 14px;
+   font-size:13px;margin:14px 0}
+ .row{display:flex;margin:10px 0} .row.right{justify-content:flex-end}
+ .bubble{max-width:78%;background:#fff;border-radius:12px;padding:10px 14px;
+   box-shadow:0 1px 3px rgba(20,33,61,.12)}
+ .row.right .bubble{background:#e8f0ff;border:1px solid #c6d8ff}
+ .who{font-weight:600;font-size:13px;margin-bottom:6px;color:#0d1b3e}
+ .role{font-weight:400;color:#6b7a99;margin-left:8px;font-size:11px}
+ pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.5}
+ .vac{background:#0d1b3e;color:#dbe6ff;border-radius:8px;padding:12px 16px;font-size:13px;
+   margin-top:12px}
+ code{background:#dde5f5;padding:1px 5px;border-radius:4px;font-size:12px}
+</style></head><body>
+<header><h1>MARS HR — vacancy creation &amp; recruitment (Batch 2, test run)</h1>
+<p>mcp-servers/mars_hr · real workflow run · 2026-12-12 · test data only</p></header>
+<div class="box">
+<div class="note"><b>Publicaton: <b>CONFIG_MISSING</b> — Telegram TEST group is not configured (MARS_TG_BOT_TOKEN, MARS_TG_TEST_CHAT_ID). Nothing was sent.</b><br>Below: actual transcript produced by
+<code>demo/scenario.py</code> against the workflow code that the MCP tools call.
+No MARS production system was contacted.</div>
+<div class="row left"><div class="bubble"><div class="who">Filial manager<span class="role">branch_manager</span></div><pre>Chilonzorga 2 ta mentor kerak.</pre></div></div><div class="row right"><div class="bubble"><div class="who">HR Manager (mars-hr)<span class="role">hr_manager</span></div><pre>So&#x27;rovni tushundim: Mentor, Chilonzor filiali, 2 xodim. Talablar berilmagan — ularni o&#x27;zim to&#x27;qimayman.
+Aniqlashtirish kerak: Talablar ro&#x27;yxati bo&#x27;sh bo&#x27;lmasligi kerak.</pre></div></div><div class="row left"><div class="bubble"><div class="who">Filial manager<span class="role">branch_manager</span></div><pre>Talablar: o&#x27;zbek tilini erkin bilish; o&#x27;quv markazida kamida 1 yil tajriba; dars jadvaliga moslashuvchanlik. Ish turi: to&#x27;liq kun. Maosh ko&#x27;rsatilmaydi.</pre></div></div><div class="row right"><div class="bubble"><div class="who">HR Manager (mars-hr)<span class="role">hr_manager</span></div><pre>Vakansiya kartasi yaratildi.
+Vacancy ID: VAC-TEST-20261212-0001
+Position: Mentor
+Branch: Chilonzor (B-TEST-CHILONZOR, test fixture)
+Required count: 2
+Salary range: Not specified
+Status: APPROVED → AI-Recruiter ga topshirildi.</pre></div></div><div class="row right"><div class="bubble"><div class="who">AI-Recruiter<span class="role">ai_recruiter</span></div><pre>Vakansiya asosida e&#x27;lon tayyorlandi.
+O&#x27;zbekcha: 15 qator
+Ruscha: 15 qator
+Faktlar mosligi: True [&#x27;count&#x27;, &#x27;position&#x27;, &#x27;branch&#x27;, &#x27;salary&#x27;, &#x27;no_phone&#x27;, &#x27;no_discrimination&#x27;]
+Maosh e&#x27;longa kiritildimi: False</pre></div></div><div class="row right"><div class="bubble"><div class="who">AI-Recruiter<span class="role">ai_recruiter</span></div><pre>TEST Telegram guruhiga yuborish BLOKLANDI.
+Sabab: CONFIG_MISSING — Telegram konfiguratsiyasi yo&#x27;q: MARS_TG_BOT_TOKEN, MARS_TG_TEST_CHAT_ID
+Guruh ID yoki bot tokeni to&#x27;qilmadi. Sozlama kutilmoqda.</pre></div></div><div class="row right"><div class="bubble"><div class="who">HR Manager (mars-hr)<span class="role">hr_manager</span></div><pre>Yakuniy holat: ANNOUNCEMENT_READY (e&#x27;lon tayyor, publication bloklangan). Haqiqiy Telegram yuborilishi egasi TEST guruhini tasdiqlagach bajariladi.</pre></div></div>
+<div class="vac"><b>Offline mock run (not real Telegram) — do not read as a publication.</b><br>
+Vacancy ID: VAC-TEST-20261212-0001 ·
+mock status: PUBLISHED ·
+history: DRAFT → PENDING_APPROVAL → APPROVED → ANNOUNCEMENT_READY → PUBLISHED<br>
+Mock gate check: PUBLISHED ·
+duplicate guard: DUPLICATE_PUBLICATION ·
+mock message_id: 901</div>
+</div></body></html>

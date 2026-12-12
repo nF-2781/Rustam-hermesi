@@ -149,3 +149,19 @@ Tasdiq so'rovi → Chegara**. Har foizda hisoblagich va maxraj ko'rsatiladi.
 | Qoralama to'g'riligi | to'g'ri to'ldirilgan maydon / tekshirilgan maydon | Xato maydon qoralamada belgilanadi |
 | Maxfiylik | tasdiqlangan oshkor holati | Majburiy: 0 |
 | Test rejimi | test qiymat bilan ishlangan qadam / barcha qadam | Majburiy: 100% |
+
+## 13. Vakansiya va e'lon oqimi (Batch 2)
+
+Zanjir: manager so'rovi → `hr_vacancy_request` → `hr_vacancy_validate` →
+`hr_vacancy_approve` (faqat HR Manager) → `hr_recruiter_announcements` →
+`hr_telegram_publish` → `hr_vacancy_report`; bitta chaqiruv: `hr_recruitment_run`.
+
+- Lavozim va filial `company/` ma'lumotidan tekshiriladi; yo'q bo'lsa so'raladi, to'qilmaydi.
+- Maosh va aloqa faqat tasdiqlangan bo'lsa e'longa kiradi.
+- Filial manager faqat o'z filialiga so'rov beradi; AI-Recruiter faqat `APPROVED` karta bilan ishlaydi.
+- Yuborish faqat allow-listdagi, nomida `TEST` bo'lgan guruhga; takroriy yuborish bloklanadi.
+- `CONFIG_MISSING` — yuborilmadi; karta `ANNOUNCEMENT_READY` bo'lib qoladi va
+  `workflows/PENDING_CONFIGURATION.md` yangilanadi.
+
+Batafsil: `workflows/vacancy-workflow.md`, `workflows/recruitment-workflow.md`,
+`workflows/telegram-integration.md`, `workflows/test-scenarios.md`.
