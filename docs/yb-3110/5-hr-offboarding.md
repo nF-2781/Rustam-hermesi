@@ -166,7 +166,32 @@ cd mcp-servers/mars_lms
 
 | # | Nima | Sabab |
 |---|---|---|
-| 1 | TEST backendda haqiqiy `PATCH` | TEST backend manzili va test akkaunt berilmagan |
-| 2 | Suhbat skrini | `OPENROUTER_API_KEY` bo'sh |
-| 3 | `bo'shagan` holati bazada | Backend'da status maydoni yo'q; hozir TEST jurnal |
-| 4 | C&B hisobi | Pul yo'li ataylab yopilgan, qo'lda |
+| 1 | Suhbat skrini | `OPENROUTER_API_KEY` bo'sh (root `.env`) |
+| 2 | `bo'shagan` holati bazada | Backend'da status maydoni yo'q; hozir TEST jurnal |
+| 3 | C&B hisobi | Pul yo'li ataylab yopilgan, qo'lda |
+
+**Bajarildi:** TEST backendda (`http://localhost:7000`) haqiqiy yurish: test akkaunt
+(`Test Intern`) yopildi, guruh uzildi, jurnal yozildi. Keyin test ma'lumot qaytarildi.
+
+---
+
+## 10. WC izohi (nusxa)
+
+Vazifa: HR-B5, `204cb221`.
+
+```
+HR-B5 tayyor. PR: https://github.com/nF-2781/Rustam-hermesi/pull/4
+
+1) Ariza yoki rahbar qarori: hr_offboard_plan ariza matnini va sababni talab qiladi.
+2) Chek-list 6 qadam: akkaunt yopish, guruhlardan chiqarish, topshirish-qabul,
+   oxirgi hisob C&B ga, sabab yozish, jurnalga yozish.
+3) Sabab yoziladi, yozuv o'chirilmaydi.
+
+Chetlanish: LMSda bo'shagan status maydoni va DELETE endpointi yo'q. Shuning uchun
+isActive=false + groupIds=[] qilinadi va sabab TEST jurnalga yoziladi.
+
+TEST backendda haqiqiy yurish o'tdi: test akkaunt yopildi, guruh uzildi, jurnal yozildi.
+Keyin test ma'lumot qaytarildi. Unit test: 10 yangi test OK.
+
+Ochiq: suhbat skrini. Loyihada OPENROUTER_API_KEY bo'sh.
+```
